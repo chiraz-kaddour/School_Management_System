@@ -241,7 +241,7 @@ Suggested next steps to move from prototype to production:
 
 - [x] Split `index.html` into a proper Vite + React component structure (`src/components`, `src/pages`)
 - [x] Replace CDN runtime with bundled dependencies (React, Tailwind via PostCSS)
-- [ ] Split `AppContext` into per-module contexts/hooks as modules grow
+- [x] Split `AppContext` into per-module contexts/hooks as modules grow
 - [ ] Add a REST API backend (Node.js + Express) with real authentication and role-based authorization
 - [ ] Add a relational database (e.g. MySQL) based on the data models above
 - [ ] Persist data and audit logs server-side
