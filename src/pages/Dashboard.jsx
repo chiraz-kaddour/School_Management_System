@@ -73,7 +73,7 @@ export default function Dashboard() {
 
       {/* Quick Actions */}
       {quickActions.length > 0 && (
-        <div className={`bg-white rounded-[24px] p-5 shadow-card grid grid-cols-2 md:grid-cols-${Math.min(4, quickActions.length)} gap-4`}>
+        <div className="bg-white rounded-[24px] p-5 shadow-card grid grid-cols-2 md:grid-cols-4 gap-4">
           {quickActions.map(([label, Icon, action]) => (
             <button key={label} onClick={action} className="action-tile-grad text-white rounded-2xl py-5 px-4 flex flex-col items-center justify-center gap-2.5 hover:scale-[1.02] transition shadow-sm">
               <span className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
@@ -86,7 +86,7 @@ export default function Dashboard() {
       )}
 
       {/* KPIs */}
-      <div className={`grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-${kpiCards.length} gap-4`}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {kpiCards.map(([lbl, val, badge, cls]) => (
           <div key={lbl} className="bg-white rounded-[24px] p-5 shadow-card space-y-3">
             <div className="flex items-center justify-between">
