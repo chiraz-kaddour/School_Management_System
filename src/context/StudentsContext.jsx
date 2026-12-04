@@ -1,0 +1,108 @@
+import { createContext, useContext, useState } from "react";
+import { INITIAL_STUDENTS } from "../data/constants";
+import { useCore } from "./CoreContext";
+
+const StudentsContext = createContext(null);
+
+export function StudentsProvider({ children }) {
+  const { currentRole, globalSearch, logAction, notifyToast } = useCore();
+
+  const [students, setStudents] = useState(INITIAL_STUDENTS);
+  const [studentView, setStudentView] = useState("list");
+  const [selectedStudent, setSelectedStudent] = useState(INITIAL_STUDENTS[0]);
+  const [editingStudent, setEditingStudent] = useState(null);
+  const [studentFilter, setStudentFilter] = useState("All");
+  const [classFilter, setClassFilter] = useState("All");
+  const [newStudent, setNewStudent] = useState({
+    name: "",
+    class: "1AM-G1",
+    group: "G1",
+    academicYear: "2026–2027",
+    phone: "",
+    address: "",
+    health: "",
+  });
+
+  const filteredStudents = students.filter((s) => {
+    const matchesSearch = (s.name + s.id + s.class).toLowerCase().includes(globalSearch.toLowerCase());
+    const matchesStatus = studentFilter === "All" || s.status === studentFilter;
+    const matchesClass = classFilter === "All" || s.class === classFilter;
+    return matchesSearch && matchesStatus && matchesClass;
+  });
+
+  const canViewHealth = ["Director", "Admin", "School Secretary"].includes(currentRole);
+
+  const handleCreateStudent = (e) => {
+    e.preventDefault();
+    if (!newStudent.name.trim()) return;
+    const uid = `STU-${String(students.length + 1).padStart(3, "0")}`;
+    const created = {
+      id: uid,
+      name: newStudent.name,
+      class: newStudent.class,
+      group: newStudent.group,
+      academicYear: newStudent.academicYear,
+      track: newStudent.class.toUpperCase().includes("AS") ? "Lycée" : "CEM",
+      phone: newStudent.phone || "+213 550 00 00 00",
+      address: newStudent.address || "Algiers",
+      attendance: "100%",
+      status: "Active",
+      health: newStudent.health || "None reported.",
+    };
+    setStudents([created, ...students]);
+    logAction(`Registered student ${created.name} (${uid})`, "Students");
+    setNewStudent({ name: "", class: "1AM-G1", group: "G1", academicYear: "2026–2027", phone: "", address: "", health: "" });
+    setStudentView("list");
+    notifyToast(`Student ${created.name} registered with ID ${uid}`);
+  };
+
+  const handleImportCSV = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt) => {
+      const text = String(evt.target?.result || "");
+      const lines = text.split(/\r?\n/).filter((l) => l.trim());
+      const imported = lines
+        .slice(1)
+        .map((line, idx) => {
+          const [name, cls = "1AM-G1", phone = "+213 550 00 00 00"] = line.split(",").map((c) => c.trim());
+          if (!name) return null;
+          return {
+            id: `STU-${String(students.length + idx + 1).padStart(3, "0")}`,
+            name,
+            class: cls,
+            group: "G1",
+            academicYear: "2026–2027",
+            track: cls.toUpperCase().includes("AS") ? "Lycée" : "CEM",
+            phone,
+            address: "Algiers",
+            attendance: "100%",
+            status: "Active",
+            health: "None reported.",
+          };
+        })
+        .filter(Boolean);
+      if (imported.length > 0) {
+        setStudents((prev) => [...imported, ...prev]);
+        logAction(`Imported ${imported.length} students from ${file.name}`, "Students");
+        notifyToast(`Imported ${imported.length} students from CSV`);
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const value = {
+    students, setStudents, studentView, setStudentView, selectedStudent, setSelectedStudent,
+    editingStudent, setEditingStudent, studentFilter, setStudentFilter, classFilter, setClassFilter,
+    newStudent, setNewStudent, filteredStudents, canViewHealth, handleCreateStudent, handleImportCSV,
+  };
+
+  return <StudentsContext.Provider value={value}>{children}</StudentsContext.Provider>;
+}
+
+export function useStudents() {
+  const ctx = useContext(StudentsContext);
+  if (!ctx) throw new Error("useStudents must be used inside <StudentsProvider>");
+  return ctx;
+}
