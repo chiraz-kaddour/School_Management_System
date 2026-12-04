@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background: linear-gradient(135deg, #7cebe0 0%, #93c5fd 52%, #a5b4fc 100%);
+  min-height: 100vh;
+  color: #0b0f19;
+}
+
+.action-tile-grad {
+  background: linear-gradient(135deg, #1d8bf8 0%, #4f46e5 100%);
+}
+
+.brand-mark-grad {
+  background: linear-gradient(135deg, #2dd4bf 0%, #1d8bf8 100%);
+}
+
+.showcase-grad {
+  background: linear-gradient(145deg, #0b0f19 0%, #142d59 60%, #1d8bf8 100%);
+}

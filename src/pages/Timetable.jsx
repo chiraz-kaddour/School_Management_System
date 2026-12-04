@@ -1,0 +1,77 @@
+import { useApp } from "../context/AppContext";
+
+export default function Timetable() {
+  const {
+    teachers,
+    classesList,
+    subjects,
+    timetable,
+    setTimetable,
+    timetableClass,
+    setTimetableClass,
+    newSlot,
+    setNewSlot,
+    logAction,
+    notifyToast,
+    timetableOverlap,
+    handleExportTimetable,
+  } = useApp();
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-ink-primary">Timetable & Scheduling · {timetableClass}</h1>
+        <div className="flex gap-2 flex-wrap">
+          <select value={timetableClass} onChange={(e) => setTimetableClass(e.target.value)} className="bg-white rounded-full px-4 py-2 text-xs font-semibold">
+            {classesList.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
+          </select>
+          <button onClick={handleExportTimetable} className="bg-white border border-slate-200 px-4 py-2 rounded-full text-xs font-semibold">Export Schedule</button>
+          <button onClick={() => notifyToast("Affected teachers & students notified of schedule update")} className="bg-ink-primary text-white px-4 py-2 rounded-full text-xs font-semibold">Notify Affected Users</button>
+        </div>
+      </div>
+
+      {/* Modify / Assign Slot with Overlap Detection */}
+      <div className="bg-white rounded-[24px] p-5 shadow-card space-y-3">
+        <h3 className="font-semibold text-sm">Modify Schedule / Assign Lesson</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-end">
+          <div><label className="block text-[11px] font-semibold mb-1">Day</label><select value={newSlot.day} onChange={(e) => setNewSlot({ ...newSlot, day: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">{["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"].map((d) => <option key={d}>{d}</option>)}</select></div>
+          <div><label className="block text-[11px] font-semibold mb-1">Time Slot</label><select value={newSlot.time} onChange={(e) => setNewSlot({ ...newSlot, time: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs"><option>08:30–10:30</option><option>10:45–12:15</option><option>14:00–16:00</option></select></div>
+          <div><label className="block text-[11px] font-semibold mb-1">Subject</label><select value={newSlot.subject} onChange={(e) => setNewSlot({ ...newSlot, subject: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">{subjects.map((s) => <option key={s.id}>{s.name}</option>)}</select></div>
+          <div><label className="block text-[11px] font-semibold mb-1">Teacher</label><select value={newSlot.teacher} onChange={(e) => setNewSlot({ ...newSlot, teacher: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">{teachers.map((t) => <option key={t.id}>{t.name}</option>)}</select></div>
+          <div><label className="block text-[11px] font-semibold mb-1">Room</label><select value={newSlot.room} onChange={(e) => setNewSlot({ ...newSlot, room: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs"><option>R204</option><option>R205</option><option>Lab 1</option><option>Lab 2</option></select></div>
+          <button
+            disabled={Boolean(timetableOverlap)}
+            onClick={() => {
+              setTimetable([...timetable, { id: `TT-${Date.now()}`, ...newSlot, class: timetableClass }]);
+              logAction(`Assigned ${newSlot.subject} to ${timetableClass} (${newSlot.day} ${newSlot.time})`, "Timetable");
+              notifyToast("Lesson added to timetable");
+            }}
+            className={`px-4 py-2 rounded-full text-xs font-semibold ${timetableOverlap ? "bg-slate-200 text-slate-500 cursor-not-allowed" : "bg-brand-primary text-white"}`}
+          >
+            + Assign Slot
+          </button>
+        </div>
+        {timetableOverlap && (
+          <div className="bg-red-50 text-red-700 px-4 py-2 rounded-xl text-xs font-semibold">
+            Overlap Detected: {timetableOverlap.teacher} / {timetableOverlap.room} is already booked on {timetableOverlap.day} at {timetableOverlap.time}.
+          </div>
+        )}
+      </div>
+
+      <div className="bg-white rounded-[24px] p-6 shadow-card grid grid-cols-1 md:grid-cols-5 gap-4">
+        {["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"].map((day) => (
+          <div key={day} className="space-y-3">
+            <div className="font-bold text-sm px-1">{day}</div>
+            {timetable.filter((t) => t.day === day && t.class === timetableClass).map((slot) => (
+              <div key={slot.id} className="rounded-2xl p-4 space-y-1 bg-blue-50 text-brand-primary">
+                <div className="text-[11px] font-bold">{slot.time}</div>
+                <div className="text-sm font-bold text-ink-primary">{slot.subject}</div>
+                <div className="text-[11px] text-ink-secondary">{slot.teacher} · {slot.room}</div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

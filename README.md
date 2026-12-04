@@ -75,14 +75,14 @@ The app supports eight roles with **configurable per-module access control**, an
 
 ## Tech Stack
 
-### Frontend (CDN runtime in `index.html`)
+### Frontend
 
 | Technology | Usage |
 |---|---|
-| **React 18** | UI library, loaded from `unpkg.com` |
-| **ReactDOM 18** | DOM rendering |
-| **@babel/standalone** | In-browser JSX transpilation (`<script type="text/babel">`) |
-| **Tailwind CSS** | Utility-first styling via `cdn.tailwindcss.com` |
+| **React 18** | UI library, bundled by Vite |
+| **Vite 6** | Dev server with hot reload, production bundling, JSX compilation |
+| **Tailwind CSS 3** | Utility-first styling, compiled through PostCSS (`tailwind.config.js`) |
+| **React Context** | Shared application state (`src/context/AppContext.jsx`) |
 | **Plus Jakarta Sans** | Typography (Google Fonts) |
 
 ### Declared in `package.json`
@@ -90,7 +90,7 @@ The app supports eight roles with **configurable per-module access control**, an
 | Package | Version |
 |---|---|
 | `react` / `react-dom` | ^18.3.1 |
-| `lucide-react` | ^0.460.0 *(installed, not imported in `index.html`)* |
+| `lucide-react` | ^0.460.0 *(installed, not used yet)* |
 
 ### Build tooling (devDependencies)
 
@@ -111,18 +111,22 @@ The app supports eight roles with **configurable per-module access control**, an
 ```mermaid
 flowchart LR
     U([User's browser]) --> H[index.html]
-    H --> R[React 18 + ReactDOM<br/>via CDN]
-    H --> B[Babel standalone<br/>JSX in the browser]
-    H --> T[Tailwind CSS<br/>via CDN]
-    R --> S[(React.useState<br/>in-memory data)]
-    S --> M1[Students]
-    S --> M2[Teachers]
-    S --> M3[Timetable]
-    S --> M4[Finance]
-    S --> M5[Other modules]
+    H --> MJ[src/main.jsx]
+    MJ --> P[AppProvider<br/>src/context/AppContext.jsx]
+    P --> A[App.jsx<br/>auth gate + layout]
+    A --> L[Sidebar · Header · Toast<br/>src/components]
+    A --> PG[Active page<br/>src/pages/*.jsx]
+    D[(src/data/constants.js<br/>seed data)] --> P
+    PG -- useApp() --> P
 ```
 
-The entire application — components, JSX, Tailwind configuration and local state — lives in a single **`index.html`** entry point. Initial sample data is also available in `src/data/mockData.js`.
+- **`AppProvider`** owns all application state (`useState`) and the shared actions
+  (`logAction`, `notifyToast`, `switchRole`, CSV import/export, backup/restore, derived totals).
+- **Pages** are plain components; each one reads only what it needs with `const { ... } = useApp()`.
+- **`App.jsx`** shows the sign-in screen when signed out, otherwise renders the layout and the page
+  selected in the sidebar (`PAGES[activePage]`).
+- **Adding a module:** create `src/pages/MyModule.jsx`, register it in `PAGES` in `App.jsx`, and add its
+  entry to `NAV_ITEMS` / `DEFAULT_MODULE_PERMISSIONS` in `src/data/constants.js`.
 
 ---
 
@@ -130,15 +134,27 @@ The entire application — components, JSX, Tailwind configuration and local sta
 
 ```text
 edusight-sms/
-├── index.html          # Single entry point: whole React/JSX app, Tailwind styles, local state
-├── package.json        # npm manifest, Vite scripts (dev, build, preview), dependency versions
-├── package-lock.json   # Dependency lock file
-├── lancer.bat          # Windows script (fnm + npm run dev) to start the local server
+├── index.html              # Vite entry (mounts #root, loads src/main.jsx)
+├── package.json            # npm manifest, Vite scripts (dev, build, preview)
+├── vite.config.js          # Vite + React plugin
+├── tailwind.config.js      # Theme: brand colours, ink colours, card/pill shadows, font
+├── postcss.config.js       # Tailwind + Autoprefixer
 ├── public/
-│   └── logo.png        # Official Wahiba Help Academy logo used across the interface
+│   └── logo.png            # Wahiba Help Academy logo
 └── src/
-    └── data/
-        └── mockData.js # Initial dataset (SCHOOL_INFO, STUDENTS, TEACHERS, INVOICES) — not imported by index.html
+    ├── main.jsx            # React root: <AppProvider><App /></AppProvider>
+    ├── App.jsx             # Auth gate, layout, page routing by activePage
+    ├── index.css           # Tailwind directives + global gradients
+    ├── context/
+    │   └── AppContext.jsx  # All state + shared actions, exposed through useApp()
+    ├── data/
+    │   └── constants.js    # Roles, nav items, permissions, seed data
+    ├── utils/
+    │   └── format.js       # formatDZD
+    ├── components/         # BrandMark, Badge, Sidebar, Header, Toast
+    └── pages/              # AuthScreen, Dashboard, Users, Students, Teachers, Academics,
+                            # Attendance, Timetable, Finance, Portal, Communication,
+                            # Reports, Settings
 ```
 
 > `node_modules/` exists locally and **must be excluded from the repository** via `.gitignore`.
@@ -196,7 +212,8 @@ npm run dev
 
 Then open the local URL printed in the terminal (Vite default: `http://localhost:5173`).
 
-> **Windows + fnm:** you can simply double-click or run `lancer.bat`, which sets up fnm and runs `npm run dev` for you.
+> Opening `index.html` directly (double-click) no longer works — the app must be served by Vite
+> (`npm run dev`) or built (`npm run build`, output in `dist/`).
 
 ---
 
@@ -214,9 +231,7 @@ Then open the local URL printed in the terminal (Vite default: `http://localhost
 
 - **No persistence:** data is held in memory; a page refresh resets it.
 - **No real authentication:** the sign-in screens and role switcher are front-end simulations.
-- **CDN dependency:** React, Babel and Tailwind are loaded from CDNs, so an internet connection is required at runtime.
-- **Unused assets:** `lucide-react` is installed but not imported, and `src/data/mockData.js` is not imported by `index.html`.
-- **Development build of React** (`react.development.js`) is used in the CDN runtime.
+- **Unused dependency:** `lucide-react` is installed but not imported yet.
 
 ---
 
@@ -224,8 +239,9 @@ Then open the local URL printed in the terminal (Vite default: `http://localhost
 
 Suggested next steps to move from prototype to production:
 
-- [ ] Split `index.html` into a proper Vite + React component structure (`src/components`, `src/pages`)
-- [ ] Replace CDN runtime with bundled dependencies (React, Tailwind via PostCSS)
+- [x] Split `index.html` into a proper Vite + React component structure (`src/components`, `src/pages`)
+- [x] Replace CDN runtime with bundled dependencies (React, Tailwind via PostCSS)
+- [ ] Split `AppContext` into per-module contexts/hooks as modules grow
 - [ ] Add a REST API backend (Node.js + Express) with real authentication and role-based authorization
 - [ ] Add a relational database (e.g. MySQL) based on the data models above
 - [ ] Persist data and audit logs server-side

@@ -1,0 +1,82 @@
+import { useApp } from "../context/AppContext";
+
+export default function Settings() {
+  const {
+    schoolConfig,
+    setSchoolConfig,
+    auditLog,
+    subjects,
+    setSubjects,
+    settingsTab,
+    setSettingsTab,
+    handleBackupData,
+    handleRestoreBackup,
+  } = useApp();
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold text-ink-primary">System Configuration</h1>
+        <div className="flex gap-2 flex-wrap">
+          {[["school", "School & Identity"], ["coefficients", "Coefficients"], ["backup", "Backup & Restore"], ["audit", "Modifications Log"]].map(([k, l]) => (
+            <button key={k} onClick={() => setSettingsTab(k)} className={`px-4 py-2 rounded-full text-xs font-semibold ${settingsTab === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>
+          ))}
+        </div>
+      </div>
+
+      {settingsTab === "school" && (
+        <div className="bg-white rounded-[24px] p-6 shadow-card grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div><label className="block text-xs font-semibold mb-1.5">School Name</label><input value={schoolConfig.name} onChange={(e) => setSchoolConfig({ ...schoolConfig, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+          <div><label className="block text-xs font-semibold mb-1.5">Director</label><input value={schoolConfig.director} onChange={(e) => setSchoolConfig({ ...schoolConfig, director: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+          <div><label className="block text-xs font-semibold mb-1.5">Address</label><input value={schoolConfig.address} onChange={(e) => setSchoolConfig({ ...schoolConfig, address: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+          <div>
+            <label className="block text-xs font-semibold mb-1.5">Application Language</label>
+            <select value={schoolConfig.language} onChange={(e) => setSchoolConfig({ ...schoolConfig, language: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+              <option>English</option><option>Français</option><option>العربية</option>
+            </select>
+          </div>
+        </div>
+      )}
+
+      {settingsTab === "coefficients" && (
+        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+          <h3 className="font-semibold">Subject Coefficients Configuration</h3>
+          {subjects.map((sub) => (
+            <div key={sub.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-sm">
+              <span className="font-semibold">{sub.name}</span>
+              <input type="number" min="1" max="6" value={sub.coeff} onChange={(e) => setSubjects(subjects.map((x) => x.id === sub.id ? { ...x, coeff: Number(e.target.value) } : x))} className="w-20 bg-white border border-slate-200 rounded-lg px-3 py-1 text-center font-bold" />
+            </div>
+          ))}
+        </div>
+      )}
+
+      {settingsTab === "backup" && (
+        <div className="bg-white rounded-[24px] p-6 shadow-card flex flex-wrap gap-4 items-center justify-between">
+          <div>
+            <h3 className="font-semibold">Backup & Restore School Data</h3>
+            <p className="text-xs text-ink-secondary mt-1">Export all students, teachers, timetables, and financial records as JSON or restore from a backup file.</p>
+          </div>
+          <div className="flex gap-3">
+            <button onClick={handleBackupData} className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold">Download Backup (.json)</button>
+            <label className="bg-ink-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
+              Restore Backup
+              <input type="file" accept=".json" onChange={handleRestoreBackup} className="hidden" />
+            </label>
+          </div>
+        </div>
+      )}
+
+      {settingsTab === "audit" && (
+        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+          <h3 className="font-semibold">Important Modifications Review</h3>
+          {auditLog.map((log) => (
+            <div key={log.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-xs">
+              <span><strong>{log.actor}</strong> · {log.action} ({log.module})</span>
+              <span className="text-ink-secondary">{log.time}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
