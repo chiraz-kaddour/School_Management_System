@@ -15,8 +15,6 @@ export default function Students() {
     setStudentFilter,
     classFilter,
     setClassFilter,
-    yearFilter,
-    setYearFilter,
     newStudent,
     setNewStudent,
     classesList,
@@ -32,7 +30,7 @@ export default function Students() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-ink-primary">Student Management (CEM)</h1>
+          <h1 className="text-2xl font-bold text-ink-primary">Student Management (CEM & Lycée)</h1>
           <p className="text-sm text-slate-700">{students.length} listed records · Levels: CEM & Lycée</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -58,10 +56,6 @@ export default function Students() {
                 <option value="All">All Classes</option>
                 {classesList.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
               </select>
-              <select value={yearFilter} onChange={(e) => setYearFilter(e.target.value)} className="bg-slate-100 rounded-full px-3.5 py-1.5 text-xs font-semibold">
-                <option value="2026–2027">AY 2026–2027</option>
-                <option value="All">All Years</option>
-              </select>
             </div>
           </div>
           <div className="overflow-x-auto">
@@ -82,7 +76,7 @@ export default function Students() {
                   <tr key={s.id} className="hover:bg-slate-50/70">
                     <td className="py-3.5 px-4 font-semibold text-ink-primary">{s.name}</td>
                     <td className="py-3.5 px-4 text-ink-secondary">{s.id}</td>
-                    <td className="py-3.5 px-4 font-medium">{s.class} · {s.group}</td>
+                    <td className="py-3.5 px-4 font-medium">{s.class}</td>
                     <td className="py-3.5 px-4 text-ink-secondary">{s.phone}</td>
                     <td className="py-3.5 px-4 font-semibold">{s.attendance}</td>
                     <td className="py-3.5 px-4"><Badge status={s.status} /></td>
@@ -107,7 +101,7 @@ export default function Students() {
             <input required value={newStudent.name} onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })} placeholder="e.g. Amira Bensalah" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" />
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1.5">CEM Class & Group</label>
+            <label className="block text-xs font-semibold mb-1.5">Class (CEM / Lycée) & Group</label>
             <div className="grid grid-cols-2 gap-2">
               <select value={newStudent.class} onChange={(e) => setNewStudent({ ...newStudent, class: e.target.value })} className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
                 {classesList.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}

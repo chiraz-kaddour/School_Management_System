@@ -76,12 +76,12 @@ export default function AuthScreen({ onLogin, schoolName }) {
                 {schoolName}
               </h2>
               <p className="text-slate-200 text-sm leading-relaxed">
-                Unified student & staff management, absence tracking, conflict-free timetables, DZD tuition & installments, and Parent/Student Portal.
+                All-in-one school management for CEM & Lycée: student life, smart attendance, conflict-free timetables, DZD finance, and a dedicated Parent & Student Portal.
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
-              {[["480", "Students"], ["4.6%", "Absence Rate"], ["36", "Teachers"]].map(([val, lbl]) => (
+              {[["480", "Students"], ["95.4%", "Attendance"], ["36", "Teachers"]].map(([val, lbl]) => (
                 <div key={lbl} className="bg-white/10 border border-white/20 backdrop-blur rounded-2xl p-4">
                   <div className="text-xl md:text-2xl font-bold">{val}</div>
                   <div className="text-xs text-slate-200 mt-1">{lbl}</div>
@@ -90,7 +90,7 @@ export default function AuthScreen({ onLogin, schoolName }) {
             </div>
 
             <div className="flex flex-wrap gap-2.5">
-              {["CEM & Lycée", "Absence Tracking", "Timetable", "DZD Finance", "Parent & Student Portal"].map((f) => (
+              {["CEM & Lycée", "Smart Attendance", "Timetable", "DZD Finance", "Parent & Student Portal"].map((f) => (
                 <span key={f} className="bg-white/15 border border-white/25 px-4 py-1.5 rounded-full text-xs font-semibold">{f}</span>
               ))}
             </div>

@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, useMemo } from "react";
-import { DEFAULT_MODULE_PERMISSIONS, NAV_ITEMS, INITIAL_USERS, INITIAL_SESSIONS, INITIAL_AUDIT_LOG, INITIAL_STUDENTS, INITIAL_TEACHERS, INITIAL_STAFF, INITIAL_SUBJECTS, INITIAL_CLASSES, INITIAL_TIMETABLE, INITIAL_INVOICES, INITIAL_EXPENSES, INITIAL_NOTIFICATIONS } from "../data/constants";
+import { createContext, useContext, useState, useMemo, useEffect } from "react";
+import { DEFAULT_MODULE_PERMISSIONS, NAV_ITEMS, ROLE_BACKGROUNDS, INITIAL_USERS, INITIAL_SESSIONS, INITIAL_AUDIT_LOG, INITIAL_STUDENTS, INITIAL_TEACHERS, INITIAL_STAFF, INITIAL_SUBJECTS, INITIAL_CLASSES, INITIAL_TIMETABLE, INITIAL_INVOICES, INITIAL_EXPENSES, INITIAL_NOTIFICATIONS } from "../data/constants";
+import { TRANSLATIONS } from "../data/translations";
 
 const AppContext = createContext(null);
 
@@ -10,15 +11,28 @@ export function AppProvider({ children }) {
   const [globalSearch, setGlobalSearch] = useState("");
   const [toast, setToast] = useState("");
 
+  useEffect(() => {
+    document.body.style.background = isAuthenticated
+      ? (ROLE_BACKGROUNDS[currentRole] || ROLE_BACKGROUNDS.Director)
+      : ROLE_BACKGROUNDS.Director;
+  }, [currentRole, isAuthenticated]);
+
   // Module 13: School config & language
   const [schoolConfig, setSchoolConfig] = useState({
     name: "Wahiba Help Academy",
     level: "CEM & Lycée (1AM–4AM, 1AS–3AS)",
-    director: "Mr. Yassine",
+    director: "Mme Wahiba",
     address: "Hydra, Algiers, Algeria",
     language: "English",
     logoColor: "#1D8BF8",
   });
+
+  useEffect(() => {
+    document.documentElement.dir = schoolConfig.language === "العربية" ? "rtl" : "ltr";
+    document.documentElement.lang = schoolConfig.language === "Français" ? "fr" : schoolConfig.language === "العربية" ? "ar" : "en";
+  }, [schoolConfig.language]);
+
+  const t = TRANSLATIONS[schoolConfig.language] || TRANSLATIONS.English;
 
   // Module 1: Users, Roles, Permissions, Sessions, Audit Log
   const [users, setUsers] = useState(INITIAL_USERS);
@@ -51,8 +65,7 @@ export function AppProvider({ children }) {
   const [editingStudent, setEditingStudent] = useState(null);
   const [studentFilter, setStudentFilter] = useState("All");
   const [classFilter, setClassFilter] = useState("All");
-  const [yearFilter, setYearFilter] = useState("2026–2027");
-  const [newStudent, setNewStudent] = useState({ name: "", class: "1AM-A", group: "Group 1", academicYear: "2026–2027", phone: "", address: "", health: "" });
+  const [newStudent, setNewStudent] = useState({ name: "", class: "1AM-G1", group: "G1", academicYear: "2026–2027", phone: "", address: "", health: "" });
 
   // Module 3: Teachers & Staff
   const [teachers, setTeachers] = useState(INITIAL_TEACHERS);
@@ -62,7 +75,7 @@ export function AppProvider({ children }) {
   const [selectedTeacherSchedule, setSelectedTeacherSchedule] = useState(null);
 
   // Module 4: Academics
-  const [academicTab, setAcademicTab] = useState("terms");
+  const [academicTab, setAcademicTab] = useState("classes");
   const [terms, setTerms] = useState([
     { id: "TRM-1", name: "Term 1 (2026–2027)", examPeriod: "Dec 08 – Dec 18, 2026", status: "Active" },
     { id: "TRM-2", name: "Term 2 (2026–2027)", examPeriod: "Mar 07 – Mar 17, 2027", status: "Pending" },
@@ -70,7 +83,7 @@ export function AppProvider({ children }) {
   ]);
   const [newTerm, setNewTerm] = useState({ name: "", examPeriod: "" });
   const [classesList, setClassesList] = useState(INITIAL_CLASSES);
-  const [newClass, setNewClass] = useState({ name: "", level: "1AM (Foundation)" });
+  const [newClass, setNewClass] = useState({ name: "", level: "1AM (CEM)" });
   const [subjects, setSubjects] = useState(INITIAL_SUBJECTS);
   const [newSubject, setNewSubject] = useState({ name: "", coeff: 2 });
   const [academicRules, setAcademicRules] = useState({
@@ -81,8 +94,8 @@ export function AppProvider({ children }) {
 
   // Module 5: Attendance
   const [attendanceView, setAttendanceView] = useState("overview");
-  const [rollCallClass, setRollCallClass] = useState("4AM-A");
-  const [rollCallSubject, setRollCallSubject] = useState("Mathematics (08:30–10:30)");
+  const [rollCallClass, setRollCallClass] = useState("4AM-G1");
+  const [rollCallSubject, setRollCallSubject] = useState("Mathematics (08:00–09:00)");
   const [rollCall, setRollCall] = useState({
     "STU-26-0412": { status: "Present", justification: "" },
     "STU-26-0413": { status: "Present", justification: "" },
@@ -98,8 +111,8 @@ export function AppProvider({ children }) {
 
   // Module 7: Timetable
   const [timetable, setTimetable] = useState(INITIAL_TIMETABLE);
-  const [timetableClass, setTimetableClass] = useState("4AM-A");
-  const [newSlot, setNewSlot] = useState({ day: "Sunday", time: "14:00–16:00", class: "4AM-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R204" });
+  const [timetableClass, setTimetableClass] = useState("4AM-G1");
+  const [newSlot, setNewSlot] = useState({ day: "Sunday", time: "13:00–14:00", class: "4AM-G1", subject: "Langue arabe", teacher: "Prof. Salma Kaci", room: "R204" });
 
   // Module 8: Finance
   const [invoices, setInvoices] = useState(INITIAL_INVOICES);
@@ -109,8 +122,8 @@ export function AppProvider({ children }) {
   const [receiptInvoice, setReceiptInvoice] = useState(null);
   const [tuitionRates, setTuitionRates] = useState([
     { level: "1AM – 2AM (CEM)", annual: 120000, installment: 40000 },
-    { level: "3AM (CEM)", annual: 126000, installment: 42000 },
-    { level: "Lycée (1AS – 3AS)", annual: 135000, installment: 45000 },
+    { level: "3AM – 4AM (CEM)", annual: 126000, installment: 42000 },
+    { level: "1AS – 3AS (Lycée)", annual: 135000, installment: 45000 },
   ]);
   const [newExpense, setNewExpense] = useState({ title: "", category: "Utilities", amount: "" });
   const [newInvoice, setNewInvoice] = useState({ studentId: "STU-26-0412", amount: 45000 });
@@ -148,8 +161,7 @@ export function AppProvider({ children }) {
     const matchesSearch = (s.name + s.id + s.class).toLowerCase().includes(globalSearch.toLowerCase());
     const matchesStatus = studentFilter === "All" || s.status === studentFilter;
     const matchesClass = classFilter === "All" || s.class === classFilter;
-    const matchesYear = yearFilter === "All" || s.academicYear === yearFilter;
-    return matchesSearch && matchesStatus && matchesClass && matchesYear;
+    return matchesSearch && matchesStatus && matchesClass;
   });
 
   const canViewHealth = ["Director", "Admin", "School Secretary"].includes(currentRole);
@@ -157,14 +169,14 @@ export function AppProvider({ children }) {
   const handleCreateStudent = (e) => {
     e.preventDefault();
     if (!newStudent.name.trim()) return;
-    const uid = `STU-26-0${440 + students.length}`;
+    const uid = `STU-${String(students.length + 1).padStart(3, "0")}`;
     const created = {
       id: uid,
       name: newStudent.name,
       class: newStudent.class,
       group: newStudent.group,
       academicYear: newStudent.academicYear,
-      track: newStudent.class.startsWith("4AM") ? "CEM" : "CEM",
+      track: newStudent.class.toUpperCase().includes("AS") ? "Lycée" : "CEM",
       phone: newStudent.phone || "+213 550 00 00 00",
       address: newStudent.address || "Algiers",
       attendance: "100%",
@@ -189,12 +201,12 @@ export function AppProvider({ children }) {
         const [name, cls = "1AM-A", phone = "+213 550 00 00 00"] = line.split(",").map((c) => c.trim());
         if (!name) return null;
         return {
-          id: `STU-26-0${500 + students.length + idx}`,
+          id: `STU-${String(students.length + idx + 1).padStart(3, "0")}`,
           name,
           class: cls,
           group: "Group 1",
           academicYear: "2026–2027",
-          track: cls.startsWith("4AM") ? "CEM" : "CEM",
+          track: cls.toUpperCase().includes("AS") ? "Lycée" : "CEM",
           phone,
           address: "Algiers",
           attendance: "100%",
@@ -277,7 +289,7 @@ export function AppProvider({ children }) {
     setUsers, modulePermissions, setModulePermissions, sessions, setSessions, auditLog,
     setAuditLog, userTab, setUserTab, newUser, setNewUser, students, setStudents, studentView,
     setStudentView, selectedStudent, setSelectedStudent, editingStudent, setEditingStudent,
-    studentFilter, setStudentFilter, classFilter, setClassFilter, yearFilter, setYearFilter,
+    studentFilter, setStudentFilter, classFilter, setClassFilter,
     newStudent, setNewStudent, teachers, setTeachers, staff, setStaff, teacherTab, setTeacherTab,
     newTeacher, setNewTeacher, selectedTeacherSchedule, setSelectedTeacherSchedule, academicTab,
     setAcademicTab, terms, setTerms, newTerm, setNewTerm, classesList, setClassesList,
@@ -289,7 +301,7 @@ export function AppProvider({ children }) {
     receiptInvoice, setReceiptInvoice, tuitionRates, setTuitionRates, newExpense, setNewExpense,
     newInvoice, setNewInvoice, portalChildId, setPortalChildId, portalPhoneEdit, setPortalPhoneEdit,
     notifications, setNotifications, newNotif, setNewNotif, notifTypesConfig, setNotifTypesConfig,
-    settingsTab, setSettingsTab, logAction, notifyToast, allowedModules, visibleNavItems,
+    settingsTab, setSettingsTab, logAction, notifyToast, allowedModules, visibleNavItems, t,
     switchRole, filteredStudents, canViewHealth, handleCreateStudent, handleImportCSV,
     timetableOverlap, handleExportTimetable, handleBackupData, handleRestoreBackup, absentCountToday,
     totalCollected, totalExpected, totalExpenses,

@@ -14,7 +14,7 @@ export default function Reports() {
       <h1 className="text-2xl font-bold text-ink-primary">Reports & Statistics</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
-          <h3 className="font-semibold">Student Enrollment Tracking (CEM)</h3>
+          <h3 className="font-semibold">Student Enrollment Tracking (CEM & Lycée)</h3>
           {classesList.map((c) => (
             <div key={c.id} className="space-y-1">
               <div className="flex justify-between text-xs font-semibold"><span>{c.name} ({c.level})</span><span>{c.studentsCount} students</span></div>

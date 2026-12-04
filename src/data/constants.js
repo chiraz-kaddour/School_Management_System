@@ -1,5 +1,37 @@
 export const ROLES = ["Director", "Admin", "Teacher", "Accountant", "School Secretary", "IT Admin", "Parent", "Student"];
 
+export const ROLE_BACKGROUNDS = {
+  Director: "linear-gradient(135deg, #7cebe0 0%, #93c5fd 52%, #a5b4fc 100%)",
+  Admin: "linear-gradient(135deg, #bae6fd 0%, #c7d2fe 52%, #ddd6fe 100%)",
+  Teacher: "linear-gradient(135deg, #a7f3d0 0%, #99f6e4 52%, #bae6fd 100%)",
+  Accountant: "linear-gradient(135deg, #fde68a 0%, #fed7aa 52%, #fecaca 100%)",
+  "School Secretary": "linear-gradient(135deg, #fbcfe8 0%, #e9d5ff 52%, #c7d2fe 100%)",
+  "IT Admin": "linear-gradient(135deg, #cbd5e1 0%, #94a3b8 52%, #93c5fd 100%)",
+  Parent: "linear-gradient(135deg, #d9f99d 0%, #a7f3d0 52%, #99f6e4 100%)",
+  Student: "linear-gradient(135deg, #fed7aa 0%, #fde68a 52%, #bae6fd 100%)",
+};
+
+export const LEVEL_OPTIONS = [
+  "1AM (CEM)",
+  "2AM (CEM)",
+  "3AM (CEM)",
+  "4AM (CEM)",
+  "1AS (Lycée)",
+  "2AS (Lycée)",
+  "3AS (Lycée)",
+];
+
+export const TIMETABLE_SLOTS = [
+  "08:00–09:00",
+  "09:00–10:00",
+  "10:00–11:00",
+  "11:00–12:00",
+  "12:00–13:00",
+  "13:00–14:00",
+  "14:00–15:00",
+  "15:00–16:00",
+];
+
 export const DEFAULT_MODULE_PERMISSIONS = {
   Director: ["dashboard", "users", "students", "teachers", "academics", "attendance", "timetable", "finance", "communication", "reports", "settings"],
   Admin: ["dashboard", "users", "students", "teachers", "academics", "attendance", "timetable", "finance", "communication", "reports", "settings"],
@@ -15,10 +47,10 @@ export const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard" },
   { id: "students", label: "Students" },
   { id: "teachers", label: "Teachers & Staff" },
-  { id: "academics", label: "Academics (CEM)" },
+  { id: "academics", label: "Academics" },
   { id: "attendance", label: "Attendance" },
   { id: "timetable", label: "Timetable" },
-  { id: "finance", label: "Finance (DZD)" },
+  { id: "finance", label: "Finance" },
   { id: "communication", label: "Communication" },
   { id: "reports", label: "Reports & Stats" },
   { id: "portal", label: "Parent & Student Portal" },
@@ -27,7 +59,7 @@ export const NAV_ITEMS = [
 ];
 
 export const INITIAL_USERS = [
-  { id: "USR-001", name: "Mr. Yassine", email: "director@wahiba-academy.dz", role: "Director", phone: "+213 550 10 20 30", active: true, lastActive: "2 mins ago" },
+  { id: "USR-001", name: "Mme Wahiba", email: "director@wahiba-academy.dz", role: "Director", phone: "+213 550 10 20 30", active: true, lastActive: "2 mins ago" },
   { id: "USR-002", name: "Samir Benomar", email: "s.benomar@wahiba-academy.dz", role: "Admin", phone: "+213 551 22 33 44", active: true, lastActive: "18 mins ago" },
   { id: "USR-003", name: "Prof. Amine Dali", email: "a.dali@wahiba-academy.dz", role: "Teacher", phone: "+213 552 33 44 55", active: true, lastActive: "1 hr ago" },
   { id: "USR-004", name: "Leila Meziane", email: "l.meziane@wahiba-academy.dz", role: "Accountant", phone: "+213 553 44 55 66", active: true, lastActive: "35 mins ago" },
@@ -38,34 +70,37 @@ export const INITIAL_USERS = [
 ];
 
 export const INITIAL_SESSIONS = [
-  { id: "SES-901", user: "Mr. Yassine (Director)", device: "Chrome · Windows 11", ip: "192.168.1.14", started: "08:15 AM", current: true },
+  { id: "SES-901", user: "Mme Wahiba (Director)", device: "Chrome · Windows 11", ip: "192.168.1.14", started: "08:15 AM", current: true },
   { id: "SES-902", user: "Leila Meziane (Accountant)", device: "Edge · Windows 10", ip: "192.168.1.22", started: "08:40 AM", current: false },
   { id: "SES-903", user: "Prof. Amine Dali (Teacher)", device: "Safari · iPadOS", ip: "192.168.1.48", started: "09:05 AM", current: false },
 ];
 
 export const INITIAL_AUDIT_LOG = [
-  { id: "LOG-401", actor: "Mr. Yassine", action: "Updated CEM Tuition Rate (4AM)", module: "Finance", time: "10:42 AM" },
-  { id: "LOG-402", actor: "Samir Benomar", action: "Transferred Rayan Haddad to 2AM-C (Grp 1)", module: "Students", time: "09:50 AM" },
+  { id: "LOG-401", actor: "Mme Wahiba", action: "Updated CEM Tuition Rate (4AM-G1)", module: "Finance", time: "10:42 AM" },
+  { id: "LOG-402", actor: "Samir Benomar", action: "Transferred Rayan Haddad to 2AM-G1", module: "Students", time: "09:50 AM" },
   { id: "LOG-403", actor: "Leila Meziane", action: "Recorded payment for INV-2026-0891 (45,000 DZD)", module: "Finance", time: "09:15 AM" },
-  { id: "LOG-404", actor: "Prof. Amine Dali", action: "Recorded 4AM-A Mathematics absence", module: "Attendance", time: "08:45 AM" },
+  { id: "LOG-404", actor: "Prof. Amine Dali", action: "Recorded 4AM-G1 Mathématiques absence", module: "Attendance", time: "08:45 AM" },
 ];
 
 export const INITIAL_STUDENTS = [
-  { id: "STU-26-0412", name: "Yasmine Mansouri", class: "4AM-A", group: "Group 1", academicYear: "2026–2027", track: "CEM", phone: "+213 554 12 89 01", address: "Hydra, Algiers", attendance: "98.2%", status: "Active", health: "No known allergies. Mild myopia (glasses)." },
-  { id: "STU-26-0413", name: "Adam Belkacem", class: "4AM-A", group: "Group 1", academicYear: "2026–2027", track: "CEM", phone: "+213 551 44 21 90", address: "Kouba, Algiers", attendance: "94.5%", status: "Active", health: "Asthma (inhaler kept with nurse)." },
-  { id: "STU-26-0418", name: "Lina Toumi", class: "3AM-B", group: "Group 2", academicYear: "2026–2027", track: "CEM", phone: "+213 662 09 17 33", address: "El Biar, Algiers", attendance: "91.0%", status: "Active", health: "None reported." },
-  { id: "STU-26-0421", name: "Rayan Haddad", class: "2AM-C", group: "Group 1", academicYear: "2026–2027", track: "CEM", phone: "+213 770 88 45 12", address: "Bir Mourad Rais", attendance: "86.4%", status: "Pending", health: "Peanut allergy (strict avoidance)." },
-  { id: "STU-26-0425", name: "Sarah Bouzid", class: "4AM-B", group: "Group 2", academicYear: "2026–2027", track: "CEM", phone: "+213 558 31 04 77", address: "Bab Ezzouar", attendance: "99.1%", status: "Active", health: "None reported." },
-  { id: "STU-26-0430", name: "Mehdi Zerrouki", class: "3AM-A", group: "Group 1", academicYear: "2026–2027", track: "CEM", phone: "+213 661 73 20 55", address: "Hussein Dey", attendance: "79.5%", status: "Overdue Fee", health: "None reported." },
-  { id: "STU-26-0434", name: "Ines Rahmani", class: "1AM-A", group: "Group 1", academicYear: "2026–2027", track: "CEM", phone: "+213 550 19 66 84", address: "Cheraga, Algiers", attendance: "96.0%", status: "Active", health: "None reported." },
+  { id: "STU-001", name: "Yasmine Mansouri", class: "4AM-G1", group: "G1", academicYear: "2026–2027", track: "CEM", phone: "+213 554 12 89 01", address: "Hydra, Algiers", attendance: "98.2%", status: "Active", health: "No known allergies. Mild myopia (glasses)." },
+  { id: "STU-002", name: "Adam Belkacem", class: "4AM-G1", group: "G1", academicYear: "2026–2027", track: "CEM", phone: "+213 551 44 21 90", address: "Kouba, Algiers", attendance: "94.5%", status: "Active", health: "Asthma (inhaler kept with nurse)." },
+  { id: "STU-003", name: "Lina Toumi", class: "3AM-G2", group: "G2", academicYear: "2026–2027", track: "CEM", phone: "+213 662 09 17 33", address: "El Biar, Algiers", attendance: "91.0%", status: "Active", health: "None reported." },
+  { id: "STU-004", name: "Rayan Haddad", class: "2AM-G1", group: "G1", academicYear: "2026–2027", track: "CEM", phone: "+213 770 88 45 12", address: "Bir Mourad Rais", attendance: "86.4%", status: "Pending", health: "Peanut allergy (strict avoidance)." },
+  { id: "STU-005", name: "Sarah Bouzid", class: "4AM-G2", group: "G2", academicYear: "2026–2027", track: "CEM", phone: "+213 558 31 04 77", address: "Bab Ezzouar", attendance: "99.1%", status: "Active", health: "None reported." },
+  { id: "STU-006", name: "Mehdi Zerrouki", class: "3AM-G1", group: "G1", academicYear: "2026–2027", track: "CEM", phone: "+213 661 73 20 55", address: "Hussein Dey", attendance: "79.5%", status: "Overdue Fee", health: "None reported." },
+  { id: "STU-007", name: "Ines Rahmani", class: "1AM-G1", group: "G1", academicYear: "2026–2027", track: "CEM", phone: "+213 550 19 66 84", address: "Cheraga, Algiers", attendance: "96.0%", status: "Active", health: "None reported." },
+  { id: "STU-008", name: "Walid Benmahmoud", class: "1AS-G1", group: "G1", academicYear: "2026–2027", track: "Lycée", phone: "+213 552 84 11 20", address: "Dely Ibrahim, Algiers", attendance: "95.2%", status: "Active", health: "None reported." },
+  { id: "STU-009", name: "Meriem Khelifi", class: "2AS-G2", group: "G2", academicYear: "2026–2027", track: "Lycée", phone: "+213 663 45 92 14", address: "Ben Aknoun, Algiers", attendance: "97.8%", status: "Active", health: "None reported." },
+  { id: "STU-010", name: "Anis Boudjema", class: "3AS-G1", group: "G1", academicYear: "2026–2027", track: "Lycée", phone: "+213 771 30 68 95", address: "Hydra, Algiers", attendance: "93.4%", status: "Active", health: "None reported." },
 ];
 
 export const INITIAL_TEACHERS = [
-  { id: "TCH-104", name: "Prof. Amine Dali", email: "a.dali@wahiba-academy.dz", subject: "Mathematics", classes: ["1AM-A", "3AM-A", "4AM-A"], hoursPerWeek: 20, contract: "Permanent (CDI)", qualification: "Master in Applied Mathematics", status: "Active", attendance: "Present" },
-  { id: "TCH-109", name: "Prof. Karim Benali", email: "k.benali@wahiba-academy.dz", subject: "Physics & Technology", classes: ["2AM-A", "3AM-A", "4AM-B"], hoursPerWeek: 18, contract: "Permanent (CDI)", qualification: "License in Physics", status: "Active", attendance: "Present" },
-  { id: "TCH-112", name: "Prof. Salma Kaci", email: "s.kaci@wahiba-academy.dz", subject: "Arabic Language", classes: ["1AM-A", "2AM-A", "4AM-A"], hoursPerWeek: 16, contract: "Permanent (CDI)", qualification: "CAPES Arabic Literature", status: "Active", attendance: "Present" },
-  { id: "TCH-118", name: "Prof. Nadia Ferhat", email: "n.ferhat@wahiba-academy.dz", subject: "English Language", classes: ["2AM-C", "3AM-B", "4AM-B"], hoursPerWeek: 18, contract: "Fixed-Term (CDD)", qualification: "Master in English Didactics", status: "Active", attendance: "Absent" },
-  { id: "TCH-125", name: "Prof. Tariq Ziani", email: "t.ziani@wahiba-academy.dz", subject: "Natural Sciences", classes: ["1AM-A", "3AM-B", "4AM-A"], hoursPerWeek: 15, contract: "Permanent (CDI)", qualification: "Master in Biology", status: "Active", attendance: "Present" },
+  { id: "TCH-001", name: "Prof. Amine Dali", email: "a.dali@wahiba-academy.dz", subject: "Mathématiques", classes: ["1AM-G1", "3AM-G1", "4AM-G1", "3AS-G1"], hoursPerWeek: 20, contract: "Permanent (CDI)", qualification: "Master in Applied Mathematics", status: "Active", attendance: "Present" },
+  { id: "TCH-002", name: "Prof. Karim Benali", email: "k.benali@wahiba-academy.dz", subject: "Physiques", classes: ["2AM-G1", "3AM-G1", "4AM-G2", "2AS-G1"], hoursPerWeek: 18, contract: "Permanent (CDI)", qualification: "License in Physics", status: "Active", attendance: "Present" },
+  { id: "TCH-003", name: "Prof. Salma Kaci", email: "s.kaci@wahiba-academy.dz", subject: "Langue arabe", classes: ["1AM-G1", "2AM-G1", "4AM-G1", "1AS-G1"], hoursPerWeek: 16, contract: "Permanent (CDI)", qualification: "CAPES Arabic Literature", status: "Active", attendance: "Present" },
+  { id: "TCH-004", name: "Prof. Nadia Ferhat", email: "n.ferhat@wahiba-academy.dz", subject: "Langue anglaise", classes: ["2AM-G2", "3AM-G2", "4AM-G2", "2AS-G2", "3AS-G1"], hoursPerWeek: 18, contract: "Fixed-Term (CDD)", qualification: "Master in English Didactics", status: "Active", attendance: "Absent" },
+  { id: "TCH-005", name: "Prof. Tariq Ziani", email: "t.ziani@wahiba-academy.dz", subject: "Sciences de la nature et de la vie (SNV)", classes: ["1AM-G1", "3AM-G2", "4AM-G1", "1AS-G1", "3AS-G1"], hoursPerWeek: 15, contract: "Permanent (CDI)", qualification: "Master in Biology", status: "Active", attendance: "Present" },
 ];
 
 export const INITIAL_STAFF = [
@@ -76,33 +111,96 @@ export const INITIAL_STAFF = [
 ];
 
 export const INITIAL_SUBJECTS = [
-  { id: "SUB-01", name: "Arabic Language", coeff: 5, level: "CEM & Lycée" },
-  { id: "SUB-02", name: "Mathematics", coeff: 4, level: "CEM & Lycée" },
-  { id: "SUB-03", name: "French Language", coeff: 3, level: "CEM & Lycée" },
-  { id: "SUB-04", name: "Physics & Technology", coeff: 2, level: "CEM & Lycée" },
-  { id: "SUB-05", name: "Natural Sciences", coeff: 2, level: "CEM & Lycée" },
-  { id: "SUB-06", name: "English Language", coeff: 2, level: "CEM & Lycée" },
-  { id: "SUB-07", name: "History & Geography", coeff: 3, level: "CEM & Lycée" },
+  // CEM
+  { id: "SUB-01", name: "Langue arabe", coeff: 5, level: "CEM" },
+  { id: "SUB-02", name: "Mathématiques", coeff: 4, level: "CEM" },
+  { id: "SUB-03", name: "Langue française", coeff: 3, level: "CEM" },
+  { id: "SUB-04", name: "Langue anglaise", coeff: 2, level: "CEM" },
+  { id: "SUB-05", name: "Sciences de la nature et de la vie (SNV)", coeff: 2, level: "CEM" },
+  { id: "SUB-06", name: "Physiques", coeff: 2, level: "CEM" },
+  { id: "SUB-07", name: "Histoire et Géographie", coeff: 3, level: "CEM" },
+  { id: "SUB-08", name: "Éducation islamique", coeff: 2, level: "CEM" },
+  { id: "SUB-09", name: "Éducation civique", coeff: 1, level: "CEM" },
+  // Lycée
+  { id: "SUB-10", name: "Langue et littérature arabe", coeff: 5, level: "Lycée" },
+  { id: "SUB-11", name: "Mathématiques (Lycée)", coeff: 5, level: "Lycée" },
+  { id: "SUB-12", name: "Physiques (Lycée)", coeff: 4, level: "Lycée" },
+  { id: "SUB-13", name: "Sciences de la nature et de la vie (SNV) (Lycée)", coeff: 4, level: "Lycée" },
+  { id: "SUB-14", name: "Langue française (Lycée)", coeff: 3, level: "Lycée" },
+  { id: "SUB-15", name: "Langue anglaise (Lycée)", coeff: 3, level: "Lycée" },
+  { id: "SUB-16", name: "Histoire et Géographie (Lycée)", coeff: 3, level: "Lycée" },
+  { id: "SUB-17", name: "Sciences islamiques", coeff: 2, level: "Lycée" },
+  { id: "SUB-18", name: "Philosophie", coeff: 3, level: "Lycée" },
 ];
 
 export const INITIAL_CLASSES = [
-  { id: "CLS-1A", name: "1AM-A", level: "1AM (Foundation)", groups: ["Group 1", "Group 2"], studentsCount: 30 },
-  { id: "CLS-2C", name: "2AM-C", level: "2AM (Core CEM)", groups: ["Group 1", "Group 2"], studentsCount: 28 },
-  { id: "CLS-3A", name: "3AM-A", level: "3AM (Core CEM)", groups: ["Group 1", "Group 2"], studentsCount: 31 },
-  { id: "CLS-3B", name: "3AM-B", level: "3AM (Core CEM)", groups: ["Group 1", "Group 2"], studentsCount: 30 },
-  { id: "CLS-4A", name: "4AM-A", level: "4AM (CEM) & 1AS–3AS (Lycée)", groups: ["Group 1", "Group 2"], studentsCount: 30 },
-  { id: "CLS-4B", name: "4AM-B", level: "4AM (CEM) & 1AS–3AS (Lycée)", groups: ["Group 1", "Group 2"], studentsCount: 30 },
+  { id: "CLS-1AM-G1", name: "1AM-G1", level: "1AM (CEM)", groups: ["G1"], studentsCount: 28 },
+  { id: "CLS-1AM-G2", name: "1AM-G2", level: "1AM (CEM)", groups: ["G2"], studentsCount: 27 },
+  { id: "CLS-2AM-G1", name: "2AM-G1", level: "2AM (CEM)", groups: ["G1"], studentsCount: 29 },
+  { id: "CLS-2AM-G2", name: "2AM-G2", level: "2AM (CEM)", groups: ["G2"], studentsCount: 28 },
+  { id: "CLS-3AM-G1", name: "3AM-G1", level: "3AM (CEM)", groups: ["G1"], studentsCount: 30 },
+  { id: "CLS-3AM-G2", name: "3AM-G2", level: "3AM (CEM)", groups: ["G2"], studentsCount: 29 },
+  { id: "CLS-4AM-G1", name: "4AM-G1", level: "4AM (CEM)", groups: ["G1"], studentsCount: 30 },
+  { id: "CLS-4AM-G2", name: "4AM-G2", level: "4AM (CEM)", groups: ["G2"], studentsCount: 30 },
+  { id: "CLS-1AS-G1", name: "1AS-G1", level: "1AS (Lycée)", groups: ["G1"], studentsCount: 32 },
+  { id: "CLS-1AS-G2", name: "1AS-G2", level: "1AS (Lycée)", groups: ["G2"], studentsCount: 31 },
+  { id: "CLS-2AS-G1", name: "2AS-G1", level: "2AS (Lycée)", groups: ["G1"], studentsCount: 29 },
+  { id: "CLS-2AS-G2", name: "2AS-G2", level: "2AS (Lycée)", groups: ["G2"], studentsCount: 28 },
+  { id: "CLS-3AS-G1", name: "3AS-G1", level: "3AS (Lycée)", groups: ["G1"], studentsCount: 34 },
+  { id: "CLS-3AS-G2", name: "3AS-G2", level: "3AS (Lycée)", groups: ["G2"], studentsCount: 33 },
 ];
 
 export const INITIAL_TIMETABLE = [
-  { id: "TT-01", day: "Sunday", time: "08:30–10:30", class: "4AM-A", subject: "Mathematics", teacher: "Prof. Amine Dali", room: "R204" },
-  { id: "TT-02", day: "Sunday", time: "10:45–12:15", class: "4AM-A", subject: "Physics & Technology", teacher: "Prof. Karim Benali", room: "Lab 1" },
-  { id: "TT-03", day: "Monday", time: "08:30–10:00", class: "4AM-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R204" },
-  { id: "TT-04", day: "Monday", time: "10:15–12:15", class: "4AM-A", subject: "Natural Sciences", teacher: "Prof. Tariq Ziani", room: "Lab 2" },
-  { id: "TT-05", day: "Tuesday", time: "08:30–10:30", class: "4AM-A", subject: "French Language", teacher: "Prof. Rym Haddadi", room: "R204" },
-  { id: "TT-06", day: "Tuesday", time: "10:45–12:15", class: "4AM-A", subject: "English Language", teacher: "Prof. Nadia Ferhat", room: "R204" },
-  { id: "TT-07", day: "Wednesday", time: "08:30–10:30", class: "4AM-A", subject: "Mathematics", teacher: "Prof. Amine Dali", room: "R204" },
-  { id: "TT-08", day: "Thursday", time: "08:30–10:30", class: "4AM-A", subject: "History & Geography", teacher: "Prof. Mourad Saadi", room: "R204" },
+  // 4AM-A full 08:00–16:00 schedule
+  { id: "TT-01", day: "Sunday", time: "08:00–09:00", class: "4AM-A", subject: "Mathematics", teacher: "Prof. Amine Dali", room: "R204" },
+  { id: "TT-02", day: "Sunday", time: "09:00–10:00", class: "4AM-A", subject: "Mathematics", teacher: "Prof. Amine Dali", room: "R204" },
+  { id: "TT-03", day: "Sunday", time: "10:00–11:00", class: "4AM-A", subject: "Physics & Technology", teacher: "Prof. Karim Benali", room: "Lab 1" },
+  { id: "TT-04", day: "Sunday", time: "11:00–12:00", class: "4AM-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R204" },
+  { id: "TT-05", day: "Sunday", time: "13:00–14:00", class: "4AM-A", subject: "French Language", teacher: "Prof. Rym Haddadi", room: "R204" },
+  { id: "TT-06", day: "Sunday", time: "14:00–15:00", class: "4AM-A", subject: "History & Geography", teacher: "Prof. Mourad Saadi", room: "R204" },
+  { id: "TT-07", day: "Sunday", time: "15:00–16:00", class: "4AM-A", subject: "English Language", teacher: "Prof. Nadia Ferhat", room: "R204" },
+
+  { id: "TT-08", day: "Monday", time: "08:00–09:00", class: "4AM-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R204" },
+  { id: "TT-09", day: "Monday", time: "09:00–10:00", class: "4AM-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R204" },
+  { id: "TT-10", day: "Monday", time: "10:00–11:00", class: "4AM-A", subject: "Natural Sciences", teacher: "Prof. Tariq Ziani", room: "Lab 2" },
+  { id: "TT-11", day: "Monday", time: "11:00–12:00", class: "4AM-A", subject: "Natural Sciences", teacher: "Prof. Tariq Ziani", room: "Lab 2" },
+  { id: "TT-12", day: "Monday", time: "13:00–14:00", class: "4AM-A", subject: "Mathematics", teacher: "Prof. Amine Dali", room: "R204" },
+  { id: "TT-13", day: "Monday", time: "14:00–15:00", class: "4AM-A", subject: "Physics & Technology", teacher: "Prof. Karim Benali", room: "Lab 1" },
+  { id: "TT-14", day: "Monday", time: "15:00–16:00", class: "4AM-A", subject: "History & Geography", teacher: "Prof. Mourad Saadi", room: "R204" },
+
+  { id: "TT-15", day: "Tuesday", time: "08:00–09:00", class: "4AM-A", subject: "French Language", teacher: "Prof. Rym Haddadi", room: "R204" },
+  { id: "TT-16", day: "Tuesday", time: "09:00–10:00", class: "4AM-A", subject: "English Language", teacher: "Prof. Nadia Ferhat", room: "R204" },
+  { id: "TT-17", day: "Tuesday", time: "10:00–11:00", class: "4AM-A", subject: "Mathematics", teacher: "Prof. Amine Dali", room: "R204" },
+  { id: "TT-18", day: "Tuesday", time: "11:00–12:00", class: "4AM-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R204" },
+  { id: "TT-19", day: "Tuesday", time: "13:00–14:00", class: "4AM-A", subject: "Natural Sciences", teacher: "Prof. Tariq Ziani", room: "Lab 2" },
+  { id: "TT-20", day: "Tuesday", time: "14:00–15:00", class: "4AM-A", subject: "French Language", teacher: "Prof. Rym Haddadi", room: "R204" },
+  { id: "TT-21", day: "Tuesday", time: "15:00–16:00", class: "4AM-A", subject: "Mathematics", teacher: "Prof. Amine Dali", room: "R204" },
+
+  { id: "TT-22", day: "Wednesday", time: "08:00–09:00", class: "4AM-A", subject: "Mathematics", teacher: "Prof. Amine Dali", room: "R204" },
+  { id: "TT-23", day: "Wednesday", time: "09:00–10:00", class: "4AM-A", subject: "Physics & Technology", teacher: "Prof. Karim Benali", room: "Lab 1" },
+  { id: "TT-24", day: "Wednesday", time: "10:00–11:00", class: "4AM-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R204" },
+  { id: "TT-25", day: "Wednesday", time: "11:00–12:00", class: "4AM-A", subject: "English Language", teacher: "Prof. Nadia Ferhat", room: "R204" },
+  { id: "TT-26", day: "Wednesday", time: "13:00–14:00", class: "4AM-A", subject: "History & Geography", teacher: "Prof. Mourad Saadi", room: "R204" },
+  { id: "TT-27", day: "Wednesday", time: "14:00–15:00", class: "4AM-A", subject: "Natural Sciences", teacher: "Prof. Tariq Ziani", room: "Lab 2" },
+  { id: "TT-28", day: "Wednesday", time: "15:00–16:00", class: "4AM-A", subject: "French Language", teacher: "Prof. Rym Haddadi", room: "R204" },
+
+  { id: "TT-29", day: "Thursday", time: "08:00–09:00", class: "4AM-A", subject: "History & Geography", teacher: "Prof. Mourad Saadi", room: "R204" },
+  { id: "TT-30", day: "Thursday", time: "09:00–10:00", class: "4AM-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R204" },
+  { id: "TT-31", day: "Thursday", time: "10:00–11:00", class: "4AM-A", subject: "Mathematics", teacher: "Prof. Amine Dali", room: "R204" },
+  { id: "TT-32", day: "Thursday", time: "11:00–12:00", class: "4AM-A", subject: "English Language", teacher: "Prof. Nadia Ferhat", room: "R204" },
+  { id: "TT-33", day: "Thursday", time: "13:00–14:00", class: "4AM-A", subject: "Physics & Technology", teacher: "Prof. Karim Benali", room: "Lab 1" },
+  { id: "TT-34", day: "Thursday", time: "14:00–15:00", class: "4AM-A", subject: "Natural Sciences", teacher: "Prof. Tariq Ziani", room: "Lab 2" },
+  { id: "TT-35", day: "Thursday", time: "15:00–16:00", class: "4AM-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R204" },
+
+  // Sample 08:00–16:00 slots for Lycée & other CEM classes
+  { id: "TT-36", day: "Sunday", time: "08:00–09:00", class: "1AM-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R101" },
+  { id: "TT-37", day: "Sunday", time: "14:00–15:00", class: "1AM-A", subject: "Natural Sciences", teacher: "Prof. Tariq Ziani", room: "Lab 2" },
+  { id: "TT-38", day: "Sunday", time: "08:00–09:00", class: "1AS-A", subject: "Arabic Language", teacher: "Prof. Salma Kaci", room: "R301" },
+  { id: "TT-39", day: "Sunday", time: "15:00–16:00", class: "1AS-A", subject: "Natural Sciences", teacher: "Prof. Tariq Ziani", room: "Lab 2" },
+  { id: "TT-40", day: "Monday", time: "08:00–09:00", class: "2AS-A", subject: "Physics & Technology", teacher: "Prof. Karim Benali", room: "Lab 1" },
+  { id: "TT-41", day: "Monday", time: "14:00–15:00", class: "2AS-A", subject: "English Language", teacher: "Prof. Nadia Ferhat", room: "R302" },
+  { id: "TT-42", day: "Tuesday", time: "08:00–09:00", class: "3AS-A", subject: "Mathematics", teacher: "Prof. Amine Dali", room: "R303" },
+  { id: "TT-43", day: "Tuesday", time: "15:00–16:00", class: "3AS-A", subject: "Natural Sciences", teacher: "Prof. Tariq Ziani", room: "Lab 2" },
 ];
 
 export const INITIAL_INVOICES = [
@@ -119,7 +217,7 @@ export const INITIAL_EXPENSES = [
 ];
 
 export const INITIAL_NOTIFICATIONS = [
-  { id: "NTF-01", type: "General Announcement", audience: "All Parents & Students", title: "Term 1 Examination Period Schedule", body: "Term 1 exams will run from Dec 08 to Dec 18 for all 1AM–4AM classes.", time: "2h ago" },
+  { id: "NTF-01", type: "General Announcement", audience: "All Parents & Students", title: "Term 1 Examination Period Schedule", body: "Term 1 exams will run from Dec 08 to Dec 18 for all 1AM–4AM & 1AS–3AS classes.", time: "2h ago" },
   { id: "NTF-02", type: "Absence Alert", audience: "Parents (3AM-A)", title: "Student Absence Notification", body: "Automated absence notice sent to guardians of Mehdi Zerrouki.", time: "5h ago" },
   { id: "NTF-03", type: "Payment Reminder", audience: "Parents (Overdue)", title: "Term 1 Tuition Installment Reminder", body: "Reminder sent for overdue installment on INV-2026-0894.", time: "1d ago" },
   { id: "NTF-04", type: "Upcoming Event", audience: "Teachers & Parents", title: "Parent–Teacher Open Day", body: "Scheduled for Dec 07 from 09:00 AM to 03:00 PM.", time: "2d ago" },

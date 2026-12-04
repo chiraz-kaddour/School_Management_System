@@ -61,9 +61,10 @@ export default function Attendance() {
                 {classesList.map((c) => <option key={c.id} value={c.name}>Class {c.name}</option>)}
               </select>
               <select value={rollCallSubject} onChange={(e) => setRollCallSubject(e.target.value)} className="bg-slate-100 rounded-full px-4 py-2 text-xs font-semibold">
-                <option>Mathematics (08:30–10:30)</option>
-                <option>Physics & Technology (10:45–12:15)</option>
-                <option>Arabic Language (14:00–16:00)</option>
+                <option>Mathematics (08:00–09:00)</option>
+                <option>Physics & Technology (10:00–11:00)</option>
+                <option>Arabic Language (13:00–14:00)</option>
+                <option>English Language (15:00–16:00)</option>
               </select>
             </div>
             <button

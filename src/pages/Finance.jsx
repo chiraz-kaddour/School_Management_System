@@ -144,7 +144,7 @@ export default function Finance() {
 
       {financeTab === "rates" && (
         <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
-          <h3 className="font-semibold">Defined CEM Tuition Fees (DZD)</h3>
+          <h3 className="font-semibold">Defined Tuition Fees (CEM & Lycée · DZD)</h3>
           {tuitionRates.map((r, idx) => (
             <div key={r.level} className="bg-slate-50 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
               <span className="font-semibold text-sm">{r.level}</span>

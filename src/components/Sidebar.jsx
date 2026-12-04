@@ -3,11 +3,11 @@ import BrandMark from "./BrandMark";
 
 export default function Sidebar() {
   const {
-    currentRole,
     activePage,
     setActivePage,
     schoolConfig,
     visibleNavItems,
+    t,
   } = useApp();
 
   return (
@@ -17,7 +17,7 @@ export default function Sidebar() {
           <BrandMark size={34} label={schoolConfig.name} />
           <div>
             <span className="font-bold text-base tracking-tight text-ink-primary block leading-none">{schoolConfig.name}</span>
-            <span className="text-[11px] font-medium text-ink-secondary">CEM & Lycée · {currentRole}</span>
+            <span className="text-[11px] font-medium text-ink-secondary">CEM & Lycée</span>
           </div>
         </div>
         <nav className="flex lg:flex-col gap-1 overflow-x-auto pb-2 lg:pb-0">
@@ -32,7 +32,7 @@ export default function Sidebar() {
                 }`}
               >
                 <span className={`w-2 h-2 rounded-full ${active ? "bg-white" : "bg-slate-300"}`} />
-                {item.label}
+                {t.nav[item.id] || item.label}
               </button>
             );
           })}
