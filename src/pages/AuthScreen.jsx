@@ -1,7 +1,9 @@
 import { useState } from "react";
 import BrandMark from "../components/BrandMark";
+import { useApp } from "../context/AppContext";
 
 export default function AuthScreen({ onLogin, schoolName }) {
+  const { t, schoolConfig, setSchoolConfig } = useApp();
   const [mode, setMode] = useState("login");
   const [email, setEmail] = useState("director@wahiba-academy.dz");
   const [password, setPassword] = useState("Hello There!");
@@ -15,10 +17,19 @@ export default function AuthScreen({ onLogin, schoolName }) {
           <span className="font-bold text-base tracking-tight text-ink-primary">{schoolName}</span>
         </div>
         <div className="hidden sm:flex items-center gap-5 text-sm font-medium text-ink-secondary">
-          <button onClick={() => setMode("login")} className="hover:text-ink-primary">Sign In</button>
-          <button onClick={() => setMode("forgot")} className="hover:text-ink-primary">Reset Password</button>
-          <button onClick={() => setMode("change")} className="hover:text-ink-primary">Change Password</button>
+          <button onClick={() => setMode("login")} className="hover:text-ink-primary">{t.auth.signIn}</button>
+          <button onClick={() => setMode("forgot")} className="hover:text-ink-primary">{t.auth.forgot}</button>
+          <button onClick={() => setMode("change")} className="hover:text-ink-primary">{t.auth.changePwd}</button>
         </div>
+        <select
+          value={schoolConfig.language}
+          onChange={(e) => setSchoolConfig({ ...schoolConfig, language: e.target.value })}
+          className="bg-slate-100 rounded-full px-3 py-1 text-xs font-semibold text-ink-primary focus:outline-none cursor-pointer"
+        >
+          <option value="Français">Français</option>
+          <option value="English">English</option>
+          <option value="العربية">العربية</option>
+        </select>
       </div>
 
       {mode === "login" && (
@@ -33,17 +44,17 @@ export default function AuthScreen({ onLogin, schoolName }) {
                 Academy Portal
               </h1>
               <p className="text-ink-secondary text-sm md:text-base mt-3">
-                CEM & Lycée · Secure access for staff, parents & students.
+                {t.auth.subtitle}
               </p>
             </div>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-ink-primary mb-1.5">School Email Address</label>
+                <label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.email}</label>
                 <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-primary focus:bg-white transition" />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-ink-primary mb-1.5">Password</label>
+                <label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.password}</label>
                 <div className="relative">
                   <input type={showPass ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm pr-16 focus:outline-none focus:border-brand-primary focus:bg-white transition" />
                   <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-primary">
@@ -56,13 +67,13 @@ export default function AuthScreen({ onLogin, schoolName }) {
                   <input type="checkbox" defaultChecked className="rounded text-brand-primary" />
                   Keep session active
                 </label>
-                <button onClick={() => setMode("forgot")} className="font-semibold text-brand-primary hover:underline">Forgot / Reset password?</button>
+                <button onClick={() => setMode("forgot")} className="font-semibold text-brand-primary hover:underline">{t.auth.forgot}</button>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-3 pt-1">
               <button onClick={() => onLogin("Director")} className="bg-brand-primary hover:bg-brand-hover text-white font-semibold text-sm px-8 py-3 rounded-full transition shadow-sm">
-                Sign in
+                {t.auth.signIn}
               </button>
             </div>
           </div>
@@ -70,18 +81,18 @@ export default function AuthScreen({ onLogin, schoolName }) {
           <div className="showcase-grad rounded-[28px] p-8 md:p-10 text-white flex flex-col justify-between gap-8 shadow-card">
             <div className="space-y-4">
               <span className="inline-block bg-white/15 border border-white/20 px-4 py-1.5 rounded-full text-xs font-semibold">
-                Academic Year 2026–2027 · CEM & Lycée
+                {t.auth.yearBadge}
               </span>
               <h2 className="text-2xl md:text-3xl font-bold leading-snug">
                 {schoolName}
               </h2>
               <p className="text-slate-200 text-sm leading-relaxed">
-                All-in-one school management for CEM & Lycée: student life, smart attendance, conflict-free timetables, DZD finance, and a dedicated Parent & Student Portal.
+                {t.auth.desc}
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
-              {[["480", "Students"], ["95.4%", "Attendance"], ["36", "Teachers"]].map(([val, lbl]) => (
+              {[["480", t.auth.studentsLbl], ["95.4%", t.auth.attendanceLbl], ["36", t.auth.teachersLbl]].map(([val, lbl]) => (
                 <div key={lbl} className="bg-white/10 border border-white/20 backdrop-blur rounded-2xl p-4">
                   <div className="text-xl md:text-2xl font-bold">{val}</div>
                   <div className="text-xs text-slate-200 mt-1">{lbl}</div>

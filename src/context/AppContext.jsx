@@ -5,7 +5,7 @@ import { TRANSLATIONS } from "../data/translations";
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [currentRole, setCurrentRole] = useState("Director");
   const [activePage, setActivePage] = useState("dashboard");
   const [globalSearch, setGlobalSearch] = useState("");
@@ -23,11 +23,12 @@ export function AppProvider({ children }) {
     level: "CEM & Lycée (1AM–4AM, 1AS–3AS)",
     director: "Mme Wahiba",
     address: "Hydra, Algiers, Algeria",
-    language: "English",
+    language: localStorage.getItem("edusight_lang") || "Français",
     logoColor: "#1D8BF8",
   });
 
   useEffect(() => {
+    localStorage.setItem("edusight_lang", schoolConfig.language);
     document.documentElement.dir = schoolConfig.language === "العربية" ? "rtl" : "ltr";
     document.documentElement.lang = schoolConfig.language === "Français" ? "fr" : schoolConfig.language === "العربية" ? "ar" : "en";
   }, [schoolConfig.language]);
