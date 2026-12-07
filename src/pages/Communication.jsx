@@ -27,7 +27,7 @@ export default function Communication() {
             setNewNotif({ type: "General Announcement", audience: "All Parents & Students", title: "", body: "" });
             notifyToast("Notification published");
           }}
-          className="lg:col-span-5 bg-white rounded-[24px] p-6 shadow-card space-y-4"
+          className="lg:col-span-5 glass-card rounded-[24px] p-6 space-y-4"
         >
           <h3 className="font-semibold">Publish Announcement / Send Notification</h3>
           <div>
@@ -51,7 +51,7 @@ export default function Communication() {
         </form>
 
         <div className="lg:col-span-7 space-y-5">
-          <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+          <div className="glass-card rounded-[24px] p-6 space-y-3">
             <h3 className="font-semibold">Sent Notifications & Announcements</h3>
             {notifications.map((n) => (
               <div key={n.id} className="bg-slate-50 rounded-xl p-4 space-y-1">
@@ -62,7 +62,7 @@ export default function Communication() {
             ))}
           </div>
 
-          <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+          <div className="glass-card rounded-[24px] p-6 space-y-3">
             <h3 className="font-semibold text-sm">Configure Notification Types</h3>
             <div className="grid grid-cols-2 gap-3">
               {Object.keys(notifTypesConfig).map((k) => (

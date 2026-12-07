@@ -25,7 +25,7 @@ export default function Settings() {
       </div>
 
       {settingsTab === "school" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div><label className="block text-xs font-semibold mb-1.5">School Name</label><input value={schoolConfig.name} onChange={(e) => setSchoolConfig({ ...schoolConfig, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
           <div><label className="block text-xs font-semibold mb-1.5">Director</label><input value={schoolConfig.director} onChange={(e) => setSchoolConfig({ ...schoolConfig, director: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
           <div><label className="block text-xs font-semibold mb-1.5">Address</label><input value={schoolConfig.address} onChange={(e) => setSchoolConfig({ ...schoolConfig, address: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
@@ -39,7 +39,7 @@ export default function Settings() {
       )}
 
       {settingsTab === "coefficients" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+        <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Subject Coefficients Configuration</h3>
           {subjects.map((sub) => (
             <div key={sub.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-sm">
@@ -51,7 +51,7 @@ export default function Settings() {
       )}
 
       {settingsTab === "backup" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card flex flex-wrap gap-4 items-center justify-between">
+        <div className="glass-card rounded-[24px] p-6 flex flex-wrap gap-4 items-center justify-between">
           <div>
             <h3 className="font-semibold">Backup & Restore School Data</h3>
             <p className="text-xs text-ink-secondary mt-1">Export all students, teachers, timetables, and financial records as JSON or restore from a backup file.</p>
@@ -67,7 +67,7 @@ export default function Settings() {
       )}
 
       {settingsTab === "audit" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+        <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Important Modifications Review</h3>
           {auditLog.map((log) => (
             <div key={log.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-xs">

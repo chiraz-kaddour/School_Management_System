@@ -1,7 +1,7 @@
 export const ROLES = ["Director", "Admin", "Teacher", "Accountant", "School Secretary", "IT Admin", "Parent", "Student"];
 
 export const ROLE_BACKGROUNDS = {
-  Director: "linear-gradient(135deg, #7cebe0 0%, #93c5fd 52%, #a5b4fc 100%)",
+  Director: "linear-gradient(135deg, #6ee7b7 0%, #3b82f6 52%, #8b5cf6 100%)",
   Admin: "linear-gradient(135deg, #bae6fd 0%, #c7d2fe 52%, #ddd6fe 100%)",
   Teacher: "linear-gradient(135deg, #a7f3d0 0%, #99f6e4 52%, #bae6fd 100%)",
   Accountant: "linear-gradient(135deg, #fde68a 0%, #fed7aa 52%, #fecaca 100%)",
@@ -217,7 +217,7 @@ export const INITIAL_EXPENSES = [
 ];
 
 export const INITIAL_NOTIFICATIONS = [
-  { id: "NTF-01", type: "General Announcement", audience: "All Parents & Students", title: "Term 1 Examination Period Schedule", body: "Term 1 exams will run from Dec 08 to Dec 18 for all 1AM–4AM & 1AS–3AS classes.", time: "2h ago" },
+  { id: "NTF-01", type: "General Announcement", audience: "All Parents & Students", title: "Période scolaire", body: "Term 1 exams will run from Dec 08 to Dec 18 for all 1AM–4AM & 1AS–3AS classes.", time: "2h ago" },
   { id: "NTF-02", type: "Absence Alert", audience: "Parents (3AM-A)", title: "Student Absence Notification", body: "Automated absence notice sent to guardians of Mehdi Zerrouki.", time: "5h ago" },
   { id: "NTF-03", type: "Payment Reminder", audience: "Parents (Overdue)", title: "Term 1 Tuition Installment Reminder", body: "Reminder sent for overdue installment on INV-2026-0894.", time: "1d ago" },
   { id: "NTF-04", type: "Upcoming Event", audience: "Teachers & Parents", title: "Parent–Teacher Open Day", body: "Scheduled for Dec 07 from 09:00 AM to 03:00 PM.", time: "2d ago" },

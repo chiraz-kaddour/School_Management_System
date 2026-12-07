@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import { useApp } from "./context/AppContext";
 import AuthScreen from "./pages/AuthScreen";
 import Sidebar from "./components/Sidebar";
@@ -33,6 +35,19 @@ const PAGES = {
 
 export default function App() {
   const { isAuthenticated, setIsAuthenticated, setCurrentRole, setActivePage, activePage, schoolConfig } = useApp();
+  const pageContainerRef = useRef(null);
+
+  useEffect(() => {
+    if (!isAuthenticated || !pageContainerRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        pageContainerRef.current,
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", clearProps: "transform" }
+      );
+    }, pageContainerRef);
+    return () => ctx.revert();
+  }, [activePage, isAuthenticated]);
 
   if (!isAuthenticated) {
     return (
@@ -50,12 +65,16 @@ export default function App() {
   const Page = PAGES[activePage] || Dashboard;
 
   return (
-    <div className="min-h-screen p-4 md:p-6 flex flex-col lg:flex-row gap-6 max-w-[1600px] mx-auto">
+    <div className="min-h-screen p-3 md:p-5 flex flex-col lg:flex-row gap-4 max-w-[1600px] mx-auto">
       <Toast />
       <Sidebar />
-      <main className="flex-1 flex flex-col gap-5 min-w-0">
+      <main className="flex-1 flex flex-col gap-4 min-w-0">
         <Header />
-        <Page />
+        <div className="glass-panel rounded-[28px] p-5 md:p-6 flex-1">
+          <div ref={pageContainerRef} key={activePage}>
+            <Page />
+          </div>
+        </div>
       </main>
     </div>
   );

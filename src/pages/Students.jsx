@@ -30,7 +30,7 @@ export default function Students() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-ink-primary">Student Management (CEM & Lycée)</h1>
+          <h1 className="text-2xl font-bold text-ink-primary">Student Management</h1>
           <p className="text-sm text-slate-700">{students.length} listed records · Levels: CEM & Lycée</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -44,7 +44,7 @@ export default function Students() {
       </div>
 
       {studentView === "list" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-4">
+        <div className="glass-card rounded-[24px] p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2">
               {["All", "Active", "Pending", "Overdue Fee", "Archived"].map((f) => (
@@ -95,7 +95,7 @@ export default function Students() {
       )}
 
       {studentView === "form" && (
-        <form onSubmit={handleCreateStudent} className="bg-white rounded-[24px] p-6 shadow-card grid grid-cols-1 md:grid-cols-2 gap-5">
+        <form onSubmit={handleCreateStudent} className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
             <label className="block text-xs font-semibold mb-1.5">Student Full Name *</label>
             <input required value={newStudent.name} onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })} placeholder="e.g. Amira Bensalah" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" />
@@ -133,7 +133,7 @@ export default function Students() {
       )}
 
       {studentView === "profile" && editingStudent && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-5">
+        <div className="glass-card rounded-[24px] p-6 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div>
               <div className="flex items-center gap-3">

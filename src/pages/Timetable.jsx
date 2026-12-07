@@ -39,7 +39,7 @@ export default function Timetable() {
       </div>
 
       {/* Modify / Assign Slot with Overlap Detection */}
-      <div className="bg-white rounded-[24px] p-5 shadow-card space-y-3">
+      <div className="glass-card rounded-[24px] p-5 space-y-3">
         <h3 className="font-semibold text-sm">Modify Schedule / Assign Lesson</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-end">
           <div><label className="block text-[11px] font-semibold mb-1">Day</label><select value={newSlot.day} onChange={(e) => setNewSlot({ ...newSlot, day: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">{["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"].map((d) => <option key={d}>{d}</option>)}</select></div>
@@ -66,7 +66,7 @@ export default function Timetable() {
         )}
       </div>
 
-      <div className="bg-white rounded-[24px] p-6 shadow-card grid grid-cols-1 md:grid-cols-5 gap-4">
+      <div className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-5 gap-4">
         {["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"].map((day) => (
           <div key={day} className="space-y-3">
             <div className="font-bold text-sm px-1">{day}</div>

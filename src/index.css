@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 html {
-  font-size: 80%;
+  font-size: 90%;
 }
 
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
-  background: linear-gradient(135deg, #7cebe0 0%, #93c5fd 52%, #a5b4fc 100%);
+  background: linear-gradient(135deg, #6ee7b7 0%, #3b82f6 52%, #8b5cf6 100%);
   min-height: 100vh;
   color: #0b0f19;
   transition: background 0.3s ease;
@@ -24,4 +24,27 @@ body {
 
 .showcase-grad {
   background: linear-gradient(145deg, #0b0f19 0%, #142d59 60%, #1d8bf8 100%);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.40);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+}
+
+.glass-card {
+  background: rgba(248, 250, 252, 0.50);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.60);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
 }

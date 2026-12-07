@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 import { useApp } from "../context/AppContext";
 import Badge from "../components/Badge";
 import { formatDZD } from "../utils/format";
@@ -29,10 +31,30 @@ export default function Finance() {
     totalExpenses,
   } = useApp();
 
+  const financeRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray(".finance-count").forEach((el) => {
+        const target = parseFloat(el.dataset.target || "0");
+        const proxy = { val: 0 };
+        gsap.to(proxy, {
+          val: target,
+          duration: 1.0,
+          ease: "power2.out",
+          onUpdate: () => {
+            el.textContent = formatDZD(Math.round(proxy.val));
+          },
+        });
+      });
+    }, financeRef);
+    return () => ctx.revert();
+  }, [totalExpected, totalCollected, totalExpenses]);
+
   return (
-    <div className="space-y-5">
+    <div ref={financeRef} className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-ink-primary">Financial Management (DZD)</h1>
+        <h1 className="text-2xl font-bold text-ink-primary">Financial Management</h1>
         <div className="flex gap-2 flex-wrap">
           {[["invoices", "Invoices & Payments"], ["rates", "Tuition Fees"], ["expenses", "School Expenses"], ["revenue", "Revenue Report"]].map(([k, l]) => (
             <button key={k} onClick={() => setFinanceTab(k)} className={`px-4 py-2 rounded-full text-xs font-semibold ${financeTab === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>
@@ -42,14 +64,19 @@ export default function Finance() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {[
-          ["Expected Tuition", formatDZD(totalExpected), "Paid"],
-          ["Collected Revenue", formatDZD(totalCollected), "Paid"],
-          ["Unpaid / Overdue", formatDZD(totalExpected - totalCollected), "Overdue"],
-          ["School Expenses", formatDZD(totalExpenses), "Pending"],
-        ].map(([l, v, b]) => (
-          <div key={l} className="bg-white rounded-[24px] p-5 shadow-card space-y-2">
-            <span className="text-xs text-ink-secondary font-medium">{l}</span>
-            <div className="flex justify-between items-center gap-2"><span className="text-xl font-bold">{v}</span><Badge status={b} /></div>
+          ["Expected Tuition", totalExpected, "Paid"],
+          ["Collected Revenue", totalCollected, "Paid"],
+          ["Unpaid / Overdue", totalExpected - totalCollected, "Overdue"],
+          ["School Expenses", totalExpenses, "Pending"],
+        ].map(([l, target, b]) => (
+          <div key={l} className="glass-card rounded-[24px] p-5 flex flex-col justify-between gap-3">
+            <span className="text-xs text-ink-primary font-semibold">{l}</span>
+            <div className="flex justify-between items-center gap-2">
+              <span className="finance-count text-xl font-bold whitespace-nowrap" data-target={target}>
+                {formatDZD(target)}
+              </span>
+              <Badge status={b} />
+            </div>
           </div>
         ))}
       </div>
@@ -76,14 +103,14 @@ export default function Finance() {
               logAction(`Assigned fee ${formatDZD(created.amount)} to ${stu.name}`, "Finance");
               notifyToast(`Fee assigned to ${stu.name}`);
             }}
-            className="bg-white rounded-[24px] p-5 shadow-card flex flex-wrap gap-3 items-end"
+            className="glass-card rounded-[24px] p-5 flex flex-wrap gap-3 items-end"
           >
             <div className="flex-1 min-w-[200px]"><label className="block text-xs font-semibold mb-1">Assign Fee to Student</label><select value={newInvoice.studentId} onChange={(e) => setNewInvoice({ ...newInvoice, studentId: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm">{students.map((s) => <option key={s.id} value={s.id}>{s.name} ({s.class})</option>)}</select></div>
             <div className="w-40"><label className="block text-xs font-semibold mb-1">Amount (DZD)</label><input type="number" value={newInvoice.amount} onChange={(e) => setNewInvoice({ ...newInvoice, amount: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
             <button type="submit" className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold">+ Assign Fee</button>
           </form>
 
-          <div className="bg-white rounded-[24px] p-6 shadow-card space-y-4">
+          <div className="glass-card rounded-[24px] p-6 space-y-4">
             <div className="flex gap-2 flex-wrap">
               {["All", "Paid", "Pending", "Overdue", "Refunded"].map((f) => (
                 <button key={f} onClick={() => setInvoiceFilter(f)} className={`px-4 py-1.5 rounded-full text-xs font-semibold ${invoiceFilter === f ? "bg-ink-primary text-white" : "bg-slate-100 text-ink-secondary"}`}>{f}</button>
@@ -131,7 +158,7 @@ export default function Finance() {
           </div>
 
           {receiptInvoice && (
-            <div className="bg-white rounded-[24px] p-6 shadow-card border-2 border-brand-primary space-y-3">
+            <div className="glass-card rounded-[24px] p-6 border-2 border-brand-primary space-y-3">
               <div className="flex justify-between items-center">
                 <h3 className="font-bold text-base">Official Payment Receipt · {receiptInvoice.id}</h3>
                 <button onClick={() => setReceiptInvoice(null)} className="text-xs font-semibold text-ink-secondary">Close</button>
@@ -143,7 +170,7 @@ export default function Finance() {
       )}
 
       {financeTab === "rates" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+        <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Defined Tuition Fees (CEM & Lycée · DZD)</h3>
           {tuitionRates.map((r, idx) => (
             <div key={r.level} className="bg-slate-50 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
@@ -167,14 +194,14 @@ export default function Finance() {
               logAction(`Recorded expense: ${newExpense.title}`, "Finance");
               setNewExpense({ title: "", category: "Utilities", amount: "" });
             }}
-            className="bg-white rounded-[24px] p-5 shadow-card flex flex-wrap gap-3 items-end"
+            className="glass-card rounded-[24px] p-5 flex flex-wrap gap-3 items-end"
           >
             <div className="flex-1 min-w-[200px]"><label className="block text-xs font-semibold mb-1">Expense Description</label><input required value={newExpense.title} onChange={(e) => setNewExpense({ ...newExpense, title: e.target.value })} placeholder="e.g. Classroom Chairs" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
             <div><label className="block text-xs font-semibold mb-1">Category</label><select value={newExpense.category} onChange={(e) => setNewExpense({ ...newExpense, category: e.target.value })} className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm"><option>Utilities</option><option>Academics</option><option>IT</option><option>Maintenance</option></select></div>
             <div className="w-36"><label className="block text-xs font-semibold mb-1">Amount (DZD)</label><input required type="number" value={newExpense.amount} onChange={(e) => setNewExpense({ ...newExpense, amount: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
             <button type="submit" className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold">+ Record Expense</button>
           </form>
-          <div className="bg-white rounded-[24px] p-6 shadow-card space-y-2.5">
+          <div className="glass-card rounded-[24px] p-6 space-y-2.5">
             {expenses.map((ex) => (
               <div key={ex.id} className="bg-slate-50 rounded-xl p-4 flex justify-between items-center text-sm">
                 <div><span className="font-semibold">{ex.title}</span> <span className="text-xs text-ink-secondary">({ex.category} · {ex.date})</span></div>
@@ -186,7 +213,7 @@ export default function Finance() {
       )}
 
       {financeTab === "revenue" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+        <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Revenue & Net Balance Report</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div className="bg-slate-50 rounded-xl p-4"><div className="text-xs text-ink-secondary">Total Tuition Collected</div><div className="text-xl font-bold text-emerald-700 mt-1">{formatDZD(totalCollected)}</div></div>

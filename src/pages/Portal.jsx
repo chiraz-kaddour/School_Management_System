@@ -37,7 +37,7 @@ export default function Portal() {
         const childInvoices = invoices.filter((i) => i.student === child.name);
         return (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+            <div className="glass-card rounded-[24px] p-6 space-y-3">
               <h3 className="font-semibold">Academic Results · {child.name} ({child.class})</h3>
               {subjects.slice(0, 5).map((sub, i) => (
                 <div key={sub.id} className="bg-slate-50 rounded-xl p-3 flex justify-between text-sm">
@@ -47,7 +47,7 @@ export default function Portal() {
               ))}
             </div>
 
-            <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+            <div className="glass-card rounded-[24px] p-6 space-y-3">
               <h3 className="font-semibold">Attendance History & Schedule</h3>
               <div className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-sm">
                 <span>Overall Attendance Rate</span>
@@ -62,7 +62,7 @@ export default function Portal() {
               ))}
             </div>
 
-            <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+            <div className="glass-card rounded-[24px] p-6 space-y-3">
               <h3 className="font-semibold">Tuition Fees (DZD)</h3>
               {childInvoices.length > 0 ? childInvoices.map((inv) => (
                 <div key={inv.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-sm">
@@ -72,7 +72,7 @@ export default function Portal() {
               )) : <p className="text-xs text-ink-secondary">No pending invoices for {child.name}.</p>}
             </div>
 
-            <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+            <div className="glass-card rounded-[24px] p-6 space-y-3">
               <h3 className="font-semibold">Update Permitted Contact Information</h3>
               <div className="flex gap-2">
                 <input value={portalPhoneEdit} onChange={(e) => setPortalPhoneEdit(e.target.value)} className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm" />

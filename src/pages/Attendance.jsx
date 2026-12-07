@@ -30,7 +30,7 @@ export default function Attendance() {
       </div>
 
       {attendanceView === "overview" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-4">
+        <div className="glass-card rounded-[24px] p-6 space-y-4">
           <div className="flex flex-wrap justify-between items-center gap-2">
             <h3 className="font-semibold">Previous Attendance & Absence Justifications</h3>
             <span className="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">School Attendance Rate: 95.4%</span>
@@ -54,7 +54,7 @@ export default function Attendance() {
       )}
 
       {attendanceView === "record" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-4">
+        <div className="glass-card rounded-[24px] p-6 space-y-4">
           <div className="flex flex-wrap justify-between items-center gap-3">
             <div className="flex flex-wrap gap-2">
               <select value={rollCallClass} onChange={(e) => setRollCallClass(e.target.value)} className="bg-slate-100 rounded-full px-4 py-2 text-xs font-semibold">
@@ -110,7 +110,7 @@ export default function Attendance() {
       )}
 
       {attendanceView === "policies" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div><label className="block text-xs font-semibold mb-1.5">Medical Note Required After (Days)</label><input type="number" value={attendancePolicy.requireMedicalNoteDays} onChange={(e) => setAttendancePolicy({ ...attendancePolicy, requireMedicalNoteDays: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
           <div><label className="block text-xs font-semibold mb-1.5">Warning Threshold (%)</label><input type="number" value={attendancePolicy.autoFlagThreshold} onChange={(e) => setAttendancePolicy({ ...attendancePolicy, autoFlagThreshold: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
         </div>

@@ -45,7 +45,7 @@ export default function Users() {
               setNewUser({ name: "", email: "", role: "Teacher", phone: "" });
               notifyToast(`User ${created.name} created`);
             }}
-            className="bg-white rounded-[24px] p-6 shadow-card grid grid-cols-1 md:grid-cols-5 gap-3 items-end"
+            className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-5 gap-3 items-end"
           >
             <div><label className="block text-xs font-semibold mb-1">Full Name</label><input required value={newUser.name} onChange={(e) => setNewUser({ ...newUser, name: e.target.value })} placeholder="Full name" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
             <div><label className="block text-xs font-semibold mb-1">Email</label><input required type="email" value={newUser.email} onChange={(e) => setNewUser({ ...newUser, email: e.target.value })} placeholder="user@wahiba-academy.dz" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
@@ -54,7 +54,7 @@ export default function Users() {
             <button type="submit" className="bg-brand-primary text-white px-4 py-2.5 rounded-full text-xs font-semibold">+ Create Account</button>
           </form>
 
-          <div className="bg-white rounded-[24px] p-6 shadow-card overflow-x-auto">
+          <div className="glass-card rounded-[24px] p-6 overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 text-xs font-semibold text-ink-secondary">
@@ -98,7 +98,7 @@ export default function Users() {
       )}
 
       {userTab === "permissions" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-4 overflow-x-auto">
+        <div className="glass-card rounded-[24px] p-6 space-y-4 overflow-x-auto">
           <h3 className="font-semibold">Module Access Control by Role</h3>
           <table className="w-full text-left border-collapse text-xs">
             <thead>
@@ -137,7 +137,7 @@ export default function Users() {
       )}
 
       {userTab === "sessions" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+        <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Active User Sessions</h3>
           {sessions.map((s) => (
             <div key={s.id} className="bg-slate-50 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
@@ -156,7 +156,7 @@ export default function Users() {
       )}
 
       {userTab === "activity" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+        <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Important System Actions & Account Activity</h3>
           {auditLog.map((log) => (
             <div key={log.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-sm">

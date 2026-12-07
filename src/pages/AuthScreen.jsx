@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import BrandMark from "../components/BrandMark";
 import { useApp } from "../context/AppContext";
 
@@ -8,10 +9,49 @@ export default function AuthScreen({ onLogin, schoolName }) {
   const [email, setEmail] = useState("director@wahiba-academy.dz");
   const [password, setPassword] = useState("Hello There!");
   const [showPass, setShowPass] = useState(false);
+  const authRef = useRef(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".auth-top-pill",
+        { y: -14, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.45, ease: "power2.out", clearProps: "transform" }
+      );
+    }, authRef);
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".auth-panel",
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power3.out", clearProps: "transform" }
+      );
+
+      gsap.utils.toArray(".auth-stat-count").forEach((el) => {
+        const target = parseFloat(el.dataset.target || "0");
+        const suffix = el.dataset.suffix || "";
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+        const proxy = { val: 0 };
+        gsap.to(proxy, {
+          val: target,
+          duration: 1.0,
+          delay: 0.15,
+          ease: "power2.out",
+          onUpdate: () => {
+            el.textContent = proxy.val.toFixed(decimals) + suffix;
+          },
+        });
+      });
+    }, authRef);
+    return () => ctx.revert();
+  }, [mode]);
 
   return (
-    <div className="min-h-screen p-6 md:p-10 flex flex-col items-center justify-center gap-7">
-      <div className="bg-white rounded-full px-5 py-2.5 shadow-pill flex items-center gap-6 flex-wrap justify-center">
+    <div ref={authRef} className="min-h-screen p-6 md:p-10 flex flex-col items-center justify-center gap-7">
+      <div className="auth-top-pill bg-white rounded-full px-5 py-2.5 shadow-pill flex items-center gap-6 flex-wrap justify-center">
         <div className="flex items-center gap-2.5">
           <BrandMark size={28} label={schoolName} />
           <span className="font-bold text-base tracking-tight text-ink-primary">{schoolName}</span>
@@ -34,7 +74,7 @@ export default function AuthScreen({ onLogin, schoolName }) {
 
       {mode === "login" && (
         <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-7">
-          <div className="bg-white rounded-[28px] p-8 md:p-12 shadow-card flex flex-col justify-center gap-6">
+          <div className="auth-panel bg-white rounded-[28px] p-8 md:p-12 shadow-card flex flex-col justify-center gap-6">
             <BrandMark size={52} label={schoolName} />
             <div>
               <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary leading-tight">
@@ -78,7 +118,7 @@ export default function AuthScreen({ onLogin, schoolName }) {
             </div>
           </div>
 
-          <div className="showcase-grad rounded-[28px] p-8 md:p-10 text-white flex flex-col justify-between gap-8 shadow-card">
+          <div className="auth-panel showcase-grad rounded-[28px] p-8 md:p-10 text-white flex flex-col justify-between gap-8 shadow-card">
             <div className="space-y-4">
               <span className="inline-block bg-white/15 border border-white/20 px-4 py-1.5 rounded-full text-xs font-semibold">
                 {t.auth.yearBadge}
@@ -92,9 +132,20 @@ export default function AuthScreen({ onLogin, schoolName }) {
             </div>
 
             <div className="grid grid-cols-3 gap-3">
-              {[["480", t.auth.studentsLbl], ["95.4%", t.auth.attendanceLbl], ["36", t.auth.teachersLbl]].map(([val, lbl]) => (
+              {[
+                [480, "", 0, t.auth.studentsLbl],
+                [95.4, "%", 1, t.auth.attendanceLbl],
+                [36, "", 0, t.auth.teachersLbl],
+              ].map(([target, suffix, decimals, lbl]) => (
                 <div key={lbl} className="bg-white/10 border border-white/20 backdrop-blur rounded-2xl p-4">
-                  <div className="text-xl md:text-2xl font-bold">{val}</div>
+                  <div
+                    className="auth-stat-count text-xl md:text-2xl font-bold"
+                    data-target={target}
+                    data-suffix={suffix}
+                    data-decimals={decimals}
+                  >
+                    {target}{suffix}
+                  </div>
                   <div className="text-xs text-slate-200 mt-1">{lbl}</div>
                 </div>
               ))}
@@ -110,7 +161,7 @@ export default function AuthScreen({ onLogin, schoolName }) {
       )}
 
       {mode === "forgot" && (
-        <div className="bg-white rounded-[28px] p-10 shadow-card w-full max-w-md space-y-6">
+        <div className="auth-panel bg-white rounded-[28px] p-10 shadow-card w-full max-w-md space-y-6">
           <BrandMark size={48} label={schoolName} />
           <div>
             <h2 className="text-2xl font-bold text-ink-primary">Reset your password</h2>
@@ -126,7 +177,7 @@ export default function AuthScreen({ onLogin, schoolName }) {
       )}
 
       {mode === "change" && (
-        <div className="bg-white rounded-[28px] p-10 shadow-card w-full max-w-md space-y-5">
+        <div className="auth-panel bg-white rounded-[28px] p-10 shadow-card w-full max-w-md space-y-5">
           <BrandMark size={48} label={schoolName} />
           <div>
             <h2 className="text-2xl font-bold text-ink-primary">Change / Set New Password</h2>

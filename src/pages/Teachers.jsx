@@ -35,7 +35,7 @@ export default function Teachers() {
 
       {teacherTab === "teachers" && (
         <div className="space-y-4">
-          <div className="bg-white rounded-[24px] p-6 shadow-card overflow-x-auto">
+          <div className="glass-card rounded-[24px] p-6 overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 text-xs font-semibold text-ink-secondary">
@@ -64,7 +64,7 @@ export default function Teachers() {
             </table>
           </div>
           {selectedTeacherSchedule && (
-            <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+            <div className="glass-card rounded-[24px] p-6 space-y-3">
               <div className="flex justify-between items-center">
                 <h3 className="font-semibold">Schedule · {selectedTeacherSchedule.name} ({selectedTeacherSchedule.subject})</h3>
                 <button onClick={() => setSelectedTeacherSchedule(null)} className="text-xs font-semibold text-ink-secondary">Close</button>
@@ -83,7 +83,7 @@ export default function Teachers() {
       )}
 
       {teacherTab === "staff" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+        <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Administrative Employees</h3>
           {staff.map((st) => (
             <div key={st.id} className="bg-slate-50 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
@@ -98,7 +98,7 @@ export default function Teachers() {
       )}
 
       {teacherTab === "attendance" && (
-        <div className="bg-white rounded-[24px] p-6 shadow-card space-y-3">
+        <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Daily Staff & Teacher Attendance</h3>
           {[...teachers, ...staff].map((person) => (
             <div key={person.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center">
@@ -150,7 +150,7 @@ export default function Teachers() {
             setTeacherTab("teachers");
             notifyToast(`Added ${created.name}`);
           }}
-          className="bg-white rounded-[24px] p-6 shadow-card grid grid-cols-1 md:grid-cols-2 gap-4"
+          className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
         >
           <div><label className="block text-xs font-semibold mb-1">Full Name *</label><input required value={newTeacher.name} onChange={(e) => setNewTeacher({ ...newTeacher, name: e.target.value })} placeholder="Prof. ..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
           <div><label className="block text-xs font-semibold mb-1">Subject</label><select value={newTeacher.subject} onChange={(e) => setNewTeacher({ ...newTeacher, subject: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">{subjects.map((s) => <option key={s.id}>{s.name}</option>)}</select></div>

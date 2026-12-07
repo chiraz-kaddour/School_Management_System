@@ -1,7 +1,10 @@
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import gsap from "gsap";
 import { useApp } from "../context/AppContext";
 import Badge from "../components/Badge";
 import { formatDZD } from "../utils/format";
-import { UserPlus, SquareCheck, SquarePen, CreditCard } from "lucide-react";
+import { UserPlus, SquareCheck, SquarePen, CreditCard, X, ArrowRight } from "lucide-react";
 
 export default function Dashboard() {
   const {
@@ -26,6 +29,64 @@ export default function Dashboard() {
   } = useApp();
 
   const activeUserName = users.find((u) => u.role === currentRole)?.name || schoolConfig.director;
+  const dashRef = useRef(null);
+  const [activeStatModal, setActiveStatModal] = useState(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // 1. Staggered card entrance
+      gsap.fromTo(
+        ".dash-animate-card",
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.055, ease: "power3.out", clearProps: "transform" }
+      );
+
+      // 2. KPI & Donut number count-ups
+      gsap.utils.toArray(".kpi-count").forEach((el) => {
+        const target = parseFloat(el.dataset.target || "0");
+        const suffix = el.dataset.suffix || "";
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+        const proxy = { val: 0 };
+        gsap.to(proxy, {
+          val: target,
+          duration: 1.0,
+          ease: "power2.out",
+          onUpdate: () => {
+            el.textContent = proxy.val.toFixed(decimals) + suffix;
+          },
+        });
+      });
+
+      // 3. Donut ring clockwise arc sweep
+      gsap.utils.toArray(".donut-arc").forEach((circle, i) => {
+        const len = parseFloat(circle.dataset.circumference || "0");
+        gsap.fromTo(
+          circle,
+          { strokeDashoffset: len },
+          { strokeDashoffset: 0, duration: 1.0, delay: 0.15 + i * 0.12, ease: "power3.out" }
+        );
+      });
+
+      // 4. Staggered attendance bar rise
+      gsap.fromTo(
+        ".attendance-bar",
+        { scaleY: 0, transformOrigin: "bottom center" },
+        { scaleY: 1, duration: 0.75, stagger: 0.06, delay: 0.2, ease: "power2.out" }
+      );
+
+      // 5. Finance line graph draw-in
+      gsap.utils.toArray(".finance-line-path").forEach((path, i) => {
+        const length = path.getTotalLength ? path.getTotalLength() : 700;
+        gsap.fromTo(
+          path,
+          { strokeDasharray: length, strokeDashoffset: length },
+          { strokeDashoffset: 0, duration: 1.2, delay: 0.25 + i * 0.15, ease: "power2.out" }
+        );
+      });
+    }, dashRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const canSeeAttendance = allowedModules.includes("attendance");
   const canSeeFinance = allowedModules.includes("finance");
@@ -41,14 +102,14 @@ export default function Dashboard() {
   ].filter(Boolean);
 
   const kpiCards = [
-    canSeeStudents && [t.totalStudents, `${470 + students.length}`, "CEM & Lycée", "bg-emerald-50 text-emerald-700"],
-    [t.teachersStaff, `${teachers.length + staff.length}`, `${teachers.length} Teachers · ${staff.length} Staff`, "bg-blue-50 text-brand-primary"],
-    ["Active Classes", `${classesList.length}`, "CEM & Lycée", "bg-slate-100 text-slate-600"],
-    canSeeAttendance && [t.absenceRate, "4.6%", `${absentCountToday} absent in roll call`, "bg-red-50 text-red-700"],
+    canSeeStudents && [t.totalStudents, 470 + students.length, "", 0, "CEM & Lycée", "bg-emerald-50 text-emerald-700"],
+    [t.teachersStaff, teachers.length + staff.length, "", 0, `${teachers.length} Teachers · ${staff.length} Staff`, "bg-blue-50 text-brand-primary"],
+    ["Active Classes", classesList.length, "", 0, "CEM & Lycée", "bg-slate-100 text-slate-600"],
+    canSeeAttendance && [t.absenceRate, 4.6, "%", 1, `${absentCountToday} absent in roll call`, "bg-red-50 text-red-700"],
   ].filter(Boolean);
 
   return (
-    <div className="space-y-5">
+    <div ref={dashRef} className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold text-ink-primary">
@@ -73,7 +134,7 @@ export default function Dashboard() {
 
       {/* Quick Actions */}
       {quickActions.length > 0 && (
-        <div className="bg-white rounded-[24px] p-5 shadow-card grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="dash-animate-card glass-card rounded-[24px] p-5 grid grid-cols-2 md:grid-cols-4 gap-4">
           {quickActions.map(([label, Icon, action]) => (
             <button key={label} onClick={action} className="action-tile-grad text-white rounded-2xl py-5 px-4 flex flex-col items-center justify-center gap-2.5 hover:scale-[1.02] transition shadow-sm">
               <span className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
@@ -87,13 +148,35 @@ export default function Dashboard() {
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {kpiCards.map(([lbl, val, badge, cls]) => (
-          <div key={lbl} className="bg-white rounded-[24px] p-5 shadow-card space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-ink-secondary">{lbl}</span>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${cls}`}>{badge}</span>
+        {kpiCards.map(([lbl, target, suffix, decimals, badge, cls]) => (
+          <div
+            key={lbl}
+            onClick={() =>
+              setActiveStatModal({
+                title: lbl,
+                subtitle: badge,
+                value: `${target}${suffix}`,
+                details: [
+                  { label: "Current Value", val: `${target}${suffix}` },
+                  { label: "Scope", val: schoolConfig.name },
+                  { label: "Status", val: badge },
+                ],
+              })
+            }
+            className="dash-animate-card glass-card rounded-[24px] p-5 flex flex-col justify-between gap-3 hover:-translate-y-0.5 transition-transform duration-200 cursor-pointer"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-ink-primary">{lbl}</span>
+              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${cls}`}>{badge}</span>
             </div>
-            <div className="text-3xl font-bold text-ink-primary">{val}</div>
+            <div
+              className="kpi-count text-3xl font-bold text-ink-primary"
+              data-target={target}
+              data-suffix={suffix}
+              data-decimals={decimals}
+            >
+              {target}{suffix}
+            </div>
           </div>
         ))}
       </div>
@@ -107,7 +190,23 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
             {/* Students Donut Widget */}
             {canSeeStudents && (
-            <div className={`${canSeeAttendance ? "md:col-span-5" : "md:col-span-12"} bg-white rounded-[24px] p-6 shadow-card flex flex-col justify-between space-y-4`}>
+            <div
+              onClick={() =>
+                setActiveStatModal({
+                  type: "students-donut",
+                  title: t.students,
+                  subtitle: "CEM & Lycée Gender Distribution",
+                  value: `${470 + students.length} Total`,
+                  page: "students",
+                  pageLabel: "Open Students",
+                  details: [
+                    { label: `${t.boys} (55%)`, val: `${Math.round((470 + students.length) * 0.55)} students` },
+                    { label: `${t.girls} (45%)`, val: `${Math.round((470 + students.length) * 0.45)} students` },
+                  ],
+                })
+              }
+              className={`${canSeeAttendance ? "md:col-span-5" : "md:col-span-12"} dash-animate-card glass-card rounded-[24px] p-6 flex flex-col justify-between space-y-4 cursor-pointer hover:-translate-y-0.5 transition-transform duration-200`}
+            >
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold text-base text-ink-primary">{t.students}</h3>
                 <span className="bg-slate-100 text-ink-secondary px-2.5 py-1 rounded-full text-[11px] font-semibold">CEM & Lycée</span>
@@ -117,6 +216,8 @@ export default function Dashboard() {
                   <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
                     <circle cx="60" cy="60" r="46" fill="none" stroke="#e2e8f0" strokeWidth="14" />
                     <circle
+                      className="donut-arc"
+                      data-circumference={2 * Math.PI * 46}
                       cx="60"
                       cy="60"
                       r="46"
@@ -127,6 +228,8 @@ export default function Dashboard() {
                       strokeLinecap="round"
                     />
                     <circle
+                      className="donut-arc"
+                      data-circumference={2 * Math.PI * 30}
                       cx="60"
                       cy="60"
                       r="30"
@@ -138,7 +241,7 @@ export default function Dashboard() {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-lg font-bold text-ink-primary">{470 + students.length}</span>
+                    <span className="kpi-count text-lg font-bold text-ink-primary" data-target={470 + students.length} data-decimals="0">{470 + students.length}</span>
                     <span className="text-[10px] font-medium text-ink-secondary">Total</span>
                   </div>
                 </div>
@@ -164,7 +267,26 @@ export default function Dashboard() {
 
             {/* Attendance Grouped Bar Chart */}
             {canSeeAttendance && (
-            <div className={`${canSeeStudents ? "md:col-span-7" : "md:col-span-12"} bg-white rounded-[24px] p-6 shadow-card space-y-4`}>
+            <div
+              onClick={() =>
+                setActiveStatModal({
+                  type: "attendance-bars",
+                  title: t.attendanceTitle,
+                  subtitle: "Weekly Present vs Absent",
+                  value: "95.4% Avg",
+                  page: "attendance",
+                  pageLabel: "Open Attendance",
+                  details: [
+                    { label: "Sun", val: "96% Present · 4% Absent" },
+                    { label: "Mon", val: "95% Present · 5% Absent" },
+                    { label: "Tue", val: "97% Present · 3% Absent" },
+                    { label: "Wed", val: "93% Present · 7% Absent" },
+                    { label: "Thu", val: "96% Present · 4% Absent" },
+                  ],
+                })
+              }
+              className={`${canSeeStudents ? "md:col-span-7" : "md:col-span-12"} dash-animate-card glass-card rounded-[24px] p-6 space-y-4 cursor-pointer hover:-translate-y-0.5 transition-transform duration-200`}
+            >
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <h3 className="font-semibold text-base text-ink-primary">{t.attendanceTitle}</h3>
                 <div className="flex items-center gap-3 text-[11px] font-semibold">
@@ -186,11 +308,11 @@ export default function Dashboard() {
                       <span className="text-indigo-500">{absent}%</span>
                     </div>
                     <div className="w-full h-36 flex items-end justify-center gap-1.5">
-                      <div className="w-4 bg-slate-100 rounded-t-lg h-full flex items-end overflow-hidden" title={`Present: ${present}%`}>
-                        <div style={{ height: `${present}%` }} className="w-full bg-sky-400 rounded-t-lg" />
+                      <div className="w-4 bg-slate-100 rounded-t-lg h-full flex items-end overflow-hidden group/bar" title={`Present: ${present}%`}>
+                        <div style={{ height: `${present}%` }} className="attendance-bar w-full bg-sky-400 group-hover/bar:bg-sky-500 transition-colors rounded-t-lg" />
                       </div>
-                      <div className="w-4 bg-slate-100 rounded-t-lg h-full flex items-end overflow-hidden" title={`Absent: ${absent}%`}>
-                        <div style={{ height: `${absent * 6}%` }} className="w-full bg-indigo-300 rounded-t-lg" />
+                      <div className="w-4 bg-slate-100 rounded-t-lg h-full flex items-end overflow-hidden group/bar" title={`Absent: ${absent}%`}>
+                        <div style={{ height: `${absent * 6}%` }} className="attendance-bar w-full bg-indigo-300 group-hover/bar:bg-indigo-400 transition-colors rounded-t-lg" />
                       </div>
                     </div>
                     <span className="text-xs font-medium text-ink-secondary">{d}</span>
@@ -204,7 +326,24 @@ export default function Dashboard() {
 
           {/* Bottom Row: Finance Line Graph */}
           {canSeeFinance && (
-          <div className="bg-white rounded-[24px] p-6 shadow-card space-y-4">
+          <div
+            onClick={() =>
+              setActiveStatModal({
+                type: "finance-line",
+                title: t.financeTitle,
+                subtitle: "Tuition & Expenses Overview",
+                value: formatDZD(totalCollected),
+                page: "finance",
+                pageLabel: "Open Finance",
+                details: [
+                  { label: t.collected, val: formatDZD(totalCollected) },
+                  { label: t.expenses, val: formatDZD(totalExpenses) },
+                  { label: "Expected", val: formatDZD(totalExpected) },
+                ],
+              })
+            }
+            className="dash-animate-card glass-card rounded-[24px] p-6 space-y-4 cursor-pointer hover:-translate-y-0.5 transition-transform duration-200"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className="font-semibold text-base text-ink-primary">{t.financeTitle}</h3>
@@ -234,6 +373,7 @@ export default function Dashboard() {
                 ))}
                 {/* Income smooth curve */}
                 <path
+                  className="finance-line-path"
                   d="M 45 110 C 95 60, 145 95, 195 75 C 245 55, 295 105, 345 45 C 395 25, 445 85, 495 50 C 535 35, 565 45, 580 40"
                   fill="none"
                   stroke="#38bdf8"
@@ -260,7 +400,7 @@ export default function Dashboard() {
 
         {/* Right Column (4 cols): Announcements & Recent System Actions */}
         <div className="lg:col-span-4 space-y-5">
-          <div className="bg-white rounded-[24px] p-5 shadow-card space-y-3">
+          <div className="glass-card rounded-[24px] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-sm text-ink-primary">{t.announcements}</h3>
               <button onClick={() => setActivePage("communication")} className="text-[11px] font-semibold text-brand-primary hover:underline">{t.viewAll}</button>
@@ -280,7 +420,7 @@ export default function Dashboard() {
           </div>
 
           {canSeeAudit && (
-          <div className="bg-white rounded-[24px] p-5 shadow-card space-y-3">
+          <div className="glass-card rounded-[24px] p-5 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-sm text-ink-primary">{t.recentActions}</h3>
               <span className="text-[11px] font-semibold text-brand-primary">{t.audit}</span>
@@ -298,6 +438,157 @@ export default function Dashboard() {
           )}
         </div>
       </div>
+
+      {activeStatModal && createPortal(
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/20 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setActiveStatModal(null)}
+        >
+          <div
+            className="w-full max-w-lg bg-white/90 backdrop-blur-xl border border-white/80 rounded-[28px] p-6 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-lg font-bold text-ink-primary">{activeStatModal.title}</h3>
+                {activeStatModal.subtitle && (
+                  <p className="text-xs text-slate-500 mt-0.5">{activeStatModal.subtitle}</p>
+                )}
+              </div>
+              <button
+                onClick={() => setActiveStatModal(null)}
+                className="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {activeStatModal.type === "students-donut" ? (
+              <div className="flex flex-col items-center justify-center py-2 bg-slate-50/80 rounded-2xl border border-slate-200/60">
+                <div className="relative w-40 h-40 flex items-center justify-center">
+                  <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
+                    <circle cx="60" cy="60" r="46" fill="none" stroke="#e2e8f0" strokeWidth="14" />
+                    <circle
+                      cx="60"
+                      cy="60"
+                      r="46"
+                      fill="none"
+                      stroke="#38bdf8"
+                      strokeWidth="14"
+                      strokeDasharray={`${2 * Math.PI * 46 * 0.55} ${2 * Math.PI * 46}`}
+                      strokeLinecap="round"
+                    />
+                    <circle
+                      cx="60"
+                      cy="60"
+                      r="30"
+                      fill="none"
+                      stroke="#818cf8"
+                      strokeWidth="10"
+                      strokeDasharray={`${2 * Math.PI * 30 * 0.45} ${2 * Math.PI * 30}`}
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span className="text-xl font-bold text-ink-primary">{470 + students.length}</span>
+                    <span className="text-[10px] font-medium text-ink-secondary">Total</span>
+                  </div>
+                </div>
+              </div>
+            ) : activeStatModal.type === "attendance-bars" ? (
+              <div className="bg-slate-50/80 rounded-2xl p-4 border border-slate-200/60">
+                <div className="grid grid-cols-5 gap-3 items-end">
+                  {[
+                    ["Sun", 96, 4],
+                    ["Mon", 95, 5],
+                    ["Tue", 97, 3],
+                    ["Wed", 93, 7],
+                    ["Thu", 96, 4],
+                  ].map(([d, present, absent]) => (
+                    <div key={d} className="flex flex-col items-center gap-1.5">
+                      <div className="flex items-center gap-1 text-[10px] font-bold">
+                        <span className="text-sky-600">{present}%</span>
+                        <span className="text-indigo-500">{absent}%</span>
+                      </div>
+                      <div className="w-full h-32 flex items-end justify-center gap-1.5">
+                        <div className="w-4 bg-slate-200/70 rounded-t-lg h-full flex items-end overflow-hidden">
+                          <div style={{ height: `${present}%` }} className="w-full bg-sky-400 rounded-t-lg" />
+                        </div>
+                        <div className="w-4 bg-slate-200/70 rounded-t-lg h-full flex items-end overflow-hidden">
+                          <div style={{ height: `${absent * 6}%` }} className="w-full bg-indigo-300 rounded-t-lg" />
+                        </div>
+                      </div>
+                      <span className="text-xs font-medium text-ink-secondary">{d}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : activeStatModal.type === "finance-line" ? (
+              <div className="bg-slate-50/80 rounded-2xl p-4 border border-slate-200/60">
+                <svg viewBox="0 0 600 170" className="w-full h-40">
+                  {[
+                    [30, "300k"],
+                    [70, "200k"],
+                    [110, "100k"],
+                    [145, "0"],
+                  ].map(([y, label]) => (
+                    <g key={y}>
+                      <text x="26" y={y + 3} fontSize="10" fill="#94a3b8" textAnchor="end">{label}</text>
+                      <line x1="34" y1={y} x2="585" y2={y} stroke="#e2e8f0" strokeWidth="1.5" />
+                    </g>
+                  ))}
+                  <path
+                    d="M 45 110 C 95 60, 145 95, 195 75 C 245 55, 295 105, 345 45 C 395 25, 445 85, 495 50 C 535 35, 565 45, 580 40"
+                    fill="none"
+                    stroke="#38bdf8"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+            ) : (
+              <div className="bg-slate-50/90 rounded-2xl p-4 text-center border border-slate-200/60">
+                <div className="text-3xl font-bold text-ink-primary">{activeStatModal.value}</div>
+              </div>
+            )}
+
+            <div className="space-y-2">
+              {activeStatModal.details.map((d) => (
+                <div
+                  key={d.label}
+                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/80 border border-slate-200/70 text-xs"
+                >
+                  <span className="font-semibold text-slate-600">{d.label}</span>
+                  <span className="font-bold text-ink-primary">{d.val}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2.5 pt-1">
+              <button
+                onClick={() => setActiveStatModal(null)}
+                className="flex-1 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-ink-primary transition"
+              >
+                Close
+              </button>
+              {activeStatModal.page && (
+                <button
+                  onClick={() => {
+                    const target = activeStatModal.page;
+                    setActiveStatModal(null);
+                    setActivePage(target);
+                  }}
+                  className="flex-1 py-2.5 rounded-full bg-ink-primary hover:opacity-90 text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition"
+                >
+                  {activeStatModal.pageLabel || "View Details"}
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </div>
   );
 }
