@@ -5,7 +5,11 @@ export default {
     extend: {
       fontFamily: { sans: ['"Plus Jakarta Sans"', "sans-serif"] },
       colors: {
-        brand: { primary: "#1D8BF8", hover: "#1474D6", tint: "#EFF6FF" },
+        brand: {
+          primary: "rgb(var(--brand-primary) / <alpha-value>)",
+          hover: "rgb(var(--brand-hover) / <alpha-value>)",
+          tint: "rgb(var(--brand-tint) / <alpha-value>)",
+        },
         ink: { primary: "#0B0F19", secondary: "#64748B", muted: "#94A3B8" },
       },
       boxShadow: {

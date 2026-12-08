@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { Wallet, CheckCircle2, Clock, TrendingUp } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import Badge from "../components/Badge";
 import { formatDZD } from "../utils/format";
@@ -32,6 +33,7 @@ export default function Finance() {
   } = useApp();
 
   const financeRef = useRef(null);
+  const [hoveredMonthIdx, setHoveredMonthIdx] = useState(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -62,23 +64,115 @@ export default function Finance() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {[
-          ["Expected Tuition", totalExpected, "Paid"],
-          ["Collected Revenue", totalCollected, "Paid"],
-          ["Unpaid / Overdue", totalExpected - totalCollected, "Overdue"],
-          ["School Expenses", totalExpenses, "Pending"],
-        ].map(([l, target, b]) => (
-          <div key={l} className="glass-card rounded-[24px] p-5 flex flex-col justify-between gap-3">
-            <span className="text-xs text-ink-primary font-semibold">{l}</span>
-            <div className="flex justify-between items-center gap-2">
-              <span className="finance-count text-xl font-bold whitespace-nowrap" data-target={target}>
-                {formatDZD(target)}
+          ["Expected Tuition", "Academic year total", totalExpected, "Paid", Wallet],
+          ["Collected Revenue", "Received payments", totalCollected, "Paid", CheckCircle2],
+          ["Unpaid / Overdue", "Pending student balances", totalExpected - totalCollected, "Overdue", Clock],
+          ["School Expenses", "Operational & staff costs", totalExpenses, "Pending", TrendingUp],
+        ].map(([l, sub, target, b, Icon]) => (
+          <div key={l} className="glass-card rounded-[24px] p-7 flex flex-col justify-between gap-6">
+            <div className="flex items-center justify-between">
+              <span className="w-10 h-10 rounded-full bg-white/80 shadow-sm flex items-center justify-center text-ink-primary">
+                <Icon className="w-5 h-5" />
               </span>
               <Badge status={b} />
             </div>
+            <div className="space-y-1">
+              <div className="finance-count text-3xl md:text-4xl font-bold tracking-tight text-ink-primary whitespace-nowrap" data-target={target}>
+                {formatDZD(target)}
+              </div>
+              <div className="text-sm font-semibold text-ink-primary pt-1">{l}</div>
+              <div className="text-xs text-ink-secondary">{sub}</div>
+            </div>
           </div>
         ))}
+      </div>
+
+      {/* Finance Overview Graph */}
+      <div className="glass-card rounded-[24px] p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-semibold text-base text-ink-primary">Revenue vs Expenses Overview</h3>
+            <p className="text-xs text-ink-secondary">Monthly cashflow trend (DZD)</p>
+          </div>
+          <div className="flex items-center gap-4 text-xs font-semibold">
+            <span className="flex items-center gap-1.5 text-sky-600"><span className="w-2.5 h-2.5 rounded-full bg-sky-400" />Collected</span>
+            <span className="flex items-center gap-1.5 text-indigo-600"><span className="w-2.5 h-2.5 rounded-full bg-indigo-400" />Expenses</span>
+          </div>
+        </div>
+        <div
+          onMouseLeave={() => setHoveredMonthIdx(null)}
+          className="relative w-full overflow-x-auto"
+        >
+          {hoveredMonthIdx !== null && (() => {
+            const pts = [
+              ["Sep", "110k DZD", "65k DZD"],
+              ["Oct", "225k DZD", "95k DZD"],
+              ["Nov", "165k DZD", "55k DZD"],
+              ["Dec", "195k DZD", "115k DZD"],
+              ["Jan", "230k DZD", "80k DZD"],
+              ["Feb", "145k DZD", "45k DZD"],
+              ["Mar", "265k DZD", "105k DZD"],
+              ["Apr", "290k DZD", "65k DZD"],
+              ["May", "205k DZD", "115k DZD"],
+              ["Jun", "275k DZD", "85k DZD"],
+            ];
+            const [m, inc, exp] = pts[hoveredMonthIdx];
+            return (
+              <div
+                style={{ left: `${Math.min(Math.max(hoveredMonthIdx * 10 + 6, 8), 76)}%` }}
+                className="absolute top-1 z-20 bg-white rounded-2xl px-3.5 py-2 shadow-lg border border-slate-100 whitespace-nowrap pointer-events-none"
+              >
+                <div className="text-xs font-bold text-ink-primary">{inc} <span className="text-sky-500 font-semibold">· {exp}</span></div>
+                <div className="text-[10px] text-ink-secondary">{m} 2026</div>
+              </div>
+            );
+          })()}
+          <svg viewBox="0 0 600 170" className="w-full h-44 min-w-[460px]">
+            {[
+              [30, "300k"],
+              [70, "200k"],
+              [110, "100k"],
+              [145, "0"],
+            ].map(([y, label]) => (
+              <g key={y}>
+                <text x="26" y={y + 3} fontSize="10" fill="#94a3b8" textAnchor="end">{label}</text>
+                <line x1="34" y1={y} x2="585" y2={y} stroke="#f1f5f9" strokeWidth="1.5" />
+              </g>
+            ))}
+            <path
+              d="M 45 110 C 95 60, 145 95, 195 75 C 245 55, 295 105, 345 45 C 395 25, 445 85, 495 50 C 535 35, 565 45, 580 40"
+              fill="none"
+              stroke="#38bdf8"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 45 125 C 95 115, 145 130, 195 105 C 245 120, 295 135, 345 110 C 395 125, 445 105, 495 120 C 535 115, 565 125, 580 118"
+              fill="none"
+              stroke="#a5b4fc"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+            />
+            {["Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((m, idx) => (
+              <g key={m}>
+                {hoveredMonthIdx === idx && (
+                  <line x1={45 + idx * 59} y1="20" x2={45 + idx * 59} y2="145" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
+                )}
+                <text x={45 + idx * 59} y="164" fontSize="11" fill={hoveredMonthIdx === idx ? "#0f172a" : "#64748b"} fontWeight={hoveredMonthIdx === idx ? "700" : "400"} textAnchor="middle">{m}</text>
+                <rect
+                  x={18 + idx * 59}
+                  y="15"
+                  width="54"
+                  height="145"
+                  fill="transparent"
+                  onMouseEnter={() => setHoveredMonthIdx(idx)}
+                />
+              </g>
+            ))}
+          </svg>
+        </div>
       </div>
 
       {financeTab === "invoices" && (

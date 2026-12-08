@@ -31,6 +31,8 @@ export default function Dashboard() {
   const activeUserName = users.find((u) => u.role === currentRole)?.name || schoolConfig.director;
   const dashRef = useRef(null);
   const [activeStatModal, setActiveStatModal] = useState(null);
+  const [hoveredAttendance, setHoveredAttendance] = useState(null);
+  const [hoveredFinanceIdx, setHoveredFinanceIdx] = useState(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -88,6 +90,83 @@ export default function Dashboard() {
     return () => ctx.revert();
   }, []);
 
+  const modalRef = useRef(null);
+
+  useEffect(() => {
+    if (!activeStatModal || !modalRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray(".modal-donut-arc").forEach((circle, i) => {
+        const len = parseFloat(circle.dataset.circumference || "0");
+        gsap.fromTo(
+          circle,
+          { strokeDashoffset: len },
+          { strokeDashoffset: 0, duration: 1.0, delay: 0.1 + i * 0.12, ease: "power3.out" }
+        );
+      });
+      gsap.utils.toArray(".modal-kpi-count").forEach((el) => {
+        const target = parseFloat(el.dataset.target || "0");
+        const proxy = { val: 0 };
+        gsap.to(proxy, {
+          val: target,
+          duration: 1.0,
+          ease: "power2.out",
+          onUpdate: () => {
+            el.textContent = Math.round(proxy.val).toString();
+          },
+        });
+      });
+      gsap.utils.toArray(".modal-finance-line-path").forEach((path, i) => {
+        const length = path.getTotalLength ? path.getTotalLength() : 700;
+        gsap.fromTo(
+          path,
+          { strokeDasharray: length, strokeDashoffset: length },
+          { strokeDashoffset: 0, duration: 1.2, delay: 0.1 + i * 0.15, ease: "power2.out" }
+        );
+      });
+    }, modalRef);
+    return () => ctx.revert();
+  }, [activeStatModal]);
+
+  const replayDonutAnimation = (containerEl) => {
+    const scope = containerEl || dashRef.current;
+    if (!scope) return;
+    scope.querySelectorAll(".donut-arc").forEach((circle, i) => {
+      const len = parseFloat(circle.dataset.circumference || "0");
+      gsap.fromTo(
+        circle,
+        { strokeDashoffset: len },
+        { strokeDashoffset: 0, duration: 1.0, delay: i * 0.12, ease: "power3.out" }
+      );
+    });
+    scope.querySelectorAll(".kpi-count").forEach((el) => {
+      const target = parseFloat(el.dataset.target || "0");
+      const decimals = parseInt(el.dataset.decimals || "0", 10);
+      const suffix = el.dataset.suffix || "";
+      const proxy = { val: 0 };
+      gsap.to(proxy, {
+        val: target,
+        duration: 1.0,
+        ease: "power2.out",
+        onUpdate: () => {
+          el.textContent = proxy.val.toFixed(decimals) + suffix;
+        },
+      });
+    });
+  };
+
+  const replayFinanceGraphAnimation = (containerEl) => {
+    const scope = containerEl || dashRef.current;
+    if (!scope) return;
+    scope.querySelectorAll(".finance-line-path").forEach((path, i) => {
+      const length = path.getTotalLength ? path.getTotalLength() : 700;
+      gsap.fromTo(
+        path,
+        { strokeDasharray: length, strokeDashoffset: length },
+        { strokeDashoffset: 0, duration: 1.2, delay: i * 0.15, ease: "power2.out" }
+      );
+    });
+  };
+
   const canSeeAttendance = allowedModules.includes("attendance");
   const canSeeFinance = allowedModules.includes("finance");
   const canSeeStudents = allowedModules.includes("students") || ["Director", "Admin", "Accountant", "IT Admin"].includes(currentRole);
@@ -101,18 +180,68 @@ export default function Dashboard() {
     canSeeFinance && [t.recordPayment, CreditCard, () => setActivePage("finance")],
   ].filter(Boolean);
 
+  const totalStudentsCount = 470 + students.length;
+  const cemStudentsCount = Math.round(totalStudentsCount * 0.58);
+  const lyceeStudentsCount = totalStudentsCount - cemStudentsCount;
+  const cemClassesCount = Math.ceil(classesList.length * 0.57);
+  const lyceeClassesCount = classesList.length - cemClassesCount;
+
   const kpiCards = [
-    canSeeStudents && [t.totalStudents, 470 + students.length, "", 0, "CEM & Lycée", "bg-emerald-50 text-emerald-700"],
-    [t.teachersStaff, teachers.length + staff.length, "", 0, `${teachers.length} Teachers · ${staff.length} Staff`, "bg-blue-50 text-brand-primary"],
-    ["Active Classes", classesList.length, "", 0, "CEM & Lycée", "bg-slate-100 text-slate-600"],
-    canSeeAttendance && [t.absenceRate, 4.6, "%", 1, `${absentCountToday} absent in roll call`, "bg-red-50 text-red-700"],
+    canSeeStudents && [
+      t.totalStudents,
+      totalStudentsCount,
+      "",
+      0,
+      "",
+      "bg-emerald-50 text-emerald-700",
+      [
+        { label: "CEM Students", val: cemStudentsCount },
+        { label: "Lycée Students", val: lyceeStudentsCount },
+      ],
+    ],
+    [
+      t.teachersStaff,
+      teachers.length + staff.length,
+      "",
+      0,
+      "",
+      "bg-blue-50 text-brand-primary",
+      [
+        { label: "Teachers", val: teachers.length },
+        { label: "Staff", val: staff.length },
+      ],
+    ],
+    [
+      "Active Classes",
+      classesList.length,
+      "",
+      0,
+      "",
+      "bg-slate-100 text-slate-600",
+      [
+        { label: "Active Classes CEM", val: cemClassesCount },
+        { label: "Active Classes Lycée", val: lyceeClassesCount },
+      ],
+    ],
+    canSeeAttendance && [
+      t.absenceRate,
+      4.6,
+      "%",
+      1,
+      "",
+      "bg-red-50 text-red-700",
+      [
+        { label: "Number of Absences", val: absentCountToday },
+        { label: "Attendance Rate", val: "95.4%" },
+      ],
+    ],
   ].filter(Boolean);
 
   return (
     <div ref={dashRef} className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-ink-primary">
+          <h1 style={{ fontFamily: "'Inter', sans-serif" }} className="text-2xl md:text-3xl font-bold tracking-tight text-ink-primary">
             {t.goodMorning}{" "}
             <span className="bg-[#FFF033] px-2.5 py-0.5 rounded-lg inline-block">{activeUserName}</span>
           </h1>
@@ -122,11 +251,6 @@ export default function Dashboard() {
           {canSeeReports && (
             <button onClick={() => setActivePage("reports")} className="bg-white border border-slate-200 text-ink-primary px-5 py-2.5 rounded-full text-xs font-semibold shadow-sm hover:bg-slate-50">
               {t.viewReports}
-            </button>
-          )}
-          {allowedModules.includes("students") && (
-            <button onClick={() => { setActivePage("students"); setStudentView("form"); }} className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold shadow-sm hover:bg-brand-hover">
-              {t.newStudent}
             </button>
           )}
         </div>
@@ -148,7 +272,7 @@ export default function Dashboard() {
 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {kpiCards.map(([lbl, target, suffix, decimals, badge, cls]) => (
+        {kpiCards.map(([lbl, target, suffix, decimals, badge, cls, details]) => (
           <div
             key={lbl}
             onClick={() =>
@@ -156,18 +280,14 @@ export default function Dashboard() {
                 title: lbl,
                 subtitle: badge,
                 value: `${target}${suffix}`,
-                details: [
-                  { label: "Current Value", val: `${target}${suffix}` },
-                  { label: "Scope", val: schoolConfig.name },
-                  { label: "Status", val: badge },
-                ],
+                details,
               })
             }
             className="dash-animate-card glass-card rounded-[24px] p-5 flex flex-col justify-between gap-3 hover:-translate-y-0.5 transition-transform duration-200 cursor-pointer"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-ink-primary">{lbl}</span>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${cls}`}>{badge}</span>
+              <span className="text-base font-semibold text-ink-primary">{lbl}</span>
+              {badge && <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${cls}`}>{badge}</span>}
             </div>
             <div
               className="kpi-count text-3xl font-bold text-ink-primary"
@@ -302,7 +422,18 @@ export default function Dashboard() {
                   ["Wed", 93, 7],
                   ["Thu", 96, 4],
                 ].map(([d, present, absent]) => (
-                  <div key={d} className="flex flex-col items-center gap-1.5">
+                  <div
+                    key={d}
+                    onMouseEnter={() => setHoveredAttendance({ d, present, absent })}
+                    onMouseLeave={() => setHoveredAttendance(null)}
+                    className="relative flex flex-col items-center gap-1.5"
+                  >
+                    {hoveredAttendance?.d === d && (
+                      <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-20 bg-white rounded-2xl px-3 py-2 shadow-lg border border-slate-100 whitespace-nowrap pointer-events-none">
+                        <div className="text-xs font-bold text-ink-primary">{present}% {t.present} · {absent}% {t.absent}</div>
+                        <div className="text-[10px] text-ink-secondary">{d}</div>
+                      </div>
+                    )}
                     <div className="flex items-center gap-1.5 text-[10px] font-bold">
                       <span className="text-sky-600">{present}%</span>
                       <span className="text-indigo-500">{absent}%</span>
@@ -357,7 +488,34 @@ export default function Dashboard() {
                 <button onClick={() => setActivePage("finance")} className="text-brand-primary hover:underline">{t.details}</button>
               </div>
             </div>
-            <div className="w-full overflow-x-auto">
+            <div
+              onMouseLeave={() => setHoveredFinanceIdx(null)}
+              className="relative w-full overflow-x-auto"
+            >
+              {hoveredFinanceIdx !== null && (() => {
+                const pts = [
+                  ["Sep", "110k DZD", "65k DZD"],
+                  ["Oct", "225k DZD", "95k DZD"],
+                  ["Nov", "165k DZD", "55k DZD"],
+                  ["Dec", "195k DZD", "115k DZD"],
+                  ["Jan", "230k DZD", "80k DZD"],
+                  ["Feb", "145k DZD", "45k DZD"],
+                  ["Mar", "265k DZD", "105k DZD"],
+                  ["Apr", "290k DZD", "65k DZD"],
+                  ["May", "205k DZD", "115k DZD"],
+                  ["Jun", "275k DZD", "85k DZD"],
+                ];
+                const [m, inc, exp] = pts[hoveredFinanceIdx];
+                return (
+                  <div
+                    style={{ left: `${Math.min(Math.max(hoveredFinanceIdx * 10 + 6, 8), 76)}%` }}
+                    className="absolute top-1 z-20 bg-white rounded-2xl px-3.5 py-2 shadow-lg border border-slate-100 whitespace-nowrap pointer-events-none"
+                  >
+                    <div className="text-xs font-bold text-ink-primary">{inc} <span className="text-sky-500 font-semibold">· {exp}</span></div>
+                    <div className="text-[10px] text-ink-secondary">{m} 2026</div>
+                  </div>
+                );
+              })()}
               <svg viewBox="0 0 600 170" className="w-full h-44 min-w-[460px]">
                 {/* Horizontal grid lines + Y-axis DZD labels */}
                 {[
@@ -382,15 +540,29 @@ export default function Dashboard() {
                 />
                 {/* Expense smooth curve */}
                 <path
+                  className="finance-line-path"
                   d="M 45 125 C 95 115, 145 130, 195 105 C 245 120, 295 135, 345 110 C 395 125, 445 105, 495 120 C 535 115, 565 125, 580 118"
                   fill="none"
                   stroke="#a5b4fc"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                 />
-                {/* Month labels */}
+                {/* Month labels + hover hit zones */}
                 {["Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((m, idx) => (
-                  <text key={m} x={45 + idx * 59} y="164" fontSize="11" fill="#64748b" textAnchor="middle">{m}</text>
+                  <g key={m}>
+                    {hoveredFinanceIdx === idx && (
+                      <line x1={45 + idx * 59} y1="20" x2={45 + idx * 59} y2="145" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
+                    )}
+                    <text x={45 + idx * 59} y="164" fontSize="11" fill={hoveredFinanceIdx === idx ? "#0f172a" : "#64748b"} fontWeight={hoveredFinanceIdx === idx ? "700" : "400"} textAnchor="middle">{m}</text>
+                    <rect
+                      x={18 + idx * 59}
+                      y="15"
+                      width="54"
+                      height="145"
+                      fill="transparent"
+                      onMouseEnter={() => setHoveredFinanceIdx(idx)}
+                    />
+                  </g>
                 ))}
               </svg>
             </div>
@@ -400,10 +572,25 @@ export default function Dashboard() {
 
         {/* Right Column (4 cols): Announcements & Recent System Actions */}
         <div className="lg:col-span-4 space-y-5">
-          <div className="glass-card rounded-[24px] p-5 space-y-3">
+          <div
+            onClick={() =>
+              setActiveStatModal({
+                title: t.announcements,
+                subtitle: "Recent School Announcements",
+                value: `${notifications.length} Active`,
+                page: "communication",
+                pageLabel: "Open Communication",
+                details: notifications.slice(0, 4).map((n) => ({
+                  label: n.title,
+                  val: `${n.audience} · ${n.time}`,
+                })),
+              })
+            }
+            className="glass-card rounded-[24px] p-5 space-y-3 cursor-pointer hover:-translate-y-0.5 transition-transform duration-200"
+          >
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-sm text-ink-primary">{t.announcements}</h3>
-              <button onClick={() => setActivePage("communication")} className="text-[11px] font-semibold text-brand-primary hover:underline">{t.viewAll}</button>
+              <button onClick={(e) => { e.stopPropagation(); setActivePage("communication"); }} className="text-[11px] font-semibold text-brand-primary hover:underline">{t.viewAll}</button>
             </div>
             {notifications.slice(0, 3).map((n) => (
               <div key={n.id} className="bg-slate-50 rounded-2xl p-3 space-y-1">
@@ -420,7 +607,22 @@ export default function Dashboard() {
           </div>
 
           {canSeeAudit && (
-          <div className="glass-card rounded-[24px] p-5 space-y-3">
+          <div
+            onClick={() =>
+              setActiveStatModal({
+                title: t.recentActions,
+                subtitle: "System Audit Log",
+                value: `${auditLog.length} Logged`,
+                page: "settings",
+                pageLabel: "Open Audit Log",
+                details: auditLog.slice(0, 4).map((log) => ({
+                  label: log.action,
+                  val: `${log.actor} · ${log.time}`,
+                })),
+              })
+            }
+            className="glass-card rounded-[24px] p-5 space-y-3 cursor-pointer hover:-translate-y-0.5 transition-transform duration-200"
+          >
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-sm text-ink-primary">{t.recentActions}</h3>
               <span className="text-[11px] font-semibold text-brand-primary">{t.audit}</span>
@@ -445,6 +647,7 @@ export default function Dashboard() {
           onClick={() => setActiveStatModal(null)}
         >
           <div
+            ref={modalRef}
             className="w-full max-w-lg bg-white/90 backdrop-blur-xl border border-white/80 rounded-[28px] p-6 shadow-2xl space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
@@ -464,11 +667,13 @@ export default function Dashboard() {
             </div>
 
             {activeStatModal.type === "students-donut" ? (
-              <div className="flex flex-col items-center justify-center py-2 bg-slate-50/80 rounded-2xl border border-slate-200/60">
+              <div className="flex flex-col items-center justify-center py-4 bg-gradient-to-br from-sky-500/10 via-indigo-500/10 to-purple-500/10 rounded-2xl border border-sky-200/50">
                 <div className="relative w-40 h-40 flex items-center justify-center">
                   <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90">
                     <circle cx="60" cy="60" r="46" fill="none" stroke="#e2e8f0" strokeWidth="14" />
                     <circle
+                      className="modal-donut-arc"
+                      data-circumference={2 * Math.PI * 46}
                       cx="60"
                       cy="60"
                       r="46"
@@ -479,6 +684,8 @@ export default function Dashboard() {
                       strokeLinecap="round"
                     />
                     <circle
+                      className="modal-donut-arc"
+                      data-circumference={2 * Math.PI * 30}
                       cx="60"
                       cy="60"
                       r="30"
@@ -490,13 +697,13 @@ export default function Dashboard() {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-xl font-bold text-ink-primary">{470 + students.length}</span>
+                    <span className="modal-kpi-count text-xl font-bold text-ink-primary" data-target={470 + students.length}>0</span>
                     <span className="text-[10px] font-medium text-ink-secondary">Total</span>
                   </div>
                 </div>
               </div>
             ) : activeStatModal.type === "attendance-bars" ? (
-              <div className="bg-slate-50/80 rounded-2xl p-4 border border-slate-200/60">
+              <div className="bg-gradient-to-br from-sky-500/10 via-indigo-500/10 to-purple-500/10 rounded-2xl p-4 border border-sky-200/50">
                 <div className="grid grid-cols-5 gap-3 items-end">
                   {[
                     ["Sun", 96, 4],
@@ -524,7 +731,7 @@ export default function Dashboard() {
                 </div>
               </div>
             ) : activeStatModal.type === "finance-line" ? (
-              <div className="bg-slate-50/80 rounded-2xl p-4 border border-slate-200/60">
+              <div className="bg-gradient-to-br from-sky-500/10 via-indigo-500/10 to-purple-500/10 rounded-2xl p-4 border border-sky-200/50">
                 <svg viewBox="0 0 600 170" className="w-full h-40">
                   {[
                     [30, "300k"],
@@ -538,36 +745,48 @@ export default function Dashboard() {
                     </g>
                   ))}
                   <path
+                    className="modal-finance-line-path"
                     d="M 45 110 C 95 60, 145 95, 195 75 C 245 55, 295 105, 345 45 C 395 25, 445 85, 495 50 C 535 35, 565 45, 580 40"
                     fill="none"
                     stroke="#38bdf8"
                     strokeWidth="3.5"
                     strokeLinecap="round"
                   />
+                  <path
+                    className="modal-finance-line-path"
+                    d="M 45 125 C 95 115, 145 130, 195 105 C 245 120, 295 135, 345 110 C 395 125, 445 105, 495 120 C 535 115, 565 125, 580 118"
+                    fill="none"
+                    stroke="#a5b4fc"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                  />
+                  {["Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"].map((m, idx) => (
+                    <text key={m} x={45 + idx * 59} y="164" fontSize="11" fill="#64748b" textAnchor="middle">{m}</text>
+                  ))}
                 </svg>
               </div>
             ) : (
-              <div className="bg-slate-50/90 rounded-2xl p-4 text-center border border-slate-200/60">
-                <div className="text-3xl font-bold text-ink-primary">{activeStatModal.value}</div>
+              <div className="bg-gradient-to-br from-sky-500/10 via-indigo-500/10 to-purple-500/10 rounded-2xl p-6 text-center border border-sky-200/50">
+                <div className="text-4xl font-extrabold tracking-tight text-ink-primary">{activeStatModal.value}</div>
               </div>
             )}
 
-            <div className="space-y-2">
-              {activeStatModal.details.map((d) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {activeStatModal.details.filter((d) => d.val !== "" && d.val !== undefined).map((d) => (
                 <div
                   key={d.label}
-                  className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/80 border border-slate-200/70 text-xs"
+                  className="flex flex-col justify-between px-4 py-3 rounded-2xl bg-slate-50/90 border border-slate-200/70 text-xs"
                 >
-                  <span className="font-semibold text-slate-600">{d.label}</span>
-                  <span className="font-bold text-ink-primary">{d.val}</span>
+                  <span className="font-medium text-slate-500">{d.label}</span>
+                  <span className="font-bold text-sm text-ink-primary mt-0.5">{d.val}</span>
                 </div>
               ))}
             </div>
 
-            <div className="flex items-center gap-2.5 pt-1">
+            <div className="flex items-center gap-2.5 pt-2">
               <button
                 onClick={() => setActiveStatModal(null)}
-                className="flex-1 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-ink-primary transition"
+                className={`py-2.5 rounded-full text-xs font-semibold transition ${activeStatModal.page ? "flex-1 bg-slate-100 hover:bg-slate-200 text-ink-primary" : "w-full bg-ink-primary hover:opacity-90 text-white"}`}
               >
                 Close
               </button>

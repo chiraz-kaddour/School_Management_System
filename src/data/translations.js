@@ -1,6 +1,6 @@
 export const TRANSLATIONS = {
   English: {
-    searchPlaceholder: "Search students, teachers, classes (1AM–4AM, 1AS–3AS)...",
+    searchPlaceholder: "Search students, teachers, classes...",
     rolePrefix: "Role",
     signOut: "Sign out",
     goodMorning: "Good morning,",
@@ -74,7 +74,7 @@ export const TRANSLATIONS = {
     },
   },
   Français: {
-    searchPlaceholder: "Rechercher élèves, enseignants, classes (1AM–4AM, 1AS–3AS)...",
+    searchPlaceholder: "Rechercher élèves, enseignants, classes...",
     rolePrefix: "Rôle",
     signOut: "Déconnexion",
     goodMorning: "Bonjour,",
@@ -148,7 +148,7 @@ export const TRANSLATIONS = {
     },
   },
   العربية: {
-    searchPlaceholder: "ابحث عن التلاميذ، الأساتذة، الأقسام (1AM–4AM, 1AS–3AS)...",
+    searchPlaceholder: "ابحث عن التلاميذ، الأساتذة، الأقسام...",
     rolePrefix: "الدور",
     signOut: "تسجيل الخروج",
     goodMorning: "صباح الخير،",

@@ -45,6 +45,7 @@ export default function Header() {
   const handleSelectTheme = (theme) => {
     setActiveTheme(theme.id);
     document.body.style.background = theme.bg;
+    document.documentElement.setAttribute("data-theme", theme.id);
     setShowThemes(false);
   };
 
@@ -61,7 +62,7 @@ export default function Header() {
     <>
     <header className="glass-panel rounded-full px-4 py-2 flex flex-wrap items-center justify-between gap-3 relative z-30">
       {/* Search bar with icon */}
-      <div className="glass-pill rounded-full px-3.5 py-1.5 flex items-center gap-2.5 w-full sm:w-96 focus-within:ring-2 focus-within:ring-brand-primary/30">
+      <div className="glass-pill rounded-full px-4 py-2 flex items-center gap-3 w-full sm:w-[30rem] lg:w-[36rem] focus-within:ring-2 focus-within:ring-brand-primary/30 transition">
         <Search className="w-4 h-4 text-slate-500 shrink-0" />
         <input
           ref={searchInputRef}
@@ -134,12 +135,14 @@ export default function Header() {
         <button
           onClick={() => { setShowNotifications(true); setShowThemes(false); setShowRoles(false); }}
           title={t.announcements}
-          className="relative w-9 h-9 rounded-full glass-pill hover:bg-white/85 flex items-center justify-center text-ink-primary transition"
+          className="relative w-9 h-9 rounded-full bg-white hover:bg-slate-50 shadow-sm flex items-center justify-center text-[#2d3339] transition"
         >
-          <Bell className="w-4 h-4" />
-          {notifications.length > 0 && (
-            <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-sky-400 ring-2 ring-white" />
-          )}
+          <span className="relative inline-flex items-center justify-center">
+            <Bell className="w-[18px] h-[18px]" strokeWidth={2.1} />
+            {notifications.length > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-white" />
+            )}
+          </span>
         </button>
 
         {/* Profile pill */}

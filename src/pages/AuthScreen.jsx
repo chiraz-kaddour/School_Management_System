@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { GraduationCap, BookOpen, Calculator, Atom, Compass, Award, PenTool } from "lucide-react";
 import BrandMark from "../components/BrandMark";
 import { useApp } from "../context/AppContext";
 
@@ -45,12 +46,25 @@ export default function AuthScreen({ onLogin, schoolName }) {
           },
         });
       });
+
+      gsap.utils.toArray(".auth-float-icon").forEach((el, i) => {
+        gsap.to(el, {
+          y: i % 2 === 0 ? -14 : 14,
+          x: i % 3 === 0 ? 8 : -8,
+          rotation: i % 2 === 0 ? 8 : -8,
+          duration: 3.5 + (i % 3) * 0.8,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: i * 0.25,
+        });
+      });
     }, authRef);
     return () => ctx.revert();
   }, [mode]);
 
   return (
-    <div ref={authRef} className="min-h-screen p-6 md:p-10 flex flex-col items-center justify-center gap-7">
+    <div ref={authRef} className="min-h-screen lg:h-dvh lg:min-h-0 lg:overflow-hidden p-6 md:p-10 lg:p-5 flex flex-col items-center justify-center gap-7 lg:gap-5">
       <div className="auth-top-pill bg-white rounded-full px-5 py-2.5 shadow-pill flex items-center gap-6 flex-wrap justify-center">
         <div className="flex items-center gap-2.5">
           <BrandMark size={28} label={schoolName} />
@@ -61,19 +75,10 @@ export default function AuthScreen({ onLogin, schoolName }) {
           <button onClick={() => setMode("forgot")} className="hover:text-ink-primary">{t.auth.forgot}</button>
           <button onClick={() => setMode("change")} className="hover:text-ink-primary">{t.auth.changePwd}</button>
         </div>
-        <select
-          value={schoolConfig.language}
-          onChange={(e) => setSchoolConfig({ ...schoolConfig, language: e.target.value })}
-          className="bg-slate-100 rounded-full px-3 py-1 text-xs font-semibold text-ink-primary focus:outline-none cursor-pointer"
-        >
-          <option value="Français">Français</option>
-          <option value="English">English</option>
-          <option value="العربية">العربية</option>
-        </select>
       </div>
 
       {mode === "login" && (
-        <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-7">
+        <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-5 lg:flex-1 lg:min-h-0">
           <div className="auth-panel bg-white rounded-[28px] p-8 md:p-12 shadow-card flex flex-col justify-center gap-6">
             <BrandMark size={52} label={schoolName} />
             <div>
@@ -118,35 +123,57 @@ export default function AuthScreen({ onLogin, schoolName }) {
             </div>
           </div>
 
-          <div className="auth-panel showcase-grad rounded-[28px] p-8 md:p-10 text-white flex flex-col justify-between gap-8 shadow-card">
-            <div className="space-y-4">
+          <div className="auth-panel relative overflow-hidden rounded-[28px] p-8 md:p-10 text-white flex flex-col justify-between gap-8 shadow-card">
+            <img
+              src="/showcase-bg.jpg"
+              alt=""
+              className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-[1.04]"
+            />
+            {/* Dark overlay for text readability */}
+            <div className="pointer-events-none absolute inset-0 bg-slate-950/70" />
+            {/* Animated study-themed background */}
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-sky-400/20 blur-3xl" />
+              <div className="absolute -bottom-20 -left-16 w-72 h-72 rounded-full bg-indigo-400/20 blur-3xl" />
+              <GraduationCap className="auth-float-icon absolute top-8 right-10 w-16 h-16 text-white/20" strokeWidth={1.5} />
+              <BookOpen className="auth-float-icon absolute top-[42%] right-[28%] w-11 h-11 text-white/20" strokeWidth={1.5} />
+              <Atom className="auth-float-icon absolute bottom-28 right-12 w-14 h-14 text-white/20" strokeWidth={1.5} />
+              <Calculator className="auth-float-icon absolute bottom-12 right-36 w-10 h-10 text-white/20" strokeWidth={1.5} />
+              <Compass className="auth-float-icon absolute top-1/2 left-8 w-12 h-12 text-white/20" strokeWidth={1.5} />
+              <Award className="auth-float-icon absolute bottom-20 left-14 w-10 h-10 text-white/20" strokeWidth={1.5} />
+              <PenTool className="auth-float-icon absolute top-16 left-1/2 w-9 h-9 text-white/20" strokeWidth={1.5} />
+            </div>
+            <div className="relative z-10 space-y-4">
               <span className="inline-block bg-white/15 border border-white/20 px-4 py-1.5 rounded-full text-xs font-semibold">
                 {t.auth.yearBadge}
               </span>
               <h2 className="text-2xl md:text-3xl font-bold leading-snug">
                 {schoolName}
               </h2>
-              <p className="text-slate-200 text-sm leading-relaxed">
-                {t.auth.desc}
+              <p className="text-white/85 text-sm leading-relaxed">
+                Bienvenue à {schoolName}. Accédez à votre portail scolaire, emplois du temps, suivi pédagogique et annonces en un seul endroit.
               </p>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex items-center gap-2 bg-white/15 border border-white/20 rounded-2xl px-3.5 py-2 text-xs font-medium">
+                  <GraduationCap className="w-4 h-4 text-sky-200" />
+                  <span>CEM (1AM – 4AM)</span>
+                </div>
+                <div className="flex items-center gap-2 bg-white/15 border border-white/20 rounded-2xl px-3.5 py-2 text-xs font-medium">
+                  <BookOpen className="w-4 h-4 text-indigo-200" />
+                  <span>Lycée (1AS – 3AS)</span>
+                </div>
+              </div>
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 md:translate-y-8">
               {[
-                [480, "", 0, t.auth.studentsLbl],
-                [95.4, "%", 1, t.auth.attendanceLbl],
-                [36, "", 0, t.auth.teachersLbl],
-              ].map(([target, suffix, decimals, lbl]) => (
-                <div key={lbl} className="bg-white/10 border border-white/20 backdrop-blur rounded-2xl p-4">
-                  <div
-                    className="auth-stat-count text-xl md:text-2xl font-bold"
-                    data-target={target}
-                    data-suffix={suffix}
-                    data-decimals={decimals}
-                  >
-                    {target}{suffix}
-                  </div>
-                  <div className="text-xs text-slate-200 mt-1">{lbl}</div>
+                ["Emplois du temps", "Cours & horaires"],
+                ["Suivi scolaire", "& absences"],
+                ["Espace dédié", "Parents, Élèves & Staff"],
+              ].map(([title, sub]) => (
+                <div key={title} className="bg-white/10 border border-white/20 backdrop-blur rounded-2xl p-4">
+                  <div className="text-sm font-bold text-white">{title}</div>
+                  <div className="text-xs text-slate-200 mt-1">{sub}</div>
                 </div>
               ))}
             </div>

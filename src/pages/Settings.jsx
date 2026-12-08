@@ -25,15 +25,52 @@ export default function Settings() {
       </div>
 
       {settingsTab === "school" && (
-        <div className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div><label className="block text-xs font-semibold mb-1.5">School Name</label><input value={schoolConfig.name} onChange={(e) => setSchoolConfig({ ...schoolConfig, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-          <div><label className="block text-xs font-semibold mb-1.5">Director</label><input value={schoolConfig.director} onChange={(e) => setSchoolConfig({ ...schoolConfig, director: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-          <div><label className="block text-xs font-semibold mb-1.5">Address</label><input value={schoolConfig.address} onChange={(e) => setSchoolConfig({ ...schoolConfig, address: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-          <div>
-            <label className="block text-xs font-semibold mb-1.5">Application Language</label>
-            <select value={schoolConfig.language} onChange={(e) => setSchoolConfig({ ...schoolConfig, language: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
-              <option>English</option><option>Français</option><option>العربية</option>
-            </select>
+        <div className="space-y-5">
+          <div className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label className="block text-xs font-semibold mb-1.5">School Name</label><input value={schoolConfig.name} onChange={(e) => setSchoolConfig({ ...schoolConfig, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label className="block text-xs font-semibold mb-1.5">Director</label><input value={schoolConfig.director} onChange={(e) => setSchoolConfig({ ...schoolConfig, director: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label className="block text-xs font-semibold mb-1.5">Address</label><input value={schoolConfig.address} onChange={(e) => setSchoolConfig({ ...schoolConfig, address: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div>
+              <label className="block text-xs font-semibold mb-1.5">Application Language</label>
+              <select value={schoolConfig.language} onChange={(e) => setSchoolConfig({ ...schoolConfig, language: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                <option>English</option><option>Français</option><option>العربية</option>
+              </select>
+            </div>
+            <div><label className="block text-xs font-semibold mb-1.5">Academic Year</label><input value={schoolConfig.academicYear || "2026 - 2027"} onChange={(e) => setSchoolConfig({ ...schoolConfig, academicYear: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label className="block text-xs font-semibold mb-1.5">Contact Phone</label><input value={schoolConfig.phone || "+213 21 00 00 00"} onChange={(e) => setSchoolConfig({ ...schoolConfig, phone: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label className="block text-xs font-semibold mb-1.5">Contact Email</label><input type="email" value={schoolConfig.email || "contact@school.dz"} onChange={(e) => setSchoolConfig({ ...schoolConfig, email: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div>
+              <label className="block text-xs font-semibold mb-1.5">Currency</label>
+              <select value={schoolConfig.currency || "DZD"} onChange={(e) => setSchoolConfig({ ...schoolConfig, currency: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                <option value="DZD">DZD (Algerian Dinar)</option>
+                <option value="EUR">EUR (Euro)</option>
+                <option value="USD">USD (US Dollar)</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="glass-card rounded-[24px] p-6 space-y-4">
+            <h3 className="font-semibold text-base text-ink-primary">System Preferences</h3>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                ["emailNotifications", "Email Notifications", "Send fee & absence alerts via email"],
+                ["smsAlerts", "SMS Parent Alerts", "Notify parents on student absence"],
+                ["autoBackup", "Automatic Daily Backup", "Keep daily snapshots of school data"],
+              ].map(([key, title, desc]) => (
+                <label key={key} className="bg-slate-50 rounded-2xl p-4 flex items-start justify-between gap-3 cursor-pointer border border-slate-100 hover:border-slate-200 transition">
+                  <div>
+                    <div className="text-sm font-semibold text-ink-primary">{title}</div>
+                    <div className="text-xs text-ink-secondary mt-0.5">{desc}</div>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={schoolConfig[key] ?? true}
+                    onChange={(e) => setSchoolConfig({ ...schoolConfig, [key]: e.target.checked })}
+                    className="mt-1 h-4 w-4 rounded text-brand-primary"
+                  />
+                </label>
+              ))}
+            </div>
           </div>
         </div>
       )}
