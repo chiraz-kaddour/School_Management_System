@@ -16,15 +16,16 @@ export default function Settings() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-ink-primary">System Configuration</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">System Configuration</h1>
         <div className="flex gap-2 flex-wrap">
           {[["school", "School & Identity"], ["coefficients", "Coefficients"], ["backup", "Backup & Restore"], ["audit", "Modifications Log"]].map(([k, l]) => (
-            <button key={k} onClick={() => setSettingsTab(k)} className={`px-4 py-2 rounded-full text-xs font-semibold ${settingsTab === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>
+            <button key={k} onClick={() => { setSettingsTab(k); document.getElementById(`settings-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className={`px-4 py-2 rounded-full text-xs font-semibold ${settingsTab === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>
           ))}
         </div>
       </div>
 
-      {settingsTab === "school" && (
+      <section id="settings-school" className="space-y-5 scroll-mt-6">
+        <h2 className="text-lg font-bold text-ink-primary">School & Identity</h2>
         <div className="space-y-5">
           <div className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div><label className="block text-xs font-semibold mb-1.5">School Name</label><input value={schoolConfig.name} onChange={(e) => setSchoolConfig({ ...schoolConfig, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
@@ -73,9 +74,9 @@ export default function Settings() {
             </div>
           </div>
         </div>
-      )}
+      </section>
 
-      {settingsTab === "coefficients" && (
+      <section id="settings-coefficients" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Subject Coefficients Configuration</h3>
           {subjects.map((sub) => (
@@ -85,9 +86,9 @@ export default function Settings() {
             </div>
           ))}
         </div>
-      )}
+      </section>
 
-      {settingsTab === "backup" && (
+      <section id="settings-backup" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 flex flex-wrap gap-4 items-center justify-between">
           <div>
             <h3 className="font-semibold">Backup & Restore School Data</h3>
@@ -101,9 +102,9 @@ export default function Settings() {
             </label>
           </div>
         </div>
-      )}
+      </section>
 
-      {settingsTab === "audit" && (
+      <section id="settings-audit" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Important Modifications Review</h3>
           {auditLog.map((log) => (
@@ -113,7 +114,7 @@ export default function Settings() {
             </div>
           ))}
         </div>
-      )}
+      </section>
     </div>
   );
 }

@@ -23,18 +23,17 @@ export default function Users() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-ink-primary">User & Access Management</h1>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">User & Access Management</h1>
           <p className="text-sm text-slate-700">Accounts, roles, module access control, active sessions & audit trail</p>
         </div>
         <div className="flex gap-2 flex-wrap">
           {[["accounts", "Accounts"], ["permissions", "Module Access"], ["sessions", "Active Sessions"], ["activity", "Activity & Audit"]].map(([k, l]) => (
-            <button key={k} onClick={() => setUserTab(k)} className={`px-4 py-2 rounded-full text-xs font-semibold ${userTab === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>
+          <button key={k} onClick={() => { setUserTab(k); document.getElementById(`users-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className={`px-4 py-2 rounded-full text-xs font-semibold ${userTab === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>
           ))}
         </div>
       </div>
 
-      {userTab === "accounts" && (
-        <div className="space-y-5">
+      <section id="users-accounts" className="space-y-5 scroll-mt-6">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -94,10 +93,9 @@ export default function Users() {
               </tbody>
             </table>
           </div>
-        </div>
-      )}
+      </section>
 
-      {userTab === "permissions" && (
+      <section id="users-permissions" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 space-y-4 overflow-x-auto">
           <h3 className="font-semibold">Module Access Control by Role</h3>
           <table className="w-full text-left border-collapse text-xs">
@@ -134,9 +132,9 @@ export default function Users() {
             </tbody>
           </table>
         </div>
-      )}
+      </section>
 
-      {userTab === "sessions" && (
+      <section id="users-sessions" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Active User Sessions</h3>
           {sessions.map((s) => (
@@ -153,9 +151,9 @@ export default function Users() {
             </div>
           ))}
         </div>
-      )}
+      </section>
 
-      {userTab === "activity" && (
+      <section id="users-activity" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Important System Actions & Account Activity</h3>
           {auditLog.map((log) => (
@@ -165,7 +163,7 @@ export default function Users() {
             </div>
           ))}
         </div>
-      )}
+      </section>
     </div>
   );
 }

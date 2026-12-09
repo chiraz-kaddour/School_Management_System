@@ -56,12 +56,8 @@ export default function Finance() {
   return (
     <div ref={financeRef} className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-ink-primary">Financial Management</h1>
-        <div className="flex gap-2 flex-wrap">
-          {[["invoices", "Invoices & Payments"], ["rates", "Tuition Fees"], ["expenses", "School Expenses"], ["revenue", "Revenue Report"]].map(([k, l]) => (
-            <button key={k} onClick={() => setFinanceTab(k)} className={`px-4 py-2 rounded-full text-xs font-semibold ${financeTab === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>
-          ))}
-        </div>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Financial Management</h1>
+        <button onClick={() => { setFinanceTab("invoices"); document.getElementById("finance-assign-fee")?.scrollIntoView({ behavior: "smooth", block: "center" }); }} className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold shadow-sm hover:bg-brand-hover transition">+ Assign Fee</button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -175,9 +171,10 @@ export default function Finance() {
         </div>
       </div>
 
-      {financeTab === "invoices" && (
-        <div className="space-y-4">
+      <section id="finance-invoices" className="space-y-4 scroll-mt-6">
+        <h2 className="text-xl font-bold text-ink-primary">Invoices & Payments</h2>
           <form
+            id="finance-assign-fee"
             onSubmit={(e) => {
               e.preventDefault();
               const stu = students.find((s) => s.id === newInvoice.studentId);
@@ -260,10 +257,9 @@ export default function Finance() {
               <p className="text-xs text-ink-secondary">{schoolConfig.name} · Student: {receiptInvoice.student} ({receiptInvoice.class}) · Amount Paid: {formatDZD(receiptInvoice.paidAmount)} / {formatDZD(receiptInvoice.amount)} · Status: {receiptInvoice.status}</p>
             </div>
           )}
-        </div>
-      )}
+      </section>
 
-      {financeTab === "rates" && (
+      <section id="finance-rates" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Defined Tuition Fees (CEM & Lycée · DZD)</h3>
           {tuitionRates.map((r, idx) => (
@@ -276,10 +272,10 @@ export default function Finance() {
             </div>
           ))}
         </div>
-      )}
+      </section>
 
-      {financeTab === "expenses" && (
-        <div className="space-y-4">
+      <section id="finance-expenses" className="space-y-4 scroll-mt-6">
+        <h2 className="text-xl font-bold text-ink-primary">School Expenses</h2>
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -303,10 +299,9 @@ export default function Finance() {
               </div>
             ))}
           </div>
-        </div>
-      )}
+      </section>
 
-      {financeTab === "revenue" && (
+      <section id="finance-revenue" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 space-y-3">
           <h3 className="font-semibold">Revenue & Net Balance Report</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
@@ -315,7 +310,13 @@ export default function Finance() {
             <div className="bg-slate-50 rounded-xl p-4"><div className="text-xs text-ink-secondary">Net Operating Balance</div><div className="text-xl font-bold text-brand-primary mt-1">{formatDZD(totalCollected - totalExpenses)}</div></div>
           </div>
         </div>
-      )}
+      </section>
+
+      <nav aria-label="Finance section shortcuts" className="glass-card rounded-[24px] p-4 flex flex-wrap gap-2">
+        {[[ "invoices", "Invoices & Payments" ], [ "rates", "Tuition Fees" ], [ "expenses", "School Expenses" ], [ "revenue", "Revenue Report" ]].map(([key, label]) => (
+          <button key={key} onClick={() => { setFinanceTab(key); document.getElementById(`finance-${key}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className={`px-4 py-2 rounded-full text-xs font-semibold ${financeTab === key ? "bg-ink-primary text-white" : "bg-white text-ink-primary hover:bg-slate-100"}`}>{label}</button>
+        ))}
+      </nav>
     </div>
   );
 }

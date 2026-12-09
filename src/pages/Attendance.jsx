@@ -21,7 +21,7 @@ export default function Attendance() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-ink-primary">Attendance & Absence Management</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Attendance & Absence Management</h1>
         <div className="flex gap-2 flex-wrap">
           {[["overview", "History & Rates"], ["record", "Record Roll Call"], ["policies", "Policies"]].map(([k, l]) => (
             <button key={k} onClick={() => setAttendanceView(k)} className={`px-4 py-2 rounded-full text-xs font-semibold ${attendanceView === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>

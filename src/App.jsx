@@ -70,7 +70,7 @@ export default function App() {
       <Sidebar />
       <main className="flex-1 flex flex-col gap-4 min-w-0">
         <Header />
-        <div className="glass-panel rounded-[28px] p-5 md:p-6 flex-1">
+        <div className="glass-content rounded-[28px] p-6 md:p-9 flex-1">
           <div ref={pageContainerRef} key={activePage}>
             <Page />
           </div>

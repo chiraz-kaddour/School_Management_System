@@ -6,7 +6,7 @@ import { Bell, LogOut, Palette, Search, UserCog, X, ArrowRight } from "lucide-re
 
 const THEMES = [
   { id: "aurora", label: "Aurora", bg: "linear-gradient(135deg, #6ee7b7 0%, #3b82f6 52%, #8b5cf6 100%)" },
-  { id: "sunset", label: "Sunset", bg: "linear-gradient(135deg, #fdba74 0%, #f472b6 52%, #c084fc 100%)" },
+  { id: "sunset", label: "Sunset", bg: "linear-gradient(120deg, #4a2038 0%, #71334b 48%, #552341 100%)" },
   { id: "graphite", label: "Graphite", bg: "linear-gradient(135deg, #cbd5e1 0%, #94a3b8 52%, #64748b 100%)" },
 ];
 
@@ -60,7 +60,7 @@ export default function Header() {
 
   return (
     <>
-    <header className="glass-panel rounded-full px-4 py-2 flex flex-wrap items-center justify-between gap-3 relative z-30">
+    <header className="glass-header rounded-full px-4 py-2 flex flex-wrap items-center justify-between gap-3 relative z-30">
       {/* Search bar with icon */}
       <div className="glass-pill rounded-full px-4 py-2 flex items-center gap-3 w-full sm:w-[30rem] lg:w-[36rem] focus-within:ring-2 focus-within:ring-brand-primary/30 transition">
         <Search className="w-4 h-4 text-slate-500 shrink-0" />

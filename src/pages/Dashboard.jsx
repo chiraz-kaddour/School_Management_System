@@ -241,7 +241,7 @@ export default function Dashboard() {
     <div ref={dashRef} className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 style={{ fontFamily: "'Inter', sans-serif" }} className="text-2xl md:text-3xl font-bold tracking-tight text-ink-primary">
+          <h1 style={{ fontFamily: "'Inter', sans-serif" }} className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">
             {t.goodMorning}{" "}
             <span className="bg-[#FFF033] px-2.5 py-0.5 rounded-lg inline-block">{activeUserName}</span>
           </h1>

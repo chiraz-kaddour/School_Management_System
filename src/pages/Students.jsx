@@ -30,7 +30,7 @@ export default function Students() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-ink-primary">Student Management</h1>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Student Management</h1>
           <p className="text-sm text-slate-700">{students.length} listed records · Levels: CEM & Lycée</p>
         </div>
         <div className="flex flex-wrap gap-2">

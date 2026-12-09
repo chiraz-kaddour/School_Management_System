@@ -29,6 +29,7 @@ export function CoreProvider({ children }) {
   });
 
   useEffect(() => {
+    if (document.documentElement.dataset.theme) return;
     document.body.style.background = isAuthenticated
       ? (ROLE_BACKGROUNDS[currentRole] || ROLE_BACKGROUNDS.Director)
       : ROLE_BACKGROUNDS.Director;

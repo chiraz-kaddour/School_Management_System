@@ -23,7 +23,7 @@ export default function Teachers() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-ink-primary">Teachers & Staff Management</h1>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Teachers & Staff Management</h1>
           <p className="text-sm text-slate-700">Faculty, administrative staff, contracts, attendance & teaching hours</p>
         </div>
         <div className="flex gap-2 flex-wrap">

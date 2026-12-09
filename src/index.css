@@ -2,9 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  font-size: 90%;
-}
+html { font-size: 90%; }
 
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
@@ -23,10 +21,10 @@ body {
 }
 
 [data-theme="sunset"] {
-  --brand-primary: 249 115 22;
-  --brand-hover: 234 88 12;
-  --brand-tint: 255 247 237;
-  --action-grad: linear-gradient(135deg, #f97316 0%, #ec4899 100%);
+  --brand-primary: 247 105 113;
+  --brand-hover: 224 72 101;
+  --brand-tint: 255 235 240;
+  --action-grad: linear-gradient(135deg, #ff906e 0%, #dc4f8b 100%);
 }
 
 [data-theme="graphite"] {
@@ -36,19 +34,11 @@ body {
   --action-grad: linear-gradient(135deg, #475569 0%, #1e293b 100%);
 }
 
-.action-tile-grad {
-  background: var(--action-grad, linear-gradient(135deg, #1d8bf8 0%, #4f46e5 100%));
-}
+.action-tile-grad { background: var(--action-grad, linear-gradient(135deg, #1d8bf8 0%, #4f46e5 100%)); }
+.brand-mark-grad { background: linear-gradient(135deg, #2dd4bf 0%, #1d8bf8 100%); }
+.showcase-grad { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%); }
 
-.brand-mark-grad {
-  background: linear-gradient(135deg, #2dd4bf 0%, #1d8bf8 100%);
-}
-
-.showcase-grad {
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
-}
-
-.glass-panel {
+.glass-panel, .glass-sidebar, .glass-header, .glass-content {
   background: rgba(255, 255, 255, 0.40);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -65,8 +55,79 @@ body {
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.60);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.65);
 }
+
+/* Sunset theme: warm rose glass inspired by the supplied reference. */
+html[data-theme="sunset"] body {
+  background: linear-gradient(120deg, #4a2038 0%, #71334b 48%, #552341 100%);
+}
+
+html[data-theme="sunset"] .glass-panel,
+html[data-theme="sunset"] .glass-content {
+  background: linear-gradient(115deg, rgba(246, 143, 132, 0.91), rgba(222, 119, 158, 0.87) 56%, rgba(197, 103, 154, 0.87));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-color: rgba(255, 255, 255, 0.68);
+  box-shadow: 0 14px 42px rgba(52, 16, 42, 0.16);
+}
+
+html[data-theme="sunset"] .glass-sidebar {
+  background: linear-gradient(155deg, rgba(166, 65, 76, 0.88), rgba(128, 43, 68, 0.87) 55%, rgba(99, 33, 62, 0.90));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-color: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 14px 40px rgba(42, 13, 34, 0.18);
+}
+
+html[data-theme="sunset"] .glass-header {
+  background: linear-gradient(110deg, rgba(91, 38, 62, 0.82), rgba(104, 37, 77, 0.74));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 30px rgba(41, 14, 34, 0.13);
+}
+
+html[data-theme="sunset"] .glass-card {
+  background: rgba(255, 239, 244, 0.76);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(255, 255, 255, 0.74);
+  box-shadow: 0 8px 28px rgba(74, 25, 52, 0.10);
+}
+
+html[data-theme="sunset"] .glass-pill {
+  background: rgba(88, 38, 65, 0.42);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.46);
+}
+
+html[data-theme="sunset"] .brand-mark-grad { background: linear-gradient(135deg, #ff9875 0%, #d94f89 100%); }
+html[data-theme="sunset"] .bg-slate-50 { background-color: rgba(255, 246, 248, 0.78); }
+html[data-theme="sunset"] .bg-slate-100 { background-color: rgba(130, 75, 96, 0.12); }
+html[data-theme="sunset"] .bg-white { background-color: rgba(255, 249, 250, 0.84); }
+html[data-theme="sunset"] .border-slate-200, html[data-theme="sunset"] [class*="border-slate-200/"] { border-color: rgba(255, 255, 255, 0.68); }
+html[data-theme="sunset"] .border-slate-100, html[data-theme="sunset"] [class*="border-slate-100/"] { border-color: rgba(255, 255, 255, 0.44); }
+html[data-theme="sunset"] .bg-ink-primary { background-color: rgb(var(--brand-primary)); }
+html[data-theme="sunset"] .glass-header .bg-ink-primary { background-color: #1b1017; }
+html[data-theme="sunset"] .text-ink-primary { color: #1b1017; }
+html[data-theme="sunset"] .text-ink-secondary { color: #705761; }
+html[data-theme="sunset"] .text-ink-muted { color: #987d87; }
+
+html[data-theme="sunset"] .glass-sidebar .text-ink-primary,
+html[data-theme="sunset"] .glass-sidebar .text-ink-secondary,
+html[data-theme="sunset"] .glass-sidebar .text-slate-800,
+html[data-theme="sunset"] .glass-sidebar .text-slate-700,
+html[data-theme="sunset"] .glass-sidebar .text-slate-700\/85 { color: rgba(255, 255, 255, 0.88); }
+html[data-theme="sunset"] .glass-sidebar > .glass-card { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.25); }
+
+html[data-theme="sunset"] .glass-header .text-ink-primary,
+html[data-theme="sunset"] .glass-header .text-slate-500 { color: rgba(255, 255, 255, 0.88); }
+html[data-theme="sunset"] .glass-header input { color: #fff; }
+html[data-theme="sunset"] .glass-header input::placeholder { color: rgba(255, 255, 255, 0.70); }
+html[data-theme="sunset"] .glass-header .bg-sky-400 { background-color: #ff9277; color: #3f2030; }
+html[data-theme="sunset"] .glass-header .glass-pill:hover { background-color: rgba(255, 255, 255, 0.20); }

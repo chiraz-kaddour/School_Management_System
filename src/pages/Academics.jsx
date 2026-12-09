@@ -25,7 +25,7 @@ export default function Academics() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold text-ink-primary">Academic Structure</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Academic Structure</h1>
         <div className="flex gap-2 flex-wrap">
           {[["classes", "Classes & Groups"], ["subjects", "Subjects & Coefficients"], ["rules", "Academic Rules"]].map(([k, l]) => (
             <button key={k} onClick={() => setAcademicTab(k)} className={`px-4 py-2 rounded-full text-xs font-semibold ${academicTab === k ? "bg-ink-primary text-white" : "bg-white text-ink-primary"}`}>{l}</button>

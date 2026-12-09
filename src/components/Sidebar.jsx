@@ -61,7 +61,7 @@ export default function Sidebar() {
   }, []);
 
   return (
-    <aside className="w-full lg:w-64 glass-panel rounded-[28px] p-5 flex flex-col justify-between shrink-0">
+    <aside className="w-full lg:w-64 glass-sidebar rounded-[28px] p-5 flex flex-col justify-between shrink-0">
       <div className="space-y-5">
         <div className="flex items-center gap-2.5 px-2">
           <BrandMark size={34} label={schoolConfig.name} />
