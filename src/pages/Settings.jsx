@@ -11,37 +11,39 @@ export default function Settings() {
     setSettingsTab,
     handleBackupData,
     handleRestoreBackup,
+    t,
   } = useApp();
+  const ts = t.pages.settings;
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">System Configuration</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{ts.title}</h1>
         <div className="flex gap-2 flex-wrap">
-          {[["school", "School & Identity"], ["coefficients", "Coefficients"], ["backup", "Backup & Restore"], ["audit", "Modifications Log"]].map(([k, l]) => (
+          {[["school", ts.tabs.school], ["coefficients", ts.tabs.coefficients], ["backup", ts.tabs.backup], ["audit", ts.tabs.logs]].map(([k, l]) => (
             <button key={k} onClick={() => { setSettingsTab(k); document.getElementById(`settings-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className={`px-4 py-2 rounded-full text-xs font-semibold ${settingsTab === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>
           ))}
         </div>
       </div>
 
       <section id="settings-school" className="space-y-5 scroll-mt-6">
-        <h2 className="text-lg font-bold text-ink-primary">School & Identity</h2>
+        <h2 className="text-lg font-bold text-ink-primary">{ts.schoolIdentity}</h2>
         <div className="space-y-5">
           <div className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label className="block text-xs font-semibold mb-1.5">School Name</label><input value={schoolConfig.name} onChange={(e) => setSchoolConfig({ ...schoolConfig, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-            <div><label className="block text-xs font-semibold mb-1.5">Director</label><input value={schoolConfig.director} onChange={(e) => setSchoolConfig({ ...schoolConfig, director: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-            <div><label className="block text-xs font-semibold mb-1.5">Address</label><input value={schoolConfig.address} onChange={(e) => setSchoolConfig({ ...schoolConfig, address: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label className="block text-xs font-semibold mb-1.5">{ts.schoolName}</label><input value={schoolConfig.name} onChange={(e) => setSchoolConfig({ ...schoolConfig, name: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label className="block text-xs font-semibold mb-1.5">{ts.director}</label><input value={schoolConfig.director} onChange={(e) => setSchoolConfig({ ...schoolConfig, director: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label className="block text-xs font-semibold mb-1.5">{ts.address}</label><input value={schoolConfig.address} onChange={(e) => setSchoolConfig({ ...schoolConfig, address: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
             <div>
-              <label className="block text-xs font-semibold mb-1.5">Application Language</label>
+              <label className="block text-xs font-semibold mb-1.5">{ts.appLanguage}</label>
               <select value={schoolConfig.language} onChange={(e) => setSchoolConfig({ ...schoolConfig, language: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
                 <option>English</option><option>Français</option><option>العربية</option>
               </select>
             </div>
-            <div><label className="block text-xs font-semibold mb-1.5">Academic Year</label><input value={schoolConfig.academicYear || "2026 - 2027"} onChange={(e) => setSchoolConfig({ ...schoolConfig, academicYear: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-            <div><label className="block text-xs font-semibold mb-1.5">Contact Phone</label><input value={schoolConfig.phone || "+213 21 00 00 00"} onChange={(e) => setSchoolConfig({ ...schoolConfig, phone: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-            <div><label className="block text-xs font-semibold mb-1.5">Contact Email</label><input type="email" value={schoolConfig.email || "contact@school.dz"} onChange={(e) => setSchoolConfig({ ...schoolConfig, email: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label className="block text-xs font-semibold mb-1.5">{ts.academicYear}</label><input value={schoolConfig.academicYear || "2026 - 2027"} onChange={(e) => setSchoolConfig({ ...schoolConfig, academicYear: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label className="block text-xs font-semibold mb-1.5">{ts.contactPhone}</label><input value={schoolConfig.phone || "+213 21 00 00 00"} onChange={(e) => setSchoolConfig({ ...schoolConfig, phone: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+            <div><label className="block text-xs font-semibold mb-1.5">{ts.contactEmail}</label><input type="email" value={schoolConfig.email || "contact@school.dz"} onChange={(e) => setSchoolConfig({ ...schoolConfig, email: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
             <div>
-              <label className="block text-xs font-semibold mb-1.5">Currency</label>
+              <label className="block text-xs font-semibold mb-1.5">{ts.currency}</label>
               <select value={schoolConfig.currency || "DZD"} onChange={(e) => setSchoolConfig({ ...schoolConfig, currency: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
                 <option value="DZD">DZD (Algerian Dinar)</option>
                 <option value="EUR">EUR (Euro)</option>

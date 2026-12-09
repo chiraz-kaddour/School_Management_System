@@ -16,13 +16,15 @@ export default function Portal() {
     setPortalPhoneEdit,
     notifications,
     notifyToast,
+    t,
   } = useApp();
+  const tp = t.pages.portal;
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Parent & Student Portal</h1>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{tp.title}</h1>
           <p className="text-sm text-slate-700">Academic results, attendance history, schedule, tuition & announcements</p>
         </div>
         {currentRole !== "Student" && (

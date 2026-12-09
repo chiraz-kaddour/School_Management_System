@@ -16,12 +16,13 @@ export default function Timetable() {
     notifyToast,
     timetableOverlap,
     handleExportTimetable,
+    t,
   } = useApp();
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Timetable & Scheduling · {timetableClass}</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{t.pages.timetable.title} · {timetableClass}</h1>
         <div className="flex gap-2 flex-wrap">
           <select
             value={timetableClass}
@@ -39,14 +40,14 @@ export default function Timetable() {
       </div>
 
       {/* Modify / Assign Slot with Overlap Detection */}
-      <div className="glass-card rounded-[24px] p-5 space-y-3">
-        <h3 className="font-semibold text-sm">Modify Schedule / Assign Lesson</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 items-end">
-          <div><label className="block text-[11px] font-semibold mb-1">Day</label><select value={newSlot.day} onChange={(e) => setNewSlot({ ...newSlot, day: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">{["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"].map((d) => <option key={d}>{d}</option>)}</select></div>
-          <div><label className="block text-[11px] font-semibold mb-1">Time Slot (08:00–16:00)</label><select value={newSlot.time} onChange={(e) => setNewSlot({ ...newSlot, time: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">{TIMETABLE_SLOTS.map((slot) => <option key={slot} value={slot}>{slot}</option>)}</select></div>
-          <div><label className="block text-[11px] font-semibold mb-1">Subject</label><select value={newSlot.subject} onChange={(e) => setNewSlot({ ...newSlot, subject: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">{subjects.map((s) => <option key={s.id}>{s.name}</option>)}</select></div>
-          <div><label className="block text-[11px] font-semibold mb-1">Teacher</label><select value={newSlot.teacher} onChange={(e) => setNewSlot({ ...newSlot, teacher: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">{teachers.map((t) => <option key={t.id}>{t.name}</option>)}</select></div>
-          <div><label className="block text-[11px] font-semibold mb-1">Room</label><select value={newSlot.room} onChange={(e) => setNewSlot({ ...newSlot, room: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs"><option>R101</option><option>R204</option><option>R205</option><option>R301</option><option>R302</option><option>R303</option><option>Lab 1</option><option>Lab 2</option></select></div>
+      <div className="glass-card rounded-[24px] p-6 md:p-7 space-y-4">
+        <h3 className="font-semibold text-base">Modify Schedule / Assign Lesson</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+          <div><label className="block text-xs font-semibold mb-1.5">Day</label><select value={newSlot.day} onChange={(e) => setNewSlot({ ...newSlot, day: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">{["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"].map((d) => <option key={d}>{d}</option>)}</select></div>
+          <div><label className="block text-xs font-semibold mb-1.5">Time Slot (08:00–16:00)</label><select value={newSlot.time} onChange={(e) => setNewSlot({ ...newSlot, time: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">{TIMETABLE_SLOTS.map((slot) => <option key={slot} value={slot}>{slot}</option>)}</select></div>
+          <div><label className="block text-xs font-semibold mb-1.5">Subject</label><select value={newSlot.subject} onChange={(e) => setNewSlot({ ...newSlot, subject: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">{subjects.map((s) => <option key={s.id}>{s.name}</option>)}</select></div>
+          <div><label className="block text-xs font-semibold mb-1.5">Teacher</label><select value={newSlot.teacher} onChange={(e) => setNewSlot({ ...newSlot, teacher: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm">{teachers.map((t) => <option key={t.id}>{t.name}</option>)}</select></div>
+          <div><label className="block text-xs font-semibold mb-1.5">Room</label><select value={newSlot.room} onChange={(e) => setNewSlot({ ...newSlot, room: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm"><option>R101</option><option>R204</option><option>R205</option><option>R301</option><option>R302</option><option>R303</option><option>Lab 1</option><option>Lab 2</option></select></div>
           <button
             disabled={Boolean(timetableOverlap)}
             onClick={() => {
@@ -54,7 +55,7 @@ export default function Timetable() {
               logAction(`Assigned ${newSlot.subject} to ${timetableClass} (${newSlot.day} ${newSlot.time})`, "Timetable");
               notifyToast("Lesson added to timetable");
             }}
-            className={`px-4 py-2 rounded-full text-xs font-semibold ${timetableOverlap ? "bg-slate-200 text-slate-500 cursor-not-allowed" : "bg-brand-primary text-white"}`}
+            className={`px-4 py-2.5 rounded-full text-sm font-semibold ${timetableOverlap ? "bg-slate-200 text-slate-500 cursor-not-allowed" : "bg-brand-primary text-white"}`}
           >
             + Assign Slot
           </button>

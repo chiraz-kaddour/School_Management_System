@@ -61,8 +61,8 @@ export default function Sidebar() {
   }, []);
 
   return (
-    <aside className="w-full lg:w-64 glass-sidebar rounded-[28px] p-5 flex flex-col justify-between shrink-0">
-      <div className="space-y-5">
+    <aside className="w-full lg:w-64 lg:sticky lg:top-5 lg:self-start glass-sidebar rounded-[28px] p-4 flex flex-col justify-between shrink-0">
+      <div className="space-y-3">
         <div className="flex items-center gap-2.5 px-2">
           <BrandMark size={34} label={schoolConfig.name} />
           <div>
@@ -75,8 +75,8 @@ export default function Sidebar() {
             const items = visibleNavItems.filter((item) => group.ids.includes(item.id));
             if (items.length === 0) return null;
             return (
-              <div key={group.label} className="flex lg:flex-col gap-0.5 lg:mb-2">
-                <div className="hidden lg:block text-[10px] font-bold tracking-wider uppercase text-slate-700/85 px-3 pt-1.5 pb-1">
+              <div key={group.label} className="flex lg:flex-col gap-0.5 lg:mb-1">
+                <div className="hidden lg:block text-[10px] font-bold tracking-wider uppercase text-slate-700/85 px-3 pt-1 pb-0.5">
                   {group.label}
                 </div>
                 {items.map((item) => {
@@ -86,7 +86,7 @@ export default function Sidebar() {
                     <button
                       key={item.id}
                       onClick={() => setActivePage(item.id)}
-                      className={`sidebar-nav-item group flex items-center gap-3 px-3.5 py-2 rounded-full text-sm transition-all duration-200 whitespace-nowrap ${
+                      className={`sidebar-nav-item group flex items-center gap-3 px-3.5 py-1.5 rounded-full text-sm transition-all duration-200 whitespace-nowrap ${
                         active
                           ? "bg-brand-primary text-white font-semibold shadow-sm"
                           : "text-slate-800 hover:bg-white/75 hover:text-brand-primary font-medium"
@@ -102,7 +102,7 @@ export default function Sidebar() {
           })}
         </nav>
       </div>
-      <div className="hidden lg:block glass-card rounded-2xl p-3.5 mt-6 space-y-1">
+      <div className="hidden lg:block glass-card rounded-2xl p-3 mt-3 space-y-0.5">
         <div className="text-xs font-semibold text-ink-primary">{schoolConfig.name}</div>
         <div className="text-[11px] text-ink-secondary">CEM & Lycée · {schoolConfig.language}</div>
       </div>

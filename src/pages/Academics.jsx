@@ -20,14 +20,16 @@ export default function Academics() {
     setNewSubject,
     academicRules,
     setAcademicRules,
+    t,
   } = useApp();
+  const ta = t.pages.academics;
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Academic Structure</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{ta.title}</h1>
         <div className="flex gap-2 flex-wrap">
-          {[["classes", "Classes & Groups"], ["subjects", "Subjects & Coefficients"], ["rules", "Academic Rules"]].map(([k, l]) => (
+          {[["classes", ta.classesTab], ["subjects", ta.subjectsTab], ["rules", ta.examsTab]].map(([k, l]) => (
             <button key={k} onClick={() => setAcademicTab(k)} className={`px-4 py-2 rounded-full text-xs font-semibold ${academicTab === k ? "bg-ink-primary text-white" : "bg-white text-ink-primary"}`}>{l}</button>
           ))}
         </div>
@@ -53,7 +55,6 @@ export default function Academics() {
               <div key={c.id} className="bg-slate-50 rounded-2xl p-4 flex justify-between items-center gap-2">
                 <div>
                   <div className="font-semibold text-sm">{c.name}</div>
-                  <div className="text-xs text-ink-secondary">Divided into: {c.groups.join(", ")}</div>
                 </div>
                 <span className="bg-white border border-slate-200 px-3 py-1 rounded-full text-xs font-semibold">{c.studentsCount} students</span>
               </div>
@@ -80,7 +81,7 @@ export default function Academics() {
           <div className="glass-card rounded-[24px] p-6 space-y-2.5">
             {subjects.map((sub) => (
               <div key={sub.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-sm">
-                <span className="font-semibold">{sub.name} <span className="text-xs text-ink-secondary">({sub.level})</span></span>
+                <span className="font-semibold">{sub.name.replace(` (${sub.level})`, "")} <span className="text-xs text-ink-secondary">({sub.level})</span></span>
                 <div className="flex items-center gap-2">
                   <span className="text-xs text-ink-secondary">Coeff:</span>
                   <input

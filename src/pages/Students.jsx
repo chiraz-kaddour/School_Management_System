@@ -24,13 +24,14 @@ export default function Students() {
     canViewHealth,
     handleCreateStudent,
     handleImportCSV,
+    t,
   } = useApp();
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Student Management</h1>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{t.pages.students.title}</h1>
           <p className="text-sm text-slate-700">{students.length} listed records · Levels: CEM & Lycée</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -62,13 +63,13 @@ export default function Students() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 text-xs font-semibold text-ink-secondary">
-                  <th className="py-3 px-4 rounded-l-xl">Student Name</th>
+                  <th className="py-3 px-4 rounded-l-xl">{t.common.student}</th>
                   <th className="py-3 px-4">ID</th>
-                  <th className="py-3 px-4">Class & Group</th>
-                  <th className="py-3 px-4">Contact</th>
-                  <th className="py-3 px-4">Attendance</th>
-                  <th className="py-3 px-4">Status</th>
-                  <th className="py-3 px-4 rounded-r-xl">Actions</th>
+                  <th className="py-3 px-4">{t.common.class}</th>
+                  <th className="py-3 px-4">{t.common.phone}</th>
+                  <th className="py-3 px-4">{t.nav.attendance}</th>
+                  <th className="py-3 px-4">{t.common.status}</th>
+                  <th className="py-3 px-4 rounded-r-xl">{t.common.actions}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
@@ -81,7 +82,7 @@ export default function Students() {
                     <td className="py-3.5 px-4 font-semibold">{s.attendance}</td>
                     <td className="py-3.5 px-4"><Badge status={s.status} /></td>
                     <td className="py-3.5 px-4 flex gap-2">
-                      <button onClick={() => { setSelectedStudent(s); setEditingStudent({ ...s }); setStudentView("profile"); }} className="bg-brand-tint text-brand-primary px-3 py-1 rounded-full text-xs font-semibold hover:bg-blue-100">View / Edit</button>
+                      <button onClick={() => { setSelectedStudent(s); setEditingStudent({ ...s }); setStudentView("profile"); }} className="bg-brand-tint text-brand-primary px-3 py-1 rounded-full text-xs font-semibold hover:bg-blue-100">{t.common.edit}</button>
                       {s.status !== "Archived" && (
                         <button onClick={() => { setStudents(students.map((x) => x.id === s.id ? { ...x, status: "Archived" } : x)); logAction(`Archived student ${s.name}`, "Students"); }} className="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-xs font-semibold">Archive</button>
                       )}

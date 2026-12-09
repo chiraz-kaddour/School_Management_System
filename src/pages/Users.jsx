@@ -17,17 +17,18 @@ export default function Users() {
     setNewUser,
     logAction,
     notifyToast,
+    t,
   } = useApp();
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">User & Access Management</h1>
-          <p className="text-sm text-slate-700">Accounts, roles, module access control, active sessions & audit trail</p>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{t.pages.users.title}</h1>
+          <p className="text-sm text-slate-700">{t.pages.users.accountsTab} · {t.pages.users.permissionsTab} · {t.pages.users.sessionsTab}</p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          {[["accounts", "Accounts"], ["permissions", "Module Access"], ["sessions", "Active Sessions"], ["activity", "Activity & Audit"]].map(([k, l]) => (
+          {[["accounts", t.pages.users.accountsTab], ["permissions", t.pages.users.permissionsTab], ["sessions", t.pages.users.sessionsTab], ["activity", t.audit]].map(([k, l]) => (
           <button key={k} onClick={() => { setUserTab(k); document.getElementById(`users-${k}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }} className={`px-4 py-2 rounded-full text-xs font-semibold ${userTab === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>
           ))}
         </div>
@@ -50,7 +51,7 @@ export default function Users() {
             <div><label className="block text-xs font-semibold mb-1">Email</label><input required type="email" value={newUser.email} onChange={(e) => setNewUser({ ...newUser, email: e.target.value })} placeholder="user@wahiba-academy.dz" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
             <div><label className="block text-xs font-semibold mb-1">Role</label><select value={newUser.role} onChange={(e) => setNewUser({ ...newUser, role: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm">{ROLES.map((r) => <option key={r}>{r}</option>)}</select></div>
             <div><label className="block text-xs font-semibold mb-1">Phone</label><input value={newUser.phone} onChange={(e) => setNewUser({ ...newUser, phone: e.target.value })} placeholder="+213..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
-            <button type="submit" className="bg-brand-primary text-white px-4 py-2.5 rounded-full text-xs font-semibold">+ Create Account</button>
+            <button type="submit" className="bg-brand-primary text-white px-4 py-2.5 rounded-full text-xs font-semibold">+ {t.pages.users.createAccount}</button>
           </form>
 
           <div className="glass-card rounded-[24px] p-6 overflow-x-auto">
@@ -144,9 +145,9 @@ export default function Users() {
                 <div className="text-xs text-ink-secondary">{s.device} · IP {s.ip} · Started {s.started}</div>
               </div>
               {s.current ? (
-                <span className="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">Current Session</span>
+                <span className="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">{t.common.active}</span>
               ) : (
-                <button onClick={() => { setSessions(sessions.filter((x) => x.id !== s.id)); notifyToast(`Revoked session ${s.id}`); }} className="bg-red-50 text-red-700 px-3 py-1 rounded-full text-xs font-semibold">Revoke Session</button>
+                <button onClick={() => { setSessions(sessions.filter((x) => x.id !== s.id)); notifyToast(`Revoked session ${s.id}`); }} className="bg-red-50 text-red-700 px-3 py-1 rounded-full text-xs font-semibold">{t.common.delete}</button>
               )}
             </div>
           ))}
@@ -155,7 +156,7 @@ export default function Users() {
 
       <section id="users-activity" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 space-y-3">
-          <h3 className="font-semibold">Important System Actions & Account Activity</h3>
+          <h3 className="font-semibold">{t.recentActions}</h3>
           {auditLog.map((log) => (
             <div key={log.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-sm">
               <div><span className="font-semibold">{log.actor}</span> — {log.action} <span className="text-xs text-ink-secondary">({log.module})</span></div>

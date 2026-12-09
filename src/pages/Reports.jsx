@@ -75,6 +75,7 @@ export default function Reports() {
     rollCall,
     attendancePolicy,
     setActivePage,
+    t,
   } = useApp();
 
   const enrollmentByLevel = useMemo(() => {
@@ -158,8 +159,8 @@ export default function Reports() {
     <div className="space-y-6 md:space-y-7">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Rapport de direction</h1>
-          <p className="mt-1 text-base text-ink-primary">Les indicateurs clés et les points qui demandent une action.</p>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{t.pages.reports.title}</h1>
+          <p className="mt-1 text-base text-ink-primary">{t.pages.reports.subtitle}</p>
         </div>
       </header>
 

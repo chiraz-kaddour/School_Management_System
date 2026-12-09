@@ -11,11 +11,13 @@ export default function Communication() {
     setNotifTypesConfig,
     logAction,
     notifyToast,
+    t,
   } = useApp();
+  const tc = t.pages.communication;
 
   return (
     <div className="space-y-5">
-      <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Communication & Notifications</h1>
+      <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{tc.title}</h1>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <form
           onSubmit={(e) => {

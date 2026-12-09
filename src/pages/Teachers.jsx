@@ -17,17 +17,18 @@ export default function Teachers() {
     timetable,
     logAction,
     notifyToast,
+    t,
   } = useApp();
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">Teachers & Staff Management</h1>
-          <p className="text-sm text-slate-700">Faculty, administrative staff, contracts, attendance & teaching hours</p>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{t.pages.teachers.title}</h1>
+          <p className="text-sm text-slate-700">{t.pages.teachers.hoursWeek} · {t.pages.teachers.classesAssigned}</p>
         </div>
         <div className="flex gap-2 flex-wrap">
-          {[["teachers", "Teachers"], ["staff", "Admin Staff"], ["attendance", "Staff Attendance"], ["add", "+ Add Teacher"]].map(([k, l]) => (
+          {[["teachers", t.common.teacher], ["staff", t.nav.teachers], ["attendance", t.nav.attendance], ["add", t.pages.teachers.addTeacher]].map(([k, l]) => (
             <button key={k} onClick={() => setTeacherTab(k)} className={`px-4 py-2 rounded-full text-xs font-semibold ${teacherTab === k ? "bg-ink-primary text-white" : "bg-white"}`}>{l}</button>
           ))}
         </div>
@@ -39,24 +40,22 @@ export default function Teachers() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50 text-xs font-semibold text-ink-secondary">
-                  <th className="py-3 px-4 rounded-l-xl">Teacher</th>
-                  <th className="py-3 px-4">Subject</th>
-                  <th className="py-3 px-4">Assigned Classes</th>
-                  <th className="py-3 px-4">Contract & Qualification</th>
-                  <th className="py-3 px-4">Teaching Hours</th>
-                  <th className="py-3 px-4 rounded-r-xl">Schedule</th>
+                  <th className="py-3 px-4 rounded-l-xl">{t.common.teacher}</th>
+                  <th className="py-3 px-4">{t.common.subject}</th>
+                  <th className="py-3 px-4">{t.pages.teachers.classesAssigned}</th>
+                  <th className="py-3 px-4">{t.pages.teachers.hoursWeek}</th>
+                  <th className="py-3 px-4 rounded-r-xl">{t.nav.timetable}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
-                {teachers.map((t) => (
-                  <tr key={t.id}>
-                    <td className="py-3.5 px-4"><div className="font-semibold">{t.name}</div><div className="text-xs text-ink-secondary">{t.id}</div></td>
-                    <td className="py-3.5 px-4">{t.subject}</td>
-                    <td className="py-3.5 px-4 text-ink-secondary">{t.classes.join(", ")}</td>
-                    <td className="py-3.5 px-4"><div className="text-xs font-semibold">{t.contract}</div><div className="text-xs text-ink-secondary">{t.qualification}</div></td>
-                    <td className="py-3.5 px-4 font-semibold">{t.hoursPerWeek} hrs/wk</td>
+                {teachers.map((teacher) => (
+                  <tr key={teacher.id}>
+                    <td className="py-3.5 px-4"><div className="font-semibold">{teacher.name}</div><div className="text-xs text-ink-secondary">{teacher.id}</div></td>
+                    <td className="py-3.5 px-4">{teacher.subject}</td>
+                    <td className="py-3.5 px-4 text-ink-secondary">{teacher.classes.join(", ")}</td>
+                    <td className="py-3.5 px-4 font-semibold">{teacher.hoursPerWeek} h</td>
                     <td className="py-3.5 px-4">
-                      <button onClick={() => setSelectedTeacherSchedule(t)} className="bg-brand-tint text-brand-primary px-3 py-1 rounded-full text-xs font-semibold">View Schedule</button>
+                      <button onClick={() => setSelectedTeacherSchedule(teacher)} className="bg-brand-tint text-brand-primary px-3 py-1 rounded-full text-xs font-semibold">{t.common.details}</button>
                     </td>
                   </tr>
                 ))}
@@ -89,7 +88,7 @@ export default function Teachers() {
             <div key={st.id} className="bg-slate-50 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
               <div>
                 <div className="text-sm font-semibold">{st.name} <span className="text-xs text-ink-secondary">({st.id})</span></div>
-                <div className="text-xs text-ink-secondary">{st.role} · {st.contract} · {st.qualification}</div>
+                <div className="text-xs text-ink-secondary">{st.role}</div>
               </div>
               <Badge status={st.attendance} />
             </div>
@@ -140,8 +139,6 @@ export default function Teachers() {
               subject: newTeacher.subject,
               classes: newTeacher.classes.split(",").map((c) => c.trim()),
               hoursPerWeek: Number(newTeacher.hoursPerWeek) || 18,
-              contract: newTeacher.contract,
-              qualification: newTeacher.qualification || "Master Degree",
               status: "Active",
               attendance: "Present",
             };
@@ -152,13 +149,11 @@ export default function Teachers() {
           }}
           className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-2 gap-4"
         >
-          <div><label className="block text-xs font-semibold mb-1">Full Name *</label><input required value={newTeacher.name} onChange={(e) => setNewTeacher({ ...newTeacher, name: e.target.value })} placeholder="Prof. ..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-          <div><label className="block text-xs font-semibold mb-1">Subject</label><select value={newTeacher.subject} onChange={(e) => setNewTeacher({ ...newTeacher, subject: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">{subjects.map((s) => <option key={s.id}>{s.name}</option>)}</select></div>
-          <div><label className="block text-xs font-semibold mb-1">Assigned Classes</label><input value={newTeacher.classes} onChange={(e) => setNewTeacher({ ...newTeacher, classes: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-          <div><label className="block text-xs font-semibold mb-1">Weekly Teaching Hours</label><input type="number" value={newTeacher.hoursPerWeek} onChange={(e) => setNewTeacher({ ...newTeacher, hoursPerWeek: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-          <div><label className="block text-xs font-semibold mb-1">Contract Type</label><input value={newTeacher.contract} onChange={(e) => setNewTeacher({ ...newTeacher, contract: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-          <div><label className="block text-xs font-semibold mb-1">Qualification</label><input value={newTeacher.qualification} onChange={(e) => setNewTeacher({ ...newTeacher, qualification: e.target.value })} placeholder="Master / CAPES" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-          <div className="md:col-span-2 flex justify-end"><button type="submit" className="bg-brand-primary text-white px-6 py-2.5 rounded-full text-xs font-semibold">Save Teacher</button></div>
+          <div><label className="block text-xs font-semibold mb-1">{t.common.name} *</label><input required value={newTeacher.name} onChange={(e) => setNewTeacher({ ...newTeacher, name: e.target.value })} placeholder="Prof. ..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+          <div><label className="block text-xs font-semibold mb-1">{t.common.subject}</label><select value={newTeacher.subject} onChange={(e) => setNewTeacher({ ...newTeacher, subject: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">{subjects.map((s) => <option key={s.id}>{s.name}</option>)}</select></div>
+          <div><label className="block text-xs font-semibold mb-1">{t.pages.teachers.classesAssigned}</label><input value={newTeacher.classes} onChange={(e) => setNewTeacher({ ...newTeacher, classes: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+          <div><label className="block text-xs font-semibold mb-1">{t.pages.teachers.hoursWeek}</label><input type="number" value={newTeacher.hoursPerWeek} onChange={(e) => setNewTeacher({ ...newTeacher, hoursPerWeek: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
+          <div className="md:col-span-2 flex justify-end"><button type="submit" className="bg-brand-primary text-white px-6 py-2.5 rounded-full text-xs font-semibold">{t.common.save}</button></div>
         </form>
       )}
     </div>
