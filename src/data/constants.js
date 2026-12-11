@@ -10,10 +10,10 @@ export const ROLE_BACKGROUNDS = {
 
 // The role comes from the database at login; this decides which menu items that role sees.
 export const NAV = {
-  Admin: ["dashboard", "students", "parents", "teachers", "academics", "timetable", "attendance", "learning", "communication", "reports", "users"],
-  Teacher: ["dashboard", "students", "timetable", "attendance", "learning", "announcements", "events"],
-  Parent: ["overview", "my-timetable", "my-attendance", "results", "homework", "announcements", "events", "profile"],
-  Student: ["overview", "my-timetable", "my-attendance", "results", "homework", "exams", "announcements", "events", "profile"],
+  Admin: ["dashboard", "students", "parents", "teachers", "academics", "timetable", "attendance", "learning", "finance", "communication", "reports", "users"],
+  Teacher: ["dashboard", "students", "timetable", "attendance", "learning", "my-salary", "announcements", "events"],
+  Parent: ["overview", "my-timetable", "my-attendance", "results", "homework", "fees", "announcements", "events", "profile"],
+  Student: ["overview", "my-timetable", "my-attendance", "results", "homework", "exams", "fees", "announcements", "events", "profile"],
 };
 
 export const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

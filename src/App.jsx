@@ -17,11 +17,15 @@ import Learning from "./pages/Learning";
 import Communication from "./pages/Communication";
 import Reports from "./pages/Reports";
 import Portal from "./pages/Portal";
+import Finance from "./pages/finance/Finance";
+import MyFees from "./pages/finance/MyFees";
+import MySalary from "./pages/finance/MySalary";
 
 const PAGES = {
   dashboard: Dashboard, users: Users, students: Students, parents: Parents, teachers: Teachers,
   academics: Academics, attendance: Attendance, timetable: Timetable, learning: Learning,
   communication: Communication, reports: Reports,
+  finance: Finance, fees: MyFees, "my-salary": MySalary,
 };
 
 export default function App() {

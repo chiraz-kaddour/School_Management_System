@@ -1,4 +1,5 @@
 import { useApp } from "../context/AppContext";
+import { money } from "../utils/money";
 import { api } from "../utils/api";
 import Badge from "../components/Badge";
 import { Card, PageHeader, Async, useLoad, Empty } from "../components/ui";
@@ -45,6 +46,14 @@ function AdminDashboard({ d, go }) {
         <Kpi label="Parents" value={c.parents} sub="active" tone="bg-violet-50 text-violet-700" />
         <Kpi label="Classes" value={c.classes} sub="total" tone="bg-slate-100 text-slate-600" />
       </div>
+      {d.finance && (
+        <button onClick={() => go("finance")} className="w-full text-left panel p-5 grid grid-cols-2 md:grid-cols-4 gap-4 hover:shadow-md transition">
+          <div className="col-span-2 md:col-span-1"><div className="text-xs font-medium text-ink-secondary">Finance</div><div className="text-sm font-bold text-brand-primary mt-1">Open finance →</div></div>
+          <div><div className="text-[11px] text-slate-400">Collected this month</div><div className="text-lg font-bold text-emerald-700">{money(d.finance.collected_this_month)}</div></div>
+          <div><div className="text-[11px] text-slate-400">Outstanding</div><div className="text-lg font-bold text-amber-600">{money(d.finance.outstanding)}</div></div>
+          <div><div className="text-[11px] text-slate-400">Overdue</div><div className={`text-lg font-bold ${d.finance.overdue > 0 ? "text-red-600" : "text-slate-800"}`}>{money(d.finance.overdue)}</div><div className="text-[11px] text-slate-400">{d.finance.overdue_invoices} invoice(s)</div></div>
+        </button>
+      )}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <div className="lg:col-span-8 space-y-5">
           <div className="panel p-6 space-y-4">

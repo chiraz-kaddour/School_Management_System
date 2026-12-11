@@ -1,13 +1,13 @@
 import { useApp } from "../context/AppContext";
 import BrandMark from "./BrandMark";
 import { SCHOOL_NAME } from "../data/constants";
-import { Home, Users, GraduationCap, BookOpen, ClipboardCheck, CalendarDays, MessageSquare, BarChart3, ShieldCheck, UserRound, School, FileText, Megaphone, CalendarRange, UserCog, Baby } from "lucide-react";
+import { Home, Users, GraduationCap, BookOpen, ClipboardCheck, CalendarDays, MessageSquare, BarChart3, ShieldCheck, UserRound, School, FileText, Megaphone, CalendarRange, UserCog, Baby, Wallet, Receipt, Banknote } from "lucide-react";
 
 const ICONS = {
   dashboard: Home, users: ShieldCheck, students: GraduationCap, parents: Baby, teachers: Users, academics: BookOpen,
   attendance: ClipboardCheck, timetable: CalendarDays, learning: FileText, communication: MessageSquare, reports: BarChart3,
   overview: UserRound, "my-timetable": CalendarDays, "my-attendance": ClipboardCheck, results: BarChart3,
-  homework: FileText, exams: ClipboardCheck, announcements: Megaphone, events: CalendarRange, profile: UserCog,
+  homework: FileText, exams: ClipboardCheck, finance: Wallet, fees: Receipt, "my-salary": Banknote, announcements: Megaphone, events: CalendarRange, profile: UserCog,
 };
 
 export default function Sidebar() {

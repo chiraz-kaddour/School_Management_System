@@ -9,7 +9,7 @@ import { fmtDate, fmtDateTime, num } from "../utils/format";
 import { CalendarDays, CheckCircle2, TrendingUp, GraduationCap, FileText } from "lucide-react";
 
 /* ---------- which student are we looking at? ---------- */
-function useChild() {
+export function useChild() {
   const { user, childId, setChildId } = useApp();
   const isParent = user.role === "Parent";
   const kids = useLoad(() => (isParent ? api.get("parent/children") : Promise.resolve({ children: [] })), []);
@@ -19,7 +19,7 @@ function useChild() {
   return { isParent, kids, children, studentId, child: children.find((c) => c.student_id === childId) };
 }
 
-function ChildPicker({ children, value, onChange }) {
+export function ChildPicker({ children, value, onChange }) {
   if (children.length < 2) return null;
   return (
     <label className="text-xs font-semibold text-slate-500">Select child

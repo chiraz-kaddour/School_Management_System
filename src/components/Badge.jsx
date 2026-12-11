@@ -6,7 +6,7 @@ const BLUE = "bg-blue-50 text-brand-primary";
 const styles = {
   Active: GREEN, Present: GREEN, Published: GREEN, Graded: GREEN, Scheduled: GREEN, Submitted: BLUE,
   Absent: RED, Cancelled: RED, High: RED, Late: AMBER, Excused: BLUE, Draft: SLATE, Pending: AMBER,
-  Inactive: SLATE, Closed: SLATE, Completed: SLATE, Planned: AMBER, Normal: BLUE, Low: SLATE,
+  Paid: GREEN, Partial: AMBER, Unpaid: BLUE, Overdue: RED, Voided: SLATE, Inactive: SLATE, Closed: SLATE, Completed: SLATE, Planned: AMBER, Normal: BLUE, Low: SLATE,
 };
 export default function Badge({ status }) {
   return (

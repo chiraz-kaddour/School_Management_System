@@ -112,7 +112,7 @@ export const Th = ({ children, className = "" }) => <th className={`py-3 px-4 fi
 export const Table = ({ head, children, minWidth }) => (
   <div className="overflow-x-auto">
     <table className="w-full text-left border-collapse" style={minWidth ? { minWidth } : undefined}>
-      <thead><tr className="bg-slate-50 text-xs font-semibold text-ink-secondary">{head.map((h) => <Th key={h}>{h}</Th>)}</tr></thead>
+      <thead><tr className="bg-slate-50 text-xs font-semibold text-ink-secondary">{head.map((h, i) => <Th key={i}>{h}</Th>)}</tr></thead>
       <tbody className="divide-y divide-slate-100 text-sm">{children}</tbody>
     </table>
   </div>

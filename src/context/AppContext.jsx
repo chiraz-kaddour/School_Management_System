@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { api } from "../utils/api";
+import { supabase } from "../utils/supabase";
 import { NAV, ROLE_BACKGROUNDS } from "../data/constants";
 import { TRANSLATIONS } from "../data/translations";
 
@@ -45,14 +46,47 @@ export function AppProvider({ children }) {
     }
   }, [notify]);
 
-  const startSession = useCallback((u) => {
+  // restore = true when the person comes back with a saved session: reopen the page they were on.
+  const startSession = useCallback((u, restore = false) => {
     setUser(u);
-    setPage(NAV[u.role]?.[0] || "dashboard");
+    const saved = restore ? localStorage.getItem(`wahiba_page_${u.user_id}`) : null;
+    const allowed = NAV[u.role] || [];
+    setPage(saved && allowed.includes(saved) ? saved : allowed[0] || "dashboard");
   }, []);
 
+  // On start: if a session was saved in the browser, sign the person straight back in.
   useEffect(() => {
-    api.me().then(({ user }) => startSession(user)).catch(() => {}).finally(() => setBooting(false));
-  }, [startSession]);
+    let cancelled = false;
+    (async () => {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const { user } = await api.me();
+          if (!cancelled) startSession(user, true);
+          break;
+        } catch (e) {
+          if (e.status) break; // 401 etc.: not signed in (or expired), show the login screen
+          // status 0 = could not reach the server (offline?). The session is still saved, so retry.
+          if (attempt === 2) { if (!cancelled) notify("Cannot reach the server. Check your connection and reload the page.", "error"); break; }
+          await new Promise((r) => setTimeout(r, 1200));
+        }
+      }
+      if (!cancelled) setBooting(false);
+    })();
+    return () => { cancelled = true; };
+  }, [startSession, notify]);
+
+  // Remember the current page so a reload / reopening the site returns to it.
+  useEffect(() => {
+    if (user && page) localStorage.setItem(`wahiba_page_${user.user_id}`, page);
+  }, [user, page]);
+
+  // Logging out in another tab logs out this one too.
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") { setUser(null); setChildId(null); }
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
     const expired = () => { setUser(null); notify("Your session has ended. Please sign in again.", "error"); };
@@ -73,7 +107,9 @@ export function AppProvider({ children }) {
     startSession(user);
   };
   const logout = async () => {
+    const id = user?.user_id;
     try { await api.logout(); } catch { /* ignore */ }
+    if (id) localStorage.removeItem(`wahiba_page_${id}`);
     setUser(null); setChildId(null);
   };
 

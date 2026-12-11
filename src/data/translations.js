@@ -9,6 +9,7 @@ export const TRANSLATIONS = {
       reports: "Reports", users: "Users & Access", announcements: "Announcements", events: "Events",
       overview: "Overview", "my-timetable": "Timetable", "my-attendance": "Attendance", results: "Results",
       homework: "Homework", exams: "Exams", profile: "My Profile",
+      finance: "Finance", fees: "Fees & Payments", "my-salary": "My Salary",
     },
     auth: {
       subtitle: "Secure access for the administration, teachers, parents and students.",
@@ -26,6 +27,7 @@ export const TRANSLATIONS = {
       reports: "Rapports", users: "Utilisateurs", announcements: "Annonces", events: "Événements",
       overview: "Aperçu", "my-timetable": "Emploi du temps", "my-attendance": "Présences", results: "Résultats",
       homework: "Devoirs", exams: "Examens", profile: "Mon profil",
+      finance: "Finances", fees: "Frais et paiements", "my-salary": "Mon salaire",
     },
     auth: {
       subtitle: "Accès sécurisé pour l'administration, les enseignants, les parents et les élèves.",
@@ -43,6 +45,7 @@ export const TRANSLATIONS = {
       reports: "التقارير", users: "المستخدمون", announcements: "الإعلانات", events: "الأحداث",
       overview: "نظرة عامة", "my-timetable": "جدول التوقيت", "my-attendance": "الحضور", results: "النتائج",
       homework: "الواجبات", exams: "الامتحانات", profile: "ملفي",
+      finance: "المالية", fees: "الرسوم والمدفوعات", "my-salary": "راتبي",
     },
     auth: {
       subtitle: "دخول آمن للإدارة والأساتذة والأولياء والتلاميذ.",
