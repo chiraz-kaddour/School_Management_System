@@ -1,4 +1,7 @@
 node_modules
 dist
 .env
-api/config.php
+.env.seed
+supabase/.temp
+supabase/.branches
+supabase/functions/.env
