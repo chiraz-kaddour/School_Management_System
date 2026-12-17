@@ -75,28 +75,37 @@ flowchart LR
     I --> M[src/main.jsx]
     M --> P[AppProvider]
     P --> C[Core, Students, Academics, Finance, Portal contexts]
+    C --> API[src/utils/api.js & supabase.js]
+    API --> SB[Supabase Auth & Edge Function api]
+    SB --> DB[(PostgreSQL)]
     C --> A[src/App.jsx]
     A --> S[Sidebar and Header]
     A --> V[Active page in src/pages]
-    D[src/data/constants.js] --> C
 ```
 
 - `src/main.jsx` mounts the application inside `AppProvider`.
-- `src/context/` contains domain-specific providers. `AppContext.jsx` combines their hooks into `useApp()` for page components.
+- `src/context/` contains domain-specific providers (`Core`, `Students`, `Academics`, `Finance`, `Portal`). `AppContext.jsx` combines their hooks into `useApp()` for page components.
+- `src/utils/supabase.js` and `src/utils/api.js` connect the frontend to Supabase Auth and the `api` Edge Function (`supabase/functions/api/`).
 - `src/App.jsx` handles sign-in state and selects the active page.
-- `src/data/constants.js` provides the prototype's initial sample data, roles, navigation items, and permissions.
-- State is kept in memory; backup and restore are explicit JSON file operations.
+- `supabase/migrations/` and `supabase/seed*.sql` define the PostgreSQL schema and initial data.
 
 ## Project Structure
 
 ```text
 School_Management_System/
+├── .env.example
 ├── index.html
 ├── package.json
 ├── package-lock.json
 ├── vite.config.js
 ├── tailwind.config.js
 ├── postcss.config.js
+├── scripts/
+├── supabase/
+│   ├── config.toml
+│   ├── functions/api/
+│   ├── migrations/
+│   └── seed*.sql
 ├── public/
 │   ├── logo.png
 │   └── showcase-bg.jpg
