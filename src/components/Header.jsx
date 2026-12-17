@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useApp } from "../context/AppContext";
 import { ROLES } from "../data/constants";
 import { Bell, LogOut, Palette, Search, UserCog, X, ArrowRight } from "lucide-react";
+import { BlurCrossfadeIcon, MorphIcon } from "./AnimatedIcons";
 
 const THEMES = [
   { id: "aurora", label: "Aurora", bg: "linear-gradient(135deg, #6ee7b7 0%, #3b82f6 52%, #8b5cf6 100%)" },
@@ -83,10 +84,10 @@ export default function Header() {
             title="Change theme"
             className="w-9 h-9 rounded-full glass-pill hover:bg-white/85 flex items-center justify-center text-ink-primary transition"
           >
-            <Palette className="w-4 h-4" />
+            <BlurCrossfadeIcon active={showThemes} iconA={Palette} iconB={X} className="w-4 h-4" />
           </button>
           {showThemes && (
-            <div className="absolute right-0 mt-2 w-44 glass-card rounded-2xl p-2 shadow-lg z-40 space-y-1">
+            <div className="absolute right-0 mt-2 w-44 glass-card rounded-2xl p-2 shadow-lg z-40 space-y-1 animate-elastic">
               <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-2 py-1">Theme</div>
               {THEMES.map((th) => (
                 <button
@@ -111,10 +112,10 @@ export default function Header() {
             title={`${t.rolePrefix}: ${currentRole}`}
             className="w-9 h-9 rounded-full glass-pill hover:bg-white/85 flex items-center justify-center text-brand-primary transition"
           >
-            <UserCog className="w-4 h-4" />
+            <MorphIcon active={showRoles} variant="sliders-close" className="w-4 h-4" />
           </button>
           {showRoles && (
-            <div className="absolute right-0 mt-2 w-48 glass-card rounded-2xl p-2 shadow-lg z-40 space-y-0.5">
+            <div className="absolute right-0 mt-2 w-48 glass-card rounded-2xl p-2 shadow-lg z-40 space-y-0.5 animate-elastic">
               <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-2 py-1">Switch Role</div>
               {ROLES.map((r) => (
                 <button

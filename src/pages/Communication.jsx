@@ -1,4 +1,4 @@
-import { useApp } from "../context/AppContext";
+﻿import { useApp } from "../context/AppContext";
 import Badge from "../components/Badge";
 
 export default function Communication() {
@@ -23,38 +23,38 @@ export default function Communication() {
           onSubmit={(e) => {
             e.preventDefault();
             if (!newNotif.title) return;
-            const created = { id: `NTF-${Date.now()}`, ...newNotif, time: "Just now" };
+            const created = { id: `NTF-${Date.now()}`, ...newNotif, time: "À l'instant" };
             setNotifications([created, ...notifications]);
             logAction(`Sent ${created.type}: ${created.title}`, "Communication");
-            setNewNotif({ type: "General Announcement", audience: "All Parents & Students", title: "", body: "" });
-            notifyToast("Notification published");
+            setNewNotif({ type: "General Announcement", audience: "Tous les parents & élèves", title: "", body: "" });
+            notifyToast("Notification publiée");
           }}
           className="lg:col-span-5 glass-card rounded-[24px] p-6 space-y-4"
         >
-          <h3 className="font-semibold">Publish Announcement / Send Notification</h3>
+          <h3 className="font-semibold">Publier une annonce / Envoyer une notification</h3>
           <div>
-            <label className="block text-xs font-semibold mb-1">Notification Type</label>
+            <label className="block text-xs font-semibold mb-1">Type de notification</label>
             <select value={newNotif.type} onChange={(e) => setNewNotif({ ...newNotif, type: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm">
               {Object.keys(notifTypesConfig).filter((k) => notifTypesConfig[k]).map((k) => <option key={k}>{k}</option>)}
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold mb-1">Target Audience</label>
+            <label className="block text-xs font-semibold mb-1">Public cible</label>
             <select value={newNotif.audience} onChange={(e) => setNewNotif({ ...newNotif, audience: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm">
-              <option>All Parents & Students</option>
+              <option>Tous les parents & élèves</option>
               <option>Parents</option>
-              <option>Teachers</option>
-              <option>Parents (Overdue Tuition)</option>
+              <option>Enseignants</option>
+              <option>Parents (Frais impayés)</option>
             </select>
           </div>
-          <div><label className="block text-xs font-semibold mb-1">Title *</label><input required value={newNotif.title} onChange={(e) => setNewNotif({ ...newNotif, title: e.target.value })} placeholder="Announcement title" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
-          <div><label className="block text-xs font-semibold mb-1">Message</label><textarea rows="3" value={newNotif.body} onChange={(e) => setNewNotif({ ...newNotif, body: e.target.value })} placeholder="Details..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
-          <button type="submit" className="w-full bg-brand-primary text-white py-2.5 rounded-full text-xs font-semibold">Send Notification</button>
+          <div><label className="block text-xs font-semibold mb-1">Titre *</label><input required value={newNotif.title} onChange={(e) => setNewNotif({ ...newNotif, title: e.target.value })} placeholder="Titre de l'annonce" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
+          <div><label className="block text-xs font-semibold mb-1">Message</label><textarea rows="3" value={newNotif.body} onChange={(e) => setNewNotif({ ...newNotif, body: e.target.value })} placeholder="Détails..." className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
+          <button type="submit" className="w-full bg-brand-primary text-white py-2.5 rounded-full text-xs font-semibold">Envoyer la notification</button>
         </form>
 
         <div className="lg:col-span-7 space-y-5">
           <div className="glass-card rounded-[24px] p-6 space-y-3">
-            <h3 className="font-semibold">Sent Notifications & Announcements</h3>
+            <h3 className="font-semibold">Notifications et annonces envoyées</h3>
             {notifications.map((n) => (
               <div key={n.id} className="bg-slate-50 rounded-xl p-4 space-y-1">
                 <div className="flex justify-between items-center gap-2"><span className="font-semibold text-sm">{n.title}</span><Badge status={n.type} /></div>
@@ -65,7 +65,7 @@ export default function Communication() {
           </div>
 
           <div className="glass-card rounded-[24px] p-6 space-y-3">
-            <h3 className="font-semibold text-sm">Configure Notification Types</h3>
+            <h3 className="font-semibold text-sm">Configurer les types de notifications</h3>
             <div className="grid grid-cols-2 gap-3">
               {Object.keys(notifTypesConfig).map((k) => (
                 <label key={k} className="bg-slate-50 rounded-xl p-3 flex items-center justify-between text-xs font-semibold cursor-pointer">

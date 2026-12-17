@@ -76,10 +76,10 @@ export const INITIAL_SESSIONS = [
 ];
 
 export const INITIAL_AUDIT_LOG = [
-  { id: "LOG-401", actor: "Mme Wahiba", action: "Updated CEM Tuition Rate (4AM-G1)", module: "Finance", time: "10:42 AM" },
-  { id: "LOG-402", actor: "Samir Benomar", action: "Transferred Rayan Haddad to 2AM-G1", module: "Students", time: "09:50 AM" },
-  { id: "LOG-403", actor: "Leila Meziane", action: "Recorded payment for INV-2026-0891 (45,000 DZD)", module: "Finance", time: "09:15 AM" },
-  { id: "LOG-404", actor: "Prof. Amine Dali", action: "Recorded 4AM-G1 Mathématiques absence", module: "Attendance", time: "08:45 AM" },
+  { id: "LOG-401", actor: "Mme Wahiba", action: "a mis à jour le tarif CEM (4AM-G1)", module: "Finances", time: "10:42" },
+  { id: "LOG-402", actor: "Samir Benomar", action: "a transféré Rayan Haddad vers 2AM-G1", module: "Élèves", time: "09:50" },
+  { id: "LOG-403", actor: "Leila Meziane", action: "a enregistré le paiement INV-2026-0891 (45 000 DZD)", module: "Finances", time: "09:15" },
+  { id: "LOG-404", actor: "Prof. Amine Dali", action: "a saisi l'absence 4AM-G1 Mathématiques", module: "Présences", time: "08:45" },
 ];
 
 export const INITIAL_STUDENTS = [
@@ -211,14 +211,14 @@ export const INITIAL_INVOICES = [
 ];
 
 export const INITIAL_EXPENSES = [
-  { id: "EXP-101", title: "Science Lab Supplies (CEM)", category: "Academics", amount: 185000, date: "Nov 18" },
-  { id: "EXP-102", title: "Electricity & Heating", category: "Utilities", amount: 94000, date: "Nov 25" },
-  { id: "EXP-103", title: "IT Server & Network Maintenance", category: "IT", amount: 65000, date: "Nov 28" },
+  { id: "EXP-101", title: "Fournitures laboratoire de sciences (CEM)", category: "Pédagogie", amount: 185000, date: "18 nov." },
+  { id: "EXP-102", title: "Électricité & Chauffage", category: "Charges", amount: 94000, date: "25 nov." },
+  { id: "EXP-103", title: "Maintenance serveur & réseau informatique", category: "Informatique", amount: 65000, date: "28 nov." },
 ];
 
 export const INITIAL_NOTIFICATIONS = [
-  { id: "NTF-01", type: "General Announcement", audience: "All Parents & Students", title: "Période scolaire", body: "Term 1 exams will run from Dec 08 to Dec 18 for all 1AM–4AM & 1AS–3AS classes.", time: "2h ago" },
-  { id: "NTF-02", type: "Absence Alert", audience: "Parents (3AM-A)", title: "Student Absence Notification", body: "Automated absence notice sent to guardians of Mehdi Zerrouki.", time: "5h ago" },
-  { id: "NTF-03", type: "Payment Reminder", audience: "Parents (Overdue)", title: "Term 1 Tuition Installment Reminder", body: "Reminder sent for overdue installment on INV-2026-0894.", time: "1d ago" },
-  { id: "NTF-04", type: "Upcoming Event", audience: "Teachers & Parents", title: "Parent–Teacher Open Day", body: "Scheduled for Dec 07 from 09:00 AM to 03:00 PM.", time: "2d ago" },
+  { id: "NTF-01", type: "Annonce générale", audience: "Parents & Élèves", title: "Période scolaire", body: "Les examens du 1er trimestre se dérouleront du 08 au 18 décembre pour toutes les classes 1AM–4AM & 1AS–3AS.", time: "il y a 2 h" },
+  { id: "NTF-02", type: "Alerte d'absence", audience: "Parents (3AM-A)", title: "Notification d'absence élève", body: "Avis d'absence automatique envoyé aux parents de Mehdi Zerrouki.", time: "il y a 5 h" },
+  { id: "NTF-03", type: "Rappel de paiement", audience: "Parents (Retard)", title: "Rappel frais de scolarité T1", body: "Rappel envoyé pour l'échéance en retard sur la facture INV-2026-0894.", time: "il y a 1 j" },
+  { id: "NTF-04", type: "Événement à venir", audience: "Enseignants & Parents", title: "Journée portes ouvertes", body: "Prévue le 07 décembre de 09h00 à 15h00.", time: "il y a 2 j" },
 ];

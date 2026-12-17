@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+﻿import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import {
   LayoutDashboard,
@@ -48,6 +48,7 @@ export default function Sidebar() {
     t,
   } = useApp();
   const navRef = useRef(null);
+  const [indicatorStyle, setIndicatorStyle] = useState({ opacity: 0 });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -60,6 +61,32 @@ export default function Sidebar() {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [activePage]);
+
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      const nav = navRef.current;
+      if (!nav) return;
+      const activeEl = nav.querySelector('[data-active="true"]');
+      if (!activeEl) {
+        setIndicatorStyle({ opacity: 0 });
+        return;
+      }
+      setIndicatorStyle({
+        opacity: 1,
+        width: `${activeEl.offsetWidth}px`,
+        height: `${activeEl.offsetHeight}px`,
+        transform: `translate3d(${activeEl.offsetLeft}px, ${activeEl.offsetTop}px, 0)`,
+      });
+    };
+
+    updateIndicator();
+    window.addEventListener("resize", updateIndicator);
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [activePage, visibleNavItems]);
+
   return (
     <aside className="w-full lg:w-64 lg:sticky lg:top-5 lg:self-start glass-sidebar rounded-[28px] p-4 flex flex-col justify-between shrink-0">
       <div className="space-y-3">
@@ -70,7 +97,13 @@ export default function Sidebar() {
             <span className="text-[11px] font-medium text-ink-secondary">CEM & Lycée</span>
           </div>
         </div>
-        <nav ref={navRef} className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
+        <nav ref={navRef} className="relative flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
+          {/* Sliding tab indicator */}
+          <div
+            aria-hidden="true"
+            style={indicatorStyle}
+            className="absolute top-0 left-0 bg-brand-primary rounded-full shadow-sm pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.34,1.25,0.64,1)] z-0"
+          />
           {NAV_GROUPS.map((group) => {
             const items = visibleNavItems.filter((item) => group.ids.includes(item.id));
             if (items.length === 0) return null;
@@ -85,10 +118,11 @@ export default function Sidebar() {
                   return (
                     <button
                       key={item.id}
+                      data-active={active ? "true" : "false"}
                       onClick={() => setActivePage(item.id)}
-                      className={`sidebar-nav-item group flex items-center gap-3 px-3.5 py-1.5 rounded-full text-sm transition-all duration-200 whitespace-nowrap ${
+                      className={`sidebar-nav-item relative z-10 group flex items-center gap-3 px-3.5 py-1.5 rounded-full text-sm transition-colors duration-200 whitespace-nowrap ${
                         active
-                          ? "bg-brand-primary text-white font-semibold shadow-sm"
+                          ? "text-white font-semibold"
                           : "text-slate-800 hover:bg-white/75 hover:text-brand-primary font-medium"
                       }`}
                     >
@@ -102,9 +136,9 @@ export default function Sidebar() {
           })}
         </nav>
       </div>
-      <div className="hidden lg:block glass-card rounded-2xl p-3 mt-3 space-y-0.5">
-        <div className="text-xs font-semibold text-ink-primary">{schoolConfig.name}</div>
-        <div className="text-[11px] text-ink-secondary">CEM & Lycée · {schoolConfig.language}</div>
+      <div className="hidden lg:flex items-center gap-2.5 glass-card rounded-2xl px-3.5 py-2.5 mt-3">
+        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+        <span className="text-xs font-semibold text-ink-primary">2026–2027</span>
       </div>
     </aside>
   );

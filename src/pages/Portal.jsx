@@ -1,6 +1,6 @@
-import { useApp } from "../context/AppContext";
+﻿import { useApp } from "../context/AppContext";
 import Badge from "../components/Badge";
-import { formatDZD } from "../utils/format";
+import { formatDZD, formatDayFr } from "../utils/format";
 
 export default function Portal() {
   const {
@@ -58,7 +58,7 @@ export default function Portal() {
               <div className="text-xs font-semibold text-ink-secondary pt-1">Upcoming Lessons ({child.class})</div>
               {timetable.filter((t) => t.class === child.class).slice(0, 3).map((t) => (
                 <div key={t.id} className="bg-slate-50 rounded-xl p-3 flex justify-between text-xs">
-                  <span className="font-semibold">{t.day} · {t.time}</span>
+                  <span className="font-semibold">{formatDayFr(t.day)} · {t.time}</span>
                   <span>{t.subject} ({t.room})</span>
                 </div>
               ))}

@@ -1,4 +1,4 @@
-import { useApp } from "../context/AppContext";
+﻿import { useApp } from "../context/AppContext";
 import Badge from "../components/Badge";
 
 export default function Students() {
@@ -32,15 +32,15 @@ export default function Students() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{t.pages.students.title}</h1>
-          <p className="text-sm text-slate-700">{students.length} listed records · Levels: CEM & Lycée</p>
+          <p className="text-sm text-slate-700">{students.length} fiches affichées · Niveaux : CEM & Lycée</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <label className="bg-white border border-slate-200 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer hover:bg-slate-50">
-            Import CSV / Excel
+            Importer un fichier CSV / Excel
             <input type="file" accept=".csv,.txt" onChange={handleImportCSV} className="hidden" />
           </label>
-          <button onClick={() => setStudentView("list")} className={`px-4 py-2 rounded-full text-xs font-semibold ${studentView === "list" ? "bg-ink-primary text-white" : "bg-white text-ink-primary"}`}>Directory</button>
-          <button onClick={() => setStudentView("form")} className={`px-4 py-2 rounded-full text-xs font-semibold ${studentView === "form" ? "bg-brand-primary text-white" : "bg-white text-brand-primary"}`}>+ Register Student</button>
+          <button onClick={() => setStudentView("list")} className={`px-4 py-2 rounded-full text-xs font-semibold ${studentView === "list" ? "bg-ink-primary text-white" : "bg-white text-ink-primary"}`}>Liste des élèves</button>
+          <button onClick={() => setStudentView("form")} className={`px-4 py-2 rounded-full text-xs font-semibold ${studentView === "form" ? "bg-brand-primary text-white" : "bg-white text-brand-primary"}`}>+ Inscrire un élève</button>
         </div>
       </div>
 
@@ -48,47 +48,74 @@ export default function Students() {
         <div className="glass-card rounded-[24px] p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2">
-              {["All", "Active", "Pending", "Overdue Fee", "Archived"].map((f) => (
-                <button key={f} onClick={() => setStudentFilter(f)} className={`px-4 py-1.5 rounded-full text-xs font-semibold ${studentFilter === f ? "bg-ink-primary text-white" : "bg-slate-100 text-ink-secondary"}`}>{f}</button>
+              {[["All", "Tous"], ["Active", "Actif"], ["Pending", "En attente"], ["Overdue Fee", "Frais impayés"], ["Archived", "Archivé"]].map(([f, label]) => (
+                <button key={f} onClick={() => setStudentFilter(f)} className={`px-4 py-1.5 rounded-full text-xs font-semibold ${studentFilter === f ? "bg-ink-primary text-white" : "bg-slate-100 text-ink-secondary"}`}>{label}</button>
               ))}
             </div>
             <div className="flex gap-2">
               <select value={classFilter} onChange={(e) => setClassFilter(e.target.value)} className="bg-slate-100 rounded-full px-3.5 py-1.5 text-xs font-semibold">
-                <option value="All">All Classes</option>
+                <option value="All">Toutes les classes</option>
                 {classesList.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
               </select>
             </div>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto rounded-2xl border border-white/60 bg-white/25 backdrop-blur-sm">
             <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50 text-xs font-semibold text-ink-secondary">
-                  <th className="py-3 px-4 rounded-l-xl">{t.common.student}</th>
-                  <th className="py-3 px-4">ID</th>
+              <thead className="bg-white/70 backdrop-blur-md border-b border-white/75">
+                <tr className="text-[11px] font-bold uppercase tracking-wider text-ink-primary">
+                  <th className="py-3 px-4 rounded-tl-2xl">{t.common.student}</th>
                   <th className="py-3 px-4">{t.common.class}</th>
                   <th className="py-3 px-4">{t.common.phone}</th>
                   <th className="py-3 px-4">{t.nav.attendance}</th>
                   <th className="py-3 px-4">{t.common.status}</th>
-                  <th className="py-3 px-4 rounded-r-xl">{t.common.actions}</th>
+                  <th className="py-3 px-4 text-center rounded-tr-2xl">{t.common.actions}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
-                {filteredStudents.map((s) => (
-                  <tr key={s.id} className="hover:bg-slate-50/70">
-                    <td className="py-3.5 px-4 font-semibold text-ink-primary">{s.name}</td>
-                    <td className="py-3.5 px-4 text-ink-secondary">{s.id}</td>
-                    <td className="py-3.5 px-4 font-medium">{s.class}</td>
-                    <td className="py-3.5 px-4 text-ink-secondary">{s.phone}</td>
-                    <td className="py-3.5 px-4 font-semibold">{s.attendance}</td>
-                    <td className="py-3.5 px-4"><Badge status={s.status} /></td>
-                    <td className="py-3.5 px-4 flex gap-2">
-                      <button onClick={() => { setSelectedStudent(s); setEditingStudent({ ...s }); setStudentView("profile"); }} className="bg-brand-tint text-brand-primary px-3 py-1 rounded-full text-xs font-semibold hover:bg-blue-100">{t.common.edit}</button>
-                      {s.status !== "Archived" && (
-                        <button onClick={() => { setStudents(students.map((x) => x.id === s.id ? { ...x, status: "Archived" } : x)); logAction(`Archived student ${s.name}`, "Students"); }} className="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-xs font-semibold">Archive</button>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+              <tbody className="divide-y divide-white/45 text-sm">
+                {filteredStudents.map((s) => {
+                  const initials = s.name
+                    .split(" ")
+                    .slice(0, 2)
+                    .map((w) => w[0]?.toUpperCase())
+                    .join("");
+                  return (
+                    <tr key={s.id} className="group hover:bg-white/50 transition-colors duration-150">
+                      <td className="py-3 px-4">
+                        <div className="flex items-center gap-3">
+                          <span className="w-8 h-8 rounded-full bg-brand-primary/10 text-brand-primary text-xs font-bold flex items-center justify-center shrink-0">
+                            {initials}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="font-semibold text-ink-primary truncate">{s.name}</div>
+                            <div className="text-[11px] font-medium text-ink-muted">{s.id}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="py-3 px-4 font-medium text-ink-primary">{s.class}</td>
+                      <td className="py-3 px-4 text-ink-secondary tabular-nums">{s.phone}</td>
+                      <td className="py-3 px-4 font-semibold text-ink-primary tabular-nums">{s.attendance}</td>
+                      <td className="py-3 px-4"><Badge status={s.status} /></td>
+                      <td className="py-3 px-4">
+                        <div className="flex items-center justify-center gap-2">
+                          <button
+                            onClick={() => { setSelectedStudent(s); setEditingStudent({ ...s }); setStudentView("profile"); }}
+                            className="bg-brand-tint text-brand-primary px-3 py-1 rounded-full text-xs font-semibold hover:bg-blue-100 transition"
+                          >
+                            {t.common.edit}
+                          </button>
+                          {s.status !== "Archived" && (
+                            <button
+                              onClick={() => { setStudents(students.map((x) => x.id === s.id ? { ...x, status: "Archived" } : x)); logAction(`Archived student ${s.name}`, "Students"); }}
+                              className="glass-pill text-ink-secondary px-3 py-1 rounded-full text-xs font-semibold hover:bg-white/85 transition"
+                            >
+                              Archiver
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

@@ -1,4 +1,4 @@
-import { useApp } from "../context/AppContext";
+﻿import { useApp } from "../context/AppContext";
 
 export default function Settings() {
   const {
@@ -45,20 +45,20 @@ export default function Settings() {
             <div>
               <label className="block text-xs font-semibold mb-1.5">{ts.currency}</label>
               <select value={schoolConfig.currency || "DZD"} onChange={(e) => setSchoolConfig({ ...schoolConfig, currency: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
-                <option value="DZD">DZD (Algerian Dinar)</option>
+                <option value="DZD">DZD (Dinar algérien)</option>
                 <option value="EUR">EUR (Euro)</option>
-                <option value="USD">USD (US Dollar)</option>
+                <option value="USD">USD (Dollar américain)</option>
               </select>
             </div>
           </div>
 
           <div className="glass-card rounded-[24px] p-6 space-y-4">
-            <h3 className="font-semibold text-base text-ink-primary">System Preferences</h3>
+            <h3 className="font-semibold text-base text-ink-primary">Préférences système</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                ["emailNotifications", "Email Notifications", "Send fee & absence alerts via email"],
-                ["smsAlerts", "SMS Parent Alerts", "Notify parents on student absence"],
-                ["autoBackup", "Automatic Daily Backup", "Keep daily snapshots of school data"],
+                ["emailNotifications", "Notifications par email", "Envoyer les alertes de frais et d'absence par email"],
+                ["smsAlerts", "Alertes SMS aux parents", "Notifier les parents en cas d'absence de l'élève"],
+                ["autoBackup", "Sauvegarde automatique quotidienne", "Conserver des copies quotidiennes des données scolaires"],
               ].map(([key, title, desc]) => (
                 <label key={key} className="bg-slate-50 rounded-2xl p-4 flex items-start justify-between gap-3 cursor-pointer border border-slate-100 hover:border-slate-200 transition">
                   <div>
@@ -80,7 +80,7 @@ export default function Settings() {
 
       <section id="settings-coefficients" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 space-y-3">
-          <h3 className="font-semibold">Subject Coefficients Configuration</h3>
+          <h3 className="font-semibold">Configuration des coefficients des matières</h3>
           {subjects.map((sub) => (
             <div key={sub.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-sm">
               <span className="font-semibold">{sub.name}</span>
@@ -93,13 +93,13 @@ export default function Settings() {
       <section id="settings-backup" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 flex flex-wrap gap-4 items-center justify-between">
           <div>
-            <h3 className="font-semibold">Backup & Restore School Data</h3>
-            <p className="text-xs text-ink-secondary mt-1">Export all students, teachers, timetables, and financial records as JSON or restore from a backup file.</p>
+            <h3 className="font-semibold">Sauvegarde et restauration des données</h3>
+            <p className="text-xs text-ink-secondary mt-1">Exportez tous les élèves, enseignants, emplois du temps et données financières en JSON ou restaurez depuis une sauvegarde.</p>
           </div>
           <div className="flex gap-3">
-            <button onClick={handleBackupData} className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold">Download Backup (.json)</button>
+            <button onClick={handleBackupData} className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold">Télécharger la sauvegarde (.json)</button>
             <label className="bg-ink-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
-              Restore Backup
+              Restaurer une sauvegarde
               <input type="file" accept=".json" onChange={handleRestoreBackup} className="hidden" />
             </label>
           </div>
@@ -108,7 +108,7 @@ export default function Settings() {
 
       <section id="settings-audit" className="scroll-mt-6">
         <div className="glass-card rounded-[24px] p-6 space-y-3">
-          <h3 className="font-semibold">Important Modifications Review</h3>
+          <h3 className="font-semibold">Revue des modifications importantes</h3>
           {auditLog.map((log) => (
             <div key={log.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-xs">
               <span><strong>{log.actor}</strong> · {log.action} ({log.module})</span>

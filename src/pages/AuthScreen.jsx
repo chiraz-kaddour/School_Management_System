@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { GraduationCap, BookOpen, Calculator, Atom, Compass, Award, PenTool } from "lucide-react";
+import { GraduationCap, BookOpen, Calculator, Atom, Compass, Award, PenTool, Check } from "lucide-react";
 import BrandMark from "../components/BrandMark";
 import { useApp } from "../context/AppContext";
 
@@ -10,7 +10,18 @@ export default function AuthScreen({ onLogin, schoolName }) {
   const [email, setEmail] = useState("director@wahiba-academy.dz");
   const [password, setPassword] = useState("Hello There!");
   const [showPass, setShowPass] = useState(false);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const authRef = useRef(null);
+
+  const handleSignIn = () => {
+    if (isLoggingIn) return;
+    setIsLoggingIn(true);
+    setTimeout(() => {
+      onLogin("Director");
+    }, 550);
+  };
+  const navPillRef = useRef(null);
+  const [tabIndicatorStyle, setTabIndicatorStyle] = useState({ opacity: 0 });
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -63,17 +74,60 @@ export default function AuthScreen({ onLogin, schoolName }) {
     return () => ctx.revert();
   }, [mode]);
 
+  useLayoutEffect(() => {
+    const updateTabIndicator = () => {
+      const container = navPillRef.current;
+      if (!container) return;
+      const activeEl = container.querySelector('[data-active="true"]');
+      if (!activeEl) {
+        setTabIndicatorStyle({ opacity: 0 });
+        return;
+      }
+      setTabIndicatorStyle({
+        opacity: 1,
+        width: `${activeEl.offsetWidth}px`,
+        height: `${activeEl.offsetHeight}px`,
+        transform: `translate3d(${activeEl.offsetLeft}px, ${activeEl.offsetTop}px, 0)`,
+      });
+    };
+
+    updateTabIndicator();
+    window.addEventListener("resize", updateTabIndicator);
+    return () => window.removeEventListener("resize", updateTabIndicator);
+  }, [mode, t]);
+
   return (
-    <div ref={authRef} className="min-h-screen lg:h-dvh lg:min-h-0 lg:overflow-hidden p-6 md:p-10 lg:p-5 flex flex-col items-center justify-center gap-7 lg:gap-5">
+    <div ref={authRef} className="min-h-screen lg:h-dvh lg:min-h-0 lg:overflow-hidden p-5 md:p-8 lg:pt-3 lg:pb-5 lg:px-5 flex flex-col items-center justify-start gap-4 lg:gap-3.5">
       <div className="auth-top-pill bg-white rounded-full px-5 py-2.5 shadow-pill flex items-center gap-6 flex-wrap justify-center">
         <div className="flex items-center gap-2.5">
           <BrandMark size={28} label={schoolName} />
           <span className="font-bold text-base tracking-tight text-ink-primary">{schoolName}</span>
         </div>
-        <div className="hidden sm:flex items-center gap-5 text-sm font-medium text-ink-secondary">
-          <button onClick={() => setMode("login")} className="hover:text-ink-primary">{t.auth.signIn}</button>
-          <button onClick={() => setMode("forgot")} className="hover:text-ink-primary">{t.auth.forgot}</button>
-          <button onClick={() => setMode("change")} className="hover:text-ink-primary">{t.auth.changePwd}</button>
+        <div ref={navPillRef} className="relative hidden sm:flex items-center gap-1 text-sm font-medium text-ink-secondary bg-slate-100/80 p-1 rounded-full">
+          <div
+            aria-hidden="true"
+            style={tabIndicatorStyle}
+            className="absolute top-0 left-0 bg-ink-primary rounded-full shadow-sm pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.34,1.25,0.64,1)] z-0"
+          />
+          {[
+            { id: "login", label: t.auth.signIn },
+            { id: "forgot", label: t.auth.forgot },
+            { id: "change", label: t.auth.changePwd },
+          ].map((tab) => {
+            const active = mode === tab.id;
+            return (
+              <button
+                key={tab.id}
+                data-active={active ? "true" : "false"}
+                onClick={() => setMode(tab.id)}
+                className={`relative z-10 px-3.5 py-1.5 rounded-full transition-colors duration-200 ${
+                  active ? "text-white font-semibold" : "hover:text-ink-primary"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -83,10 +137,14 @@ export default function AuthScreen({ onLogin, schoolName }) {
             <BrandMark size={52} label={schoolName} />
             <div>
               <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary leading-tight">
-                Manage{" "}
-                <span className="bg-[#FFF033] px-2.5 py-0.5 rounded-lg inline-block">Wahiba Help</span>
-                <br />
-                Academy Portal
+                {t.auth.managePrefix}{" "}
+                <span className="bg-[#FFF033] px-2.5 py-0.5 rounded-lg inline-block">{schoolName}</span>
+                {t.auth.portalSuffix ? (
+                  <>
+                    <br />
+                    {t.auth.portalSuffix}
+                  </>
+                ) : null}
               </h1>
               <p className="text-ink-secondary text-sm md:text-base mt-3">
                 {t.auth.subtitle}
@@ -103,22 +161,32 @@ export default function AuthScreen({ onLogin, schoolName }) {
                 <div className="relative">
                   <input type={showPass ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm pr-16 focus:outline-none focus:border-brand-primary focus:bg-white transition" />
                   <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-primary">
-                    {showPass ? "Hide" : "Show"}
+                    {showPass ? t.auth.hide : t.auth.show}
                   </button>
                 </div>
               </div>
               <div className="flex items-center justify-between text-xs">
                 <label className="flex items-center gap-2 text-ink-secondary cursor-pointer">
                   <input type="checkbox" defaultChecked className="rounded text-brand-primary" />
-                  Keep session active
+                  {t.auth.keepSession}
                 </label>
                 <button onClick={() => setMode("forgot")} className="font-semibold text-brand-primary hover:underline">{t.auth.forgot}</button>
               </div>
             </div>
 
             <div className="flex flex-wrap gap-3 pt-1">
-              <button onClick={() => onLogin("Director")} className="bg-brand-primary hover:bg-brand-hover text-white font-semibold text-sm px-8 py-3 rounded-full transition shadow-sm">
-                {t.auth.signIn}
+              <button
+                onClick={handleSignIn}
+                className={`overflow-hidden text-white font-semibold text-sm px-8 py-3 rounded-full transition-all duration-300 shadow-sm flex items-center gap-2 ${
+                  isLoggingIn
+                    ? "bg-green-600 animate-pulse-confirm"
+                    : "bg-brand-primary hover:bg-brand-hover"
+                }`}
+              >
+                {isLoggingIn && <Check className="w-4 h-4 stroke-[2.5] animate-elastic" />}
+                <span className={isLoggingIn ? "inline-block animate-roll-up" : "inline-block"}>
+                  {t.auth.signIn}
+                </span>
               </button>
             </div>
           </div>
@@ -151,7 +219,7 @@ export default function AuthScreen({ onLogin, schoolName }) {
                 {schoolName}
               </h2>
               <p className="text-white/85 text-sm leading-relaxed">
-                Bienvenue à {schoolName}. Accédez à votre portail scolaire, emplois du temps, suivi pédagogique et annonces en un seul endroit.
+                {t.auth.welcomePrefix} {schoolName}. {t.auth.welcomeBody}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <div className="flex items-center gap-2 bg-white/15 border border-white/20 rounded-2xl px-3.5 py-2 text-xs font-medium">
@@ -167,9 +235,9 @@ export default function AuthScreen({ onLogin, schoolName }) {
 
             <div className="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-3 md:translate-y-8">
               {[
-                ["Emplois du temps", "Cours & horaires"],
-                ["Suivi scolaire", "& absences"],
-                ["Espace dédié", "Parents, Élèves & Staff"],
+                [t.auth.card1Title, t.auth.card1Sub],
+                [t.auth.card2Title, t.auth.card2Sub],
+                [t.auth.card3Title, t.auth.card3Sub],
               ].map(([title, sub]) => (
                 <div key={title} className="bg-white/10 border border-white/20 backdrop-blur rounded-2xl p-4">
                   <div className="text-sm font-bold text-white">{title}</div>
@@ -179,7 +247,7 @@ export default function AuthScreen({ onLogin, schoolName }) {
             </div>
 
             <div className="flex flex-wrap gap-2.5">
-              {["CEM & Lycée", "Smart Attendance", "Timetable", "DZD Finance", "Parent & Student Portal"].map((f) => (
+              {(t.auth.chips || []).map((f) => (
                 <span key={f} className="bg-white/15 border border-white/25 px-4 py-1.5 rounded-full text-xs font-semibold">{f}</span>
               ))}
             </div>
@@ -188,32 +256,32 @@ export default function AuthScreen({ onLogin, schoolName }) {
       )}
 
       {mode === "forgot" && (
-        <div className="auth-panel bg-white rounded-[28px] p-10 shadow-card w-full max-w-md space-y-6">
+        <div className="auth-panel my-auto bg-white rounded-[28px] p-10 shadow-card w-full max-w-md space-y-6">
           <BrandMark size={48} label={schoolName} />
           <div>
-            <h2 className="text-2xl font-bold text-ink-primary">Reset your password</h2>
-            <p className="text-sm text-ink-secondary mt-2">Enter your {schoolName} email to receive a secure reset token.</p>
+            <h2 className="text-2xl font-bold text-ink-primary">{t.auth.forgotTitle}</h2>
+            <p className="text-sm text-ink-secondary mt-2">{t.auth.forgotDesc}</p>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-ink-primary mb-1.5">Registered Email</label>
+            <label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.registeredEmail}</label>
             <input type="email" defaultValue="director@wahiba-academy.dz" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" />
           </div>
-          <button onClick={() => setMode("change")} className="w-full bg-brand-primary text-white font-semibold text-sm py-3 rounded-full hover:bg-brand-hover transition">Continue to Password Reset</button>
-          <button onClick={() => setMode("login")} className="text-xs font-semibold text-ink-secondary hover:text-ink-primary">← Return to Sign in</button>
+          <button onClick={() => setMode("change")} className="w-full bg-brand-primary text-white font-semibold text-sm py-3 rounded-full hover:bg-brand-hover transition">{t.auth.continueReset}</button>
+          <button onClick={() => setMode("login")} className="text-xs font-semibold text-ink-secondary hover:text-ink-primary">{t.auth.returnSignIn}</button>
         </div>
       )}
 
       {mode === "change" && (
-        <div className="auth-panel bg-white rounded-[28px] p-10 shadow-card w-full max-w-md space-y-5">
+        <div className="auth-panel my-auto bg-white rounded-[28px] p-10 shadow-card w-full max-w-md space-y-5">
           <BrandMark size={48} label={schoolName} />
           <div>
-            <h2 className="text-2xl font-bold text-ink-primary">Change / Set New Password</h2>
-            <p className="text-sm text-ink-secondary mt-2">Choose a strong password with at least 8 characters.</p>
+            <h2 className="text-2xl font-bold text-ink-primary">{t.auth.changeTitle}</h2>
+            <p className="text-sm text-ink-secondary mt-2">{t.auth.changeDesc}</p>
           </div>
-          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">New Password</label><input type="password" defaultValue="••••••••••••" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
-          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">Confirm Password</label><input type="password" defaultValue="••••••••••••" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
-          <button onClick={() => setMode("login")} className="w-full bg-ink-primary text-white font-semibold text-sm py-3 rounded-full hover:opacity-90 transition">Save New Password</button>
-          <button onClick={() => setMode("login")} className="text-xs font-semibold text-ink-secondary hover:text-ink-primary">← Return to Sign in</button>
+          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.newPassword}</label><input type="password" defaultValue="••••••••••••" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
+          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.confirmPassword}</label><input type="password" defaultValue="••••••••••••" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
+          <button onClick={() => setMode("login")} className="w-full bg-ink-primary text-white font-semibold text-sm py-3 rounded-full hover:opacity-90 transition">{t.auth.savePassword}</button>
+          <button onClick={() => setMode("login")} className="text-xs font-semibold text-ink-secondary hover:text-ink-primary">{t.auth.returnSignIn}</button>
         </div>
       )}
     </div>

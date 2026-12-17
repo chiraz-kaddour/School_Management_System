@@ -1,4 +1,4 @@
-import { useApp } from "../context/AppContext";
+﻿import { useApp } from "../context/AppContext";
 import Badge from "../components/Badge";
 import { LEVEL_OPTIONS } from "../data/constants";
 
@@ -29,7 +29,7 @@ export default function Academics() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{ta.title}</h1>
         <div className="flex gap-2 flex-wrap">
-          {[["classes", ta.classesTab], ["subjects", ta.subjectsTab], ["rules", ta.examsTab]].map(([k, l]) => (
+          {[["classes", ta.classesTab], ["subjects", ta.subjectsTab]].map(([k, l]) => (
             <button key={k} onClick={() => setAcademicTab(k)} className={`px-4 py-2 rounded-full text-xs font-semibold ${academicTab === k ? "bg-ink-primary text-white" : "bg-white text-ink-primary"}`}>{l}</button>
           ))}
         </div>
@@ -46,9 +46,9 @@ export default function Academics() {
             }}
             className="glass-card rounded-[24px] p-5 flex flex-wrap gap-3 items-end"
           >
-            <div className="flex-1 min-w-[160px]"><label className="block text-xs font-semibold mb-1">Class Name</label><input required value={newClass.name} onChange={(e) => setNewClass({ ...newClass, name: e.target.value })} placeholder="e.g. 2AM-B or 1AS-B" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
-            <div className="flex-1 min-w-[160px]"><label className="block text-xs font-semibold mb-1">Level (CEM / Lycée)</label><select value={newClass.level} onChange={(e) => setNewClass({ ...newClass, level: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm">{LEVEL_OPTIONS.map((lvl) => <option key={lvl} value={lvl}>{lvl}</option>)}</select></div>
-            <button type="submit" className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold">+ Create Class</button>
+            <div className="flex-1 min-w-[160px]"><label className="block text-xs font-semibold mb-1">Nom de la classe</label><input required value={newClass.name} onChange={(e) => setNewClass({ ...newClass, name: e.target.value })} placeholder="ex. 2AM-B ou 1AS-B" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
+            <div className="flex-1 min-w-[160px]"><label className="block text-xs font-semibold mb-1">Niveau (CEM / Lycée)</label><select value={newClass.level} onChange={(e) => setNewClass({ ...newClass, level: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm">{LEVEL_OPTIONS.map((lvl) => <option key={lvl} value={lvl}>{lvl}</option>)}</select></div>
+            <button type="submit" className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold">+ Créer une classe</button>
           </form>
           <div className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
             {classesList.map((c) => (
@@ -56,7 +56,7 @@ export default function Academics() {
                 <div>
                   <div className="font-semibold text-sm">{c.name}</div>
                 </div>
-                <span className="bg-white border border-slate-200 px-3 py-1 rounded-full text-xs font-semibold">{c.studentsCount} students</span>
+                <span className="bg-white border border-slate-200 px-3 py-1 rounded-full text-xs font-semibold">{c.studentsCount} élèves</span>
               </div>
             ))}
           </div>
@@ -74,16 +74,16 @@ export default function Academics() {
             }}
             className="glass-card rounded-[24px] p-5 flex flex-wrap gap-3 items-end"
           >
-            <div className="flex-1 min-w-[180px]"><label className="block text-xs font-semibold mb-1">Subject Name</label><input required value={newSubject.name} onChange={(e) => setNewSubject({ ...newSubject, name: e.target.value })} placeholder="e.g. Islamic Education" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
+            <div className="flex-1 min-w-[180px]"><label className="block text-xs font-semibold mb-1">Nom de la matière</label><input required value={newSubject.name} onChange={(e) => setNewSubject({ ...newSubject, name: e.target.value })} placeholder="ex: Éducation islamique" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
             <div className="w-32"><label className="block text-xs font-semibold mb-1">Coefficient</label><input type="number" min="1" max="6" value={newSubject.coeff} onChange={(e) => setNewSubject({ ...newSubject, coeff: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm" /></div>
-            <button type="submit" className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold">+ Add Subject</button>
+            <button type="submit" className="bg-brand-primary text-white px-5 py-2.5 rounded-full text-xs font-semibold">+ Ajouter une matière</button>
           </form>
           <div className="glass-card rounded-[24px] p-6 space-y-2.5">
             {subjects.map((sub) => (
               <div key={sub.id} className="bg-slate-50 rounded-xl p-3.5 flex justify-between items-center text-sm">
                 <span className="font-semibold">{sub.name.replace(` (${sub.level})`, "")} <span className="text-xs text-ink-secondary">({sub.level})</span></span>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-ink-secondary">Coeff:</span>
+                  <span className="text-xs text-ink-secondary">Coeff. :</span>
                   <input
                     type="number"
                     min="1"

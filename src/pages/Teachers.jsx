@@ -1,5 +1,6 @@
-import { useApp } from "../context/AppContext";
+﻿import { useApp } from "../context/AppContext";
 import Badge from "../components/Badge";
+import { formatDayFr } from "../utils/format";
 
 export default function Teachers() {
   const {
@@ -36,20 +37,21 @@ export default function Teachers() {
 
       {teacherTab === "teachers" && (
         <div className="space-y-4">
-          <div className="glass-card rounded-[24px] p-6 overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50 text-xs font-semibold text-ink-secondary">
-                  <th className="py-3 px-4 rounded-l-xl">{t.common.teacher}</th>
-                  <th className="py-3 px-4">{t.common.subject}</th>
-                  <th className="py-3 px-4">{t.pages.teachers.classesAssigned}</th>
-                  <th className="py-3 px-4">{t.pages.teachers.hoursWeek}</th>
-                  <th className="py-3 px-4 rounded-r-xl">{t.nav.timetable}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
-                {teachers.map((teacher) => (
-                  <tr key={teacher.id}>
+          <div className="glass-card rounded-[24px] p-6">
+            <div className="overflow-x-auto rounded-2xl border border-white/60 bg-white/25 backdrop-blur-sm">
+              <table className="w-full text-left border-collapse">
+                <thead className="bg-white/70 backdrop-blur-md border-b border-white/75">
+                  <tr className="text-[11px] font-bold uppercase tracking-wider text-ink-primary">
+                    <th className="py-3 px-4 rounded-tl-2xl">{t.common.teacher}</th>
+                    <th className="py-3 px-4">{t.common.subject}</th>
+                    <th className="py-3 px-4">{t.pages.teachers.classesAssigned}</th>
+                    <th className="py-3 px-4">{t.pages.teachers.hoursWeek}</th>
+                    <th className="py-3 px-4 rounded-tr-2xl">{t.nav.timetable}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/45 text-sm">
+                  {teachers.map((teacher) => (
+                    <tr key={teacher.id} className="hover:bg-white/50 transition-colors duration-150">
                     <td className="py-3.5 px-4"><div className="font-semibold">{teacher.name}</div><div className="text-xs text-ink-secondary">{teacher.id}</div></td>
                     <td className="py-3.5 px-4">{teacher.subject}</td>
                     <td className="py-3.5 px-4 text-ink-secondary">{teacher.classes.join(", ")}</td>
@@ -59,8 +61,9 @@ export default function Teachers() {
                     </td>
                   </tr>
                 ))}
-              </tbody>
-            </table>
+                </tbody>
+              </table>
+            </div>
           </div>
           {selectedTeacherSchedule && (
             <div className="glass-card rounded-[24px] p-6 space-y-3">
@@ -71,7 +74,7 @@ export default function Teachers() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {timetable.filter((s) => s.teacher === selectedTeacherSchedule.name).map((s) => (
                   <div key={s.id} className="bg-slate-50 rounded-xl p-3.5 text-xs">
-                    <div className="font-bold text-brand-primary">{s.day} · {s.time}</div>
+                    <div className="font-bold text-brand-primary">{formatDayFr(s.day)} · {s.time}</div>
                     <div className="font-semibold mt-1">{s.class} · {s.room}</div>
                   </div>
                 ))}

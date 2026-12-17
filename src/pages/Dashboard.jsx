@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { useApp } from "../context/AppContext";
 import Badge from "../components/Badge";
 import { formatDZD } from "../utils/format";
-import { UserPlus, SquareCheck, SquarePen, CreditCard, X, ArrowRight } from "lucide-react";
+import { UserPlus, SquareCheck, SquarePen, CreditCard, X, ArrowRight, AlertTriangle, KeyRound, FileText, Megaphone } from "lucide-react";
 
 export default function Dashboard() {
   const {
@@ -212,15 +212,15 @@ export default function Dashboard() {
       ],
     ],
     [
-      "Active Classes",
+      "Classes actives",
       classesList.length,
       "",
       0,
       "",
       "bg-slate-100 text-slate-600",
       [
-        { label: "Active Classes CEM", val: cemClassesCount },
-        { label: "Active Classes Lycée", val: lyceeClassesCount },
+        { label: "Classes actives CEM", val: cemClassesCount },
+        { label: "Classes actives Lycée", val: lyceeClassesCount },
       ],
     ],
     canSeeAttendance && [
@@ -302,9 +302,9 @@ export default function Dashboard() {
       </div>
 
       {/* Main Dashboard Grid: Left/Center Charts (8 cols) + Right Activity Column (4 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Left / Center Area (8 cols) */}
-        <div className="lg:col-span-8 space-y-5">
+        <div className="lg:col-span-8 flex flex-col gap-5">
           {/* Top Row: Students Donut + Weekly Attendance Grouped Bars */}
           {(canSeeStudents || canSeeAttendance) && (
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
@@ -397,11 +397,11 @@ export default function Dashboard() {
                   page: "attendance",
                   pageLabel: "Open Attendance",
                   details: [
-                    { label: "Sun", val: "96% Present · 4% Absent" },
-                    { label: "Mon", val: "95% Present · 5% Absent" },
-                    { label: "Tue", val: "97% Present · 3% Absent" },
-                    { label: "Wed", val: "93% Present · 7% Absent" },
-                    { label: "Thu", val: "96% Present · 4% Absent" },
+                    { label: "Dim", val: "96% Présent · 4% Absent" },
+                    { label: "Lun", val: "95% Présent · 5% Absent" },
+                    { label: "Mar", val: "97% Présent · 3% Absent" },
+                    { label: "Mer", val: "93% Présent · 7% Absent" },
+                    { label: "Jeu", val: "96% Présent · 4% Absent" },
                   ],
                 })
               }
@@ -416,11 +416,11 @@ export default function Dashboard() {
               </div>
               <div className="grid grid-cols-5 gap-3 items-end pt-3">
                 {[
-                  ["Sun", 96, 4],
-                  ["Mon", 95, 5],
-                  ["Tue", 97, 3],
-                  ["Wed", 93, 7],
-                  ["Thu", 96, 4],
+                  ["Dim", 96, 4],
+                  ["Lun", 95, 5],
+                  ["Mar", 97, 3],
+                  ["Mer", 93, 7],
+                  ["Jeu", 96, 4],
                 ].map(([d, present, absent]) => (
                   <div
                     key={d}
@@ -571,71 +571,96 @@ export default function Dashboard() {
         </div>
 
         {/* Right Column (4 cols): Announcements & Recent System Actions */}
-        <div className="lg:col-span-4 space-y-5">
-          <div
-            onClick={() =>
-              setActiveStatModal({
-                title: t.announcements,
-                subtitle: "Recent School Announcements",
-                value: `${notifications.length} Active`,
-                page: "communication",
-                pageLabel: "Open Communication",
-                details: notifications.slice(0, 4).map((n) => ({
-                  label: n.title,
-                  val: `${n.audience} · ${n.time}`,
-                })),
-              })
-            }
-            className="glass-card rounded-[24px] p-5 space-y-3 cursor-pointer hover:-translate-y-0.5 transition-transform duration-200"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-sm text-ink-primary">{t.announcements}</h3>
-              <button onClick={(e) => { e.stopPropagation(); setActivePage("communication"); }} className="text-[11px] font-semibold text-brand-primary hover:underline">{t.viewAll}</button>
-            </div>
-            {notifications.slice(0, 3).map((n) => (
-              <div key={n.id} className="bg-slate-50 rounded-2xl p-3 space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-ink-primary truncate">{n.title}</span>
-                  <span className="text-[10px] text-ink-secondary shrink-0">{n.time}</span>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] text-ink-secondary truncate">{n.audience}</span>
-                  <Badge status={n.type} />
-                </div>
+        <div className="lg:col-span-4 flex flex-col gap-5">
+          <div className="glass-card rounded-[24px] p-5 space-y-3">
+            <div className="flex items-start justify-between gap-2 pb-1">
+              <div>
+                <h3 className="font-semibold text-sm text-ink-primary">{t.announcements}</h3>
+                <p className="text-[11px] text-ink-secondary mt-0.5">{notifications.length} actives</p>
               </div>
-            ))}
+              <button
+                onClick={(e) => { e.stopPropagation(); setActivePage("communication"); }}
+                title={t.viewAll}
+                className="w-8 h-8 rounded-full bg-white/75 hover:bg-white flex items-center justify-center text-ink-primary shrink-0 shadow-sm transition"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-1">
+              {notifications.slice(0, 4).map((n, idx) => {
+                const badgeStyles = [
+                  "bg-sky-500/15 text-sky-600",
+                  "bg-amber-500/15 text-amber-600",
+                  "bg-white/80 text-ink-primary shadow-sm",
+                ];
+                return (
+                  <div
+                    key={n.id}
+                    className="flex items-center justify-between gap-3 px-2.5 py-1.5 -mx-2.5 rounded-2xl hover:bg-white/45 transition-colors duration-200"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${badgeStyles[idx % badgeStyles.length]}`}>
+                        <Megaphone className="w-4 h-4" />
+                      </span>
+                      <div className="text-xs leading-snug text-ink-secondary truncate">
+                        <span className="font-semibold text-ink-primary">{n.title}</span>{" "}
+                        · {n.audience}
+                      </div>
+                    </div>
+                    <span className="text-[11px] font-medium text-ink-muted shrink-0">{n.time}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           {canSeeAudit && (
-          <div
-            onClick={() =>
-              setActiveStatModal({
-                title: t.recentActions,
-                subtitle: "System Audit Log",
-                value: `${auditLog.length} Logged`,
-                page: "settings",
-                pageLabel: "Open Audit Log",
-                details: auditLog.slice(0, 4).map((log) => ({
-                  label: log.action,
-                  val: `${log.actor} · ${log.time}`,
-                })),
-              })
-            }
-            className="glass-card rounded-[24px] p-5 space-y-3 cursor-pointer hover:-translate-y-0.5 transition-transform duration-200"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="font-semibold text-sm text-ink-primary">{t.recentActions}</h3>
-              <span className="text-[11px] font-semibold text-brand-primary">{t.audit}</span>
-            </div>
-            {auditLog.slice(0, 3).map((log) => (
-              <div key={log.id} className="bg-slate-50 rounded-2xl p-3 flex items-center justify-between gap-2.5">
-                <div className="min-w-0">
-                  <div className="text-xs font-semibold text-ink-primary truncate">{log.action}</div>
-                  <div className="text-[11px] text-ink-secondary mt-0.5">{log.actor} · {log.module}</div>
-                </div>
-                <span className="bg-blue-50 text-brand-primary px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0">{log.time}</span>
+          <div className="mt-auto glass-card rounded-[24px] p-5 space-y-3">
+            <div className="flex items-start justify-between gap-2 pb-1">
+              <div>
+                <h3 className="font-semibold text-sm text-ink-primary">{t.recentActions}</h3>
+                <p className="text-[11px] text-ink-secondary mt-0.5">{t.audit}</p>
               </div>
-            ))}
+              <button
+                onClick={() => {
+                  setActivePage("settings");
+                  setTimeout(() => {
+                    document.getElementById("settings-audit")?.scrollIntoView({ behavior: "smooth" });
+                  }, 100);
+                }}
+                title={t.audit}
+                className="w-8 h-8 rounded-full bg-white/75 hover:bg-white flex items-center justify-center text-ink-primary shrink-0 shadow-sm transition"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-1">
+              {auditLog.slice(0, 4).map((log, idx) => {
+                const iconStyles = [
+                  { bg: "bg-rose-500/15 text-rose-500", Icon: AlertTriangle },
+                  { bg: "bg-amber-500/15 text-amber-600", Icon: KeyRound },
+                  { bg: "bg-white/80 text-ink-primary shadow-sm", Icon: FileText },
+                ];
+                const { bg, Icon } = iconStyles[idx % iconStyles.length];
+                return (
+                  <div
+                    key={log.id}
+                    className="flex items-center justify-between gap-3 px-2.5 py-1.5 -mx-2.5 rounded-2xl hover:bg-white/45 transition-colors duration-200"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${bg}`}>
+                        <Icon className="w-4 h-4" />
+                      </span>
+                      <div className="text-xs leading-snug text-ink-secondary truncate">
+                        <span className="font-semibold text-ink-primary">{log.actor}</span>{" "}
+                        {log.action}
+                      </div>
+                    </div>
+                    <span className="text-[11px] font-medium text-ink-muted shrink-0">{log.time}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
           )}
         </div>
@@ -706,11 +731,11 @@ export default function Dashboard() {
               <div className="bg-gradient-to-br from-sky-500/10 via-indigo-500/10 to-purple-500/10 rounded-2xl p-4 border border-sky-200/50">
                 <div className="grid grid-cols-5 gap-3 items-end">
                   {[
-                    ["Sun", 96, 4],
-                    ["Mon", 95, 5],
-                    ["Tue", 97, 3],
-                    ["Wed", 93, 7],
-                    ["Thu", 96, 4],
+                    ["Dim", 96, 4],
+                    ["Lun", 95, 5],
+                    ["Mar", 97, 3],
+                    ["Mer", 93, 7],
+                    ["Jeu", 96, 4],
                   ].map(([d, present, absent]) => (
                     <div key={d} className="flex flex-col items-center gap-1.5">
                       <div className="flex items-center gap-1 text-[10px] font-bold">

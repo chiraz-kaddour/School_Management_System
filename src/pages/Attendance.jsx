@@ -1,4 +1,4 @@
-import { useApp } from "../context/AppContext";
+﻿import { useApp } from "../context/AppContext";
 import Badge from "../components/Badge";
 
 export default function Attendance() {
@@ -34,8 +34,8 @@ export default function Attendance() {
       {attendanceView === "overview" && (
         <div className="glass-card rounded-[24px] p-6 space-y-4">
           <div className="flex flex-wrap justify-between items-center gap-2">
-            <h3 className="font-semibold">Previous Attendance & Absence Justifications</h3>
-            <span className="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">School Attendance Rate: 95.4%</span>
+            <h3 className="font-semibold">Historique des présences et justifications d’absence</h3>
+            <span className="bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full text-xs font-semibold">Taux de présence de l’établissement : 95.4%</span>
           </div>
           {students.map((s) => {
             const rec = rollCall[s.id];
@@ -45,7 +45,7 @@ export default function Attendance() {
                 <div>
                   <div className="text-sm font-semibold">{s.name} · {s.class}</div>
                   <div className="text-xs text-ink-secondary">
-                    Rate: {s.attendance} {rec?.justification ? `· Justification: ${rec.justification}` : ""}
+                    Taux : {s.attendance} {rec?.justification ? `· Justificatif : ${rec.justification}` : ""}
                   </div>
                 </div>
                 <Badge status={st} />
@@ -60,13 +60,13 @@ export default function Attendance() {
           <div className="flex flex-wrap justify-between items-center gap-3">
             <div className="flex flex-wrap gap-2">
               <select value={rollCallClass} onChange={(e) => setRollCallClass(e.target.value)} className="bg-slate-100 rounded-full px-4 py-2 text-xs font-semibold">
-                {classesList.map((c) => <option key={c.id} value={c.name}>Class {c.name}</option>)}
+                {classesList.map((c) => <option key={c.id} value={c.name}>Classe {c.name}</option>)}
               </select>
               <select value={rollCallSubject} onChange={(e) => setRollCallSubject(e.target.value)} className="bg-slate-100 rounded-full px-4 py-2 text-xs font-semibold">
-                <option>Mathematics (08:00–09:00)</option>
-                <option>Physics & Technology (10:00–11:00)</option>
-                <option>Arabic Language (13:00–14:00)</option>
-                <option>English Language (15:00–16:00)</option>
+                <option>Mathématiques (08:00–09:00)</option>
+                <option>Physique et technologie (10:00–11:00)</option>
+                <option>Langue arabe (13:00–14:00)</option>
+                <option>Langue anglaise (15:00–16:00)</option>
               </select>
             </div>
             <button
