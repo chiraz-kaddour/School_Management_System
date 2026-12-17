@@ -148,11 +148,11 @@ Open the local URL printed by Vite, usually `http://localhost:5173`.
 
 Potential steps toward production use:
 
-- [ ] Add a backend API and server-side authentication and authorization.
-- [ ] Add a database and persistent audit history.
+- [x] Add a backend API and server-side authentication and authorization.
+- [x] Add a database and persistent audit history.
 - [ ] Connect notification delivery to approved email or SMS services.
 - [ ] Add automated tests and continuous integration.
-- [ ] Complete Arabic right-to-left layout and translation coverage.
+- [x] Complete Arabic right-to-left layout and translation coverage.
 
 ## Contributing
 
