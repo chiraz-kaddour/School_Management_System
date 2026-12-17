@@ -60,11 +60,6 @@ export default function Timetable() {
             + Ajouter un créneau
           </button>
         </div>
-        {timetableOverlap && (
-          <div className="bg-red-50 text-red-700 px-4 py-2 rounded-xl text-xs font-semibold">
-            Chevauchement détecté : {timetableOverlap.teacher} / {timetableOverlap.room} est déjà réservé(e) le {({ Sunday: "Dimanche", Monday: "Lundi", Tuesday: "Mardi", Wednesday: "Mercredi", Thursday: "Jeudi" }[timetableOverlap.day] || timetableOverlap.day)} à {timetableOverlap.time}.
-          </div>
-        )}
       </div>
 
       <div className="glass-card rounded-[24px] p-6 grid grid-cols-1 md:grid-cols-5 gap-4">

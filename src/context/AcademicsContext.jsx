@@ -1,13 +1,65 @@
-import { createContext, useContext, useState, useMemo } from "react";
+import { createContext, useContext, useState, useMemo, useEffect } from "react";
 import { INITIAL_TEACHERS, INITIAL_STAFF, INITIAL_SUBJECTS, INITIAL_CLASSES, INITIAL_TIMETABLE } from "../data/constants";
 import { useCore } from "./CoreContext";
+import { api } from "../utils/api";
 
 const AcademicsContext = createContext(null);
 
 export function AcademicsProvider({ children }) {
-  const { notifyToast } = useCore();
+  const { isAuthenticated, notifyToast } = useCore();
 
-  const [teachers, setTeachers] = useState(INITIAL_TEACHERS);
+  const [teachers, setTeachers] = useState([]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let cancelled = false;
+    api.get("teachers").then((data) => {
+      const list = Array.isArray(data) ? data : data?.teachers;
+      if (!cancelled && Array.isArray(list) && list.length > 0) {
+        setTeachers(list.map((t) => ({
+          id: t.teacher_code || t.login_code || `TCH-${t.teacher_id || t.id}`,
+          dbId: t.teacher_id || t.id,
+          name: t.full_name || t.name || "",
+          email: t.email || "",
+          subject: t.subject_name || t.subject || "Mathématiques",
+          classes: Array.isArray(t.classes) ? t.classes.join(", ") : (t.classes || "1AM-G1"),
+          hoursPerWeek: t.hours_per_week || 18,
+          contract: t.contract_type || "Permanent (CDI)",
+          qualification: t.qualification || "Master",
+          status: t.status || "Active",
+        })));
+      }
+    }).catch(() => {});
+    api.get("classes").then((data) => {
+      const list = Array.isArray(data) ? data : data?.classes;
+      if (!cancelled && Array.isArray(list) && list.length > 0) {
+        setClassesList(list.map((c) => ({
+          id: `CLS-${c.class_id || c.id}`,
+          dbId: c.class_id || c.id,
+          name: c.class_name || c.name,
+          level: c.grade_level || c.level || "CEM",
+          track: String(c.grade_level || c.class_name || "").includes("AS") ? "Lycée" : "CEM",
+          room: c.room || "Salle 01",
+          capacity: c.capacity || 30,
+          enrolled: c.enrolled_count || 0,
+        })));
+      }
+    }).catch(() => {});
+    api.get("subjects").then((data) => {
+      const list = Array.isArray(data) ? data : data?.subjects;
+      if (!cancelled && Array.isArray(list) && list.length > 0) {
+        setSubjects(list.map((s) => ({
+          id: s.subject_code || `SUB-${s.subject_id || s.id}`,
+          dbId: s.subject_id || s.id,
+          name: s.subject_name || s.name,
+          code: s.subject_code || "",
+          coef: s.coefficient || 2,
+          level: s.grade_level || "CEM & Lycée",
+        })));
+      }
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [isAuthenticated]);
   const [staff, setStaff] = useState(INITIAL_STAFF);
   const [teacherTab, setTeacherTab] = useState("teachers");
   const [newTeacher, setNewTeacher] = useState({

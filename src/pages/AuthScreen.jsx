@@ -1,24 +1,37 @@
 ﻿import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { GraduationCap, BookOpen, Calculator, Atom, Compass, Award, PenTool, Check } from "lucide-react";
+import { GraduationCap, BookOpen, Calculator, Atom, Compass, Award, PenTool, Check, Eye, EyeOff } from "lucide-react";
 import BrandMark from "../components/BrandMark";
 import { useApp } from "../context/AppContext";
+import { api } from "../utils/api";
 
 export default function AuthScreen({ onLogin, schoolName }) {
-  const { t, schoolConfig, setSchoolConfig } = useApp();
+  const { t, schoolConfig, setSchoolConfig, setUser, notifyToast } = useApp();
   const [mode, setMode] = useState("login");
-  const [email, setEmail] = useState("director@wahiba-academy.dz");
-  const [password, setPassword] = useState("Hello There!");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [loginSuccess, setLoginSuccess] = useState(false);
   const authRef = useRef(null);
 
-  const handleSignIn = () => {
+  const handleSignIn = async () => {
     if (isLoggingIn) return;
+    if (!email.trim() || !password) {
+      notifyToast("Veuillez saisir votre email et mot de passe.");
+      return;
+    }
     setIsLoggingIn(true);
-    setTimeout(() => {
-      onLogin("Director");
-    }, 550);
+    try {
+      const { user } = await api.login(email.trim(), password);
+      setLoginSuccess(true);
+      setUser(user);
+      setTimeout(() => onLogin(user?.role || "Director"), 900);
+    } catch (err) {
+      notifyToast(err?.message || "Email ou mot de passe incorrect.");
+    } finally {
+      setIsLoggingIn(false);
+    }
   };
   const navPillRef = useRef(null);
   const [tabIndicatorStyle, setTabIndicatorStyle] = useState({ opacity: 0 });
@@ -160,8 +173,8 @@ export default function AuthScreen({ onLogin, schoolName }) {
                 <label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.password}</label>
                 <div className="relative">
                   <input type={showPass ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm pr-16 focus:outline-none focus:border-brand-primary focus:bg-white transition" />
-                  <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-primary">
-                    {showPass ? t.auth.hide : t.auth.show}
+                  <button type="button" onClick={() => setShowPass(!showPass)} aria-label={showPass ? t.auth.hide : t.auth.show} style={{ transform: "translateY(-50%)" }} className="absolute right-4 top-1/2 text-ink-secondary hover:text-brand-primary">
+                    {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
@@ -177,14 +190,15 @@ export default function AuthScreen({ onLogin, schoolName }) {
             <div className="flex flex-wrap gap-3 pt-1">
               <button
                 onClick={handleSignIn}
+                disabled={isLoggingIn}
                 className={`overflow-hidden text-white font-semibold text-sm px-8 py-3 rounded-full transition-all duration-300 shadow-sm flex items-center gap-2 ${
-                  isLoggingIn
+                  loginSuccess
                     ? "bg-green-600 animate-pulse-confirm"
-                    : "bg-brand-primary hover:bg-brand-hover"
+                    : "bg-brand-primary hover:bg-brand-hover disabled:opacity-70"
                 }`}
               >
-                {isLoggingIn && <Check className="w-4 h-4 stroke-[2.5] animate-elastic" />}
-                <span className={isLoggingIn ? "inline-block animate-roll-up" : "inline-block"}>
+                {loginSuccess && <Check className="w-4 h-4 stroke-[2.5] animate-elastic" />}
+                <span className={loginSuccess ? "inline-block animate-roll-up" : "inline-block"}>
                   {t.auth.signIn}
                 </span>
               </button>
@@ -264,7 +278,7 @@ export default function AuthScreen({ onLogin, schoolName }) {
           </div>
           <div>
             <label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.registeredEmail}</label>
-            <input type="email" defaultValue="director@wahiba-academy.dz" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" />
+            <input type="email" defaultValue="" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" />
           </div>
           <button onClick={() => setMode("change")} className="w-full bg-brand-primary text-white font-semibold text-sm py-3 rounded-full hover:bg-brand-hover transition">{t.auth.continueReset}</button>
           <button onClick={() => setMode("login")} className="text-xs font-semibold text-ink-secondary hover:text-ink-primary">{t.auth.returnSignIn}</button>
@@ -278,8 +292,8 @@ export default function AuthScreen({ onLogin, schoolName }) {
             <h2 className="text-2xl font-bold text-ink-primary">{t.auth.changeTitle}</h2>
             <p className="text-sm text-ink-secondary mt-2">{t.auth.changeDesc}</p>
           </div>
-          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.newPassword}</label><input type="password" defaultValue="••••••••••••" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
-          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.confirmPassword}</label><input type="password" defaultValue="••••••••••••" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
+          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.newPassword}</label><input type="password" defaultValue="" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
+          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.confirmPassword}</label><input type="password" defaultValue="" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
           <button onClick={() => setMode("login")} className="w-full bg-ink-primary text-white font-semibold text-sm py-3 rounded-full hover:opacity-90 transition">{t.auth.savePassword}</button>
           <button onClick={() => setMode("login")} className="text-xs font-semibold text-ink-secondary hover:text-ink-primary">{t.auth.returnSignIn}</button>
         </div>

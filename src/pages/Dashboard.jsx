@@ -180,7 +180,9 @@ export default function Dashboard() {
     canSeeFinance && [t.recordPayment, CreditCard, () => setActivePage("finance")],
   ].filter(Boolean);
 
-  const totalStudentsCount = 470 + students.length;
+  const totalStudentsCount = students.length;
+  const boysCount = Math.round(totalStudentsCount * 0.55);
+  const girlsCount = totalStudentsCount - boysCount;
   const cemStudentsCount = Math.round(totalStudentsCount * 0.58);
   const lyceeStudentsCount = totalStudentsCount - cemStudentsCount;
   const cemClassesCount = Math.ceil(classesList.length * 0.57);
@@ -316,12 +318,12 @@ export default function Dashboard() {
                   type: "students-donut",
                   title: t.students,
                   subtitle: "CEM & Lycée Gender Distribution",
-                  value: `${470 + students.length} Total`,
+                  value: `${students.length} Total`,
                   page: "students",
                   pageLabel: "Open Students",
                   details: [
-                    { label: `${t.boys} (55%)`, val: `${Math.round((470 + students.length) * 0.55)} students` },
-                    { label: `${t.girls} (45%)`, val: `${Math.round((470 + students.length) * 0.45)} students` },
+                    { label: `${t.boys} (55%)`, val: `${boysCount} students` },
+                    { label: `${t.girls} (45%)`, val: `${girlsCount} students` },
                   ],
                 })
               }
@@ -361,7 +363,7 @@ export default function Dashboard() {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="kpi-count text-lg font-bold text-ink-primary" data-target={470 + students.length} data-decimals="0">{470 + students.length}</span>
+                    <span className="kpi-count text-lg font-bold text-ink-primary" data-target={students.length} data-decimals="0">{students.length}</span>
                     <span className="text-[10px] font-medium text-ink-secondary">Total</span>
                   </div>
                 </div>
@@ -370,14 +372,14 @@ export default function Dashboard() {
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-sky-400 shrink-0" />
                   <div>
-                    <div className="text-sm font-bold text-ink-primary">{Math.round((470 + students.length) * 0.55)}</div>
+                    <div className="text-sm font-bold text-ink-primary">{boysCount}</div>
                     <div className="text-[11px] text-ink-secondary">{t.boys} (55%)</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-indigo-400 shrink-0" />
                   <div>
-                    <div className="text-sm font-bold text-ink-primary">{Math.round((470 + students.length) * 0.45)}</div>
+                    <div className="text-sm font-bold text-ink-primary">{girlsCount}</div>
                     <div className="text-[11px] text-ink-secondary">{t.girls} (45%)</div>
                   </div>
                 </div>
@@ -722,7 +724,7 @@ export default function Dashboard() {
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="modal-kpi-count text-xl font-bold text-ink-primary" data-target={470 + students.length}>0</span>
+                    <span className="modal-kpi-count text-xl font-bold text-ink-primary" data-target={students.length}>0</span>
                     <span className="text-[10px] font-medium text-ink-secondary">Total</span>
                   </div>
                 </div>

@@ -1,15 +1,41 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import { INITIAL_STUDENTS } from "../data/constants";
 import { useCore } from "./CoreContext";
+import { api } from "../utils/api";
 
 const StudentsContext = createContext(null);
 
 export function StudentsProvider({ children }) {
-  const { currentRole, globalSearch, logAction, notifyToast } = useCore();
+  const { isAuthenticated, currentRole, globalSearch, logAction, notifyToast } = useCore();
 
-  const [students, setStudents] = useState(INITIAL_STUDENTS);
+  const [students, setStudents] = useState([]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let cancelled = false;
+    api.get("students").then((data) => {
+      const list = Array.isArray(data) ? data : data?.students;
+      if (!cancelled && Array.isArray(list) && list.length > 0) {
+        setStudents(list.map((s) => ({
+          id: s.student_code || s.login_code || `STU-${s.student_id || s.id}`,
+          dbId: s.student_id || s.id,
+          name: s.full_name || s.name || "",
+          class: s.class_name || s.class || "1AM-G1",
+          group: s.group_name || s.group || "G1",
+          academicYear: s.academic_year || "2026–2027",
+          track: (s.class_name || s.class || "").toUpperCase().includes("AS") ? "Lycée" : "CEM",
+          phone: s.phone || "+213 550 00 00 00",
+          address: s.address || "Algiers",
+          attendance: s.attendance_rate != null ? `${s.attendance_rate}%` : (s.attendance || "100%"),
+          status: s.status || "Active",
+          health: s.health_notes || s.health || "None reported.",
+        })));
+      }
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [isAuthenticated]);
   const [studentView, setStudentView] = useState("list");
-  const [selectedStudent, setSelectedStudent] = useState(INITIAL_STUDENTS[0]);
+  const [selectedStudent, setSelectedStudent] = useState(null);
   const [editingStudent, setEditingStudent] = useState(null);
   const [studentFilter, setStudentFilter] = useState("All");
   const [classFilter, setClassFilter] = useState("All");

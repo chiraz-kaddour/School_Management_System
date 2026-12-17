@@ -1,0 +1,7 @@
+# Supabase CLI project settings. "api" is the Edge Function that replaces the old PHP backend.
+project_id = "wahiba-help-academy"
+
+[functions.api]
+# We verify the user's token inside the function (it also serves the public login route),
+# so the platform-level JWT check is switched off for it.
+verify_jwt = false

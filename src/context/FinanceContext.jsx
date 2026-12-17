@@ -1,11 +1,46 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import { INITIAL_INVOICES, INITIAL_EXPENSES } from "../data/constants";
+import { useCore } from "./CoreContext";
+import { api } from "../utils/api";
 
 const FinanceContext = createContext(null);
 
 export function FinanceProvider({ children }) {
-  const [invoices, setInvoices] = useState(INITIAL_INVOICES);
-  const [expenses, setExpenses] = useState(INITIAL_EXPENSES);
+  const { isAuthenticated } = useCore();
+  const [invoices, setInvoices] = useState([]);
+  const [expenses, setExpenses] = useState([]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let cancelled = false;
+    api.get("finance/invoices").then((data) => {
+      const list = Array.isArray(data) ? data : data?.invoices;
+      if (!cancelled && Array.isArray(list) && list.length > 0) {
+        setInvoices(list.map((inv) => ({
+          id: inv.invoice_number || `INV-${inv.invoice_id || inv.id}`,
+          studentId: inv.student_code || inv.student_id,
+          studentName: inv.student_name || "Élève",
+          amount: Number(inv.total_amount ?? inv.amount ?? 0),
+          paidAmount: Number(inv.paid_amount ?? 0),
+          status: inv.status || "Pending",
+          dueDate: inv.due_date || "2026-12-30",
+        })));
+      }
+    }).catch(() => {});
+    api.get("finance/expenses").then((data) => {
+      const list = Array.isArray(data) ? data : data?.expenses;
+      if (!cancelled && Array.isArray(list) && list.length > 0) {
+        setExpenses(list.map((exp) => ({
+          id: `EXP-${exp.expense_id || exp.id}`,
+          title: exp.title || exp.description || "Dépense",
+          category: exp.category || "Utilities",
+          amount: Number(exp.amount ?? 0),
+          date: exp.expense_date || exp.created_at?.slice(0, 10) || "2026-12-01",
+        })));
+      }
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [isAuthenticated]);
   const [invoiceFilter, setInvoiceFilter] = useState("All");
   const [financeTab, setFinanceTab] = useState("invoices");
   const [receiptInvoice, setReceiptInvoice] = useState(null);

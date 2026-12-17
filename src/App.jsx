@@ -17,6 +17,9 @@ import Portal from "./pages/Portal";
 import Communication from "./pages/Communication";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
+import Learning from "./pages/Learning";
+import Parents from "./pages/Parents";
+import ChangePassword from "./pages/ChangePassword";
 
 const PAGES = {
   dashboard: Dashboard,
@@ -31,6 +34,9 @@ const PAGES = {
   communication: Communication,
   reports: Reports,
   settings: Settings,
+  learning: Learning,
+  parents: Parents,
+  "change-password": ChangePassword,
 };
 
 export default function App() {
@@ -51,14 +57,17 @@ export default function App() {
 
   if (!isAuthenticated) {
     return (
-      <AuthScreen
-        onLogin={(role) => {
-          setCurrentRole(role);
-          setActivePage(role === "Parent" || role === "Student" ? "portal" : "dashboard");
-          setIsAuthenticated(true);
-        }}
-        schoolName={schoolConfig.name}
-      />
+      <>
+        <Toast />
+        <AuthScreen
+          onLogin={(role) => {
+            setCurrentRole(role);
+            setActivePage(role === "Parent" || role === "Student" ? "portal" : "dashboard");
+            setIsAuthenticated(true);
+          }}
+          schoolName={schoolConfig.name}
+        />
+      </>
     );
   }
 

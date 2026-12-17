@@ -11,3 +11,7 @@ const DAY_LABELS_FR = {
 };
 
 export const formatDayFr = (day) => DAY_LABELS_FR[day] || day;
+
+export const fmtDateTime = (v) => (v ? new Date(v).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "—");
+export const toInputDateTime = (v) => (v ? new Date(v).toISOString().slice(0, 16) : "");
+export const num = (v, fallback = 0) => (Number.isFinite(Number(v)) ? Number(v) : fallback);

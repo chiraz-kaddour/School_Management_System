@@ -6,14 +6,21 @@ import { Bell, LogOut, Palette, Search, UserCog, X, ArrowRight } from "lucide-re
 import { BlurCrossfadeIcon, MorphIcon } from "./AnimatedIcons";
 
 const THEMES = [
-  { id: "aurora", label: "Aurora", bg: "linear-gradient(135deg, #6ee7b7 0%, #3b82f6 52%, #8b5cf6 100%)" },
+  { id: "aurora", label: "Aurora (Director)", bg: "linear-gradient(135deg, #6ee7b7 0%, #3b82f6 52%, #8b5cf6 100%)" },
   { id: "sunset", label: "Sunset", bg: "linear-gradient(120deg, #4a2038 0%, #71334b 48%, #552341 100%)" },
   { id: "graphite", label: "Graphite", bg: "linear-gradient(135deg, #cbd5e1 0%, #94a3b8 52%, #64748b 100%)" },
+  { id: "admin", label: "Admin", bg: "linear-gradient(135deg, #bae6fd 0%, #c7d2fe 52%, #ddd6fe 100%)" },
+  { id: "teacher", label: "Teacher", bg: "linear-gradient(135deg, #a7f3d0 0%, #99f6e4 52%, #bae6fd 100%)" },
+  { id: "accountant", label: "Accountant", bg: "linear-gradient(135deg, #fde68a 0%, #fed7aa 52%, #fecaca 100%)" },
+  { id: "secretary", label: "School Secretary", bg: "linear-gradient(135deg, #fbcfe8 0%, #e9d5ff 52%, #c7d2fe 100%)" },
+  { id: "it_admin", label: "IT Admin", bg: "linear-gradient(135deg, #cbd5e1 0%, #94a3b8 52%, #93c5fd 100%)" },
+  { id: "parent", label: "Parent", bg: "linear-gradient(135deg, #d9f99d 0%, #a7f3d0 52%, #99f6e4 100%)" },
+  { id: "student", label: "Student", bg: "linear-gradient(135deg, #fed7aa 0%, #fde68a 52%, #bae6fd 100%)" },
 ];
 
 export default function Header() {
   const {
-    setIsAuthenticated,
+    logout,
     currentRole,
     globalSearch,
     setGlobalSearch,
@@ -161,7 +168,7 @@ export default function Header() {
         </button>
 
         <button
-          onClick={() => setIsAuthenticated(false)}
+          onClick={logout}
           title={t.signOut}
           aria-label={t.signOut}
           className="w-9 h-9 rounded-full bg-ink-primary text-white flex items-center justify-center hover:opacity-90 transition shadow-sm"

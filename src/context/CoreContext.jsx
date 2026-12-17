@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { api } from "../utils/api";
 import {
   DEFAULT_MODULE_PERMISSIONS,
   NAV_ITEMS,
@@ -12,6 +13,8 @@ import { TRANSLATIONS } from "../data/translations";
 const CoreContext = createContext(null);
 
 export function CoreProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [booting, setBooting] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [currentRole, setCurrentRole] = useState("Director");
   const [activePage, setActivePage] = useState("dashboard");
@@ -62,10 +65,49 @@ export function CoreProvider({ children }) {
     setAuditLog((prev) => [entry, ...prev]);
   };
 
-  const notifyToast = (msg) => {
+  const notifyToast = useCallback((msg) => {
     setToast(msg);
     setTimeout(() => setToast(""), 3200);
-  };
+  }, []);
+
+  const run = useCallback(async (fn, okMsg) => {
+    try {
+      const result = await fn();
+      if (okMsg) notifyToast(okMsg);
+      return result === undefined ? true : result;
+    } catch (e) {
+      notifyToast(e.message || "Request failed");
+      return undefined;
+    }
+  }, [notifyToast]);
+
+  // Restore Supabase session on mount if available
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const { user: me } = await api.me();
+        if (!cancelled && me) {
+          setUser(me);
+          if (me.role) setCurrentRole(me.role);
+          setIsAuthenticated(true);
+        }
+      } catch {
+        // Not signed in or offline: keep local auth screen
+      } finally {
+        if (!cancelled) setBooting(false);
+      }
+    })();
+    const onExpired = () => {
+      setUser(null);
+      setIsAuthenticated(false);
+    };
+    window.addEventListener("auth-expired", onExpired);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("auth-expired", onExpired);
+    };
+  }, []);
 
   const allowedModules = modulePermissions[currentRole] || ["dashboard"];
   const visibleNavItems = NAV_ITEMS.filter((n) => allowedModules.includes(n.id));
@@ -79,7 +121,14 @@ export function CoreProvider({ children }) {
     notifyToast(`Switched active role to ${role}`);
   };
 
+  const logout = useCallback(async () => {
+    await api.logout();
+    setUser(null);
+    setIsAuthenticated(false);
+  }, []);
+
   const value = {
+    user, setUser, booting, run, logout,
     isAuthenticated, setIsAuthenticated, currentRole, setCurrentRole, activePage, setActivePage,
     globalSearch, setGlobalSearch, toast, setToast, schoolConfig, setSchoolConfig, settingsTab, setSettingsTab,
     users, setUsers, modulePermissions, setModulePermissions, sessions, setSessions, auditLog, setAuditLog,

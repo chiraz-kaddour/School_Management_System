@@ -222,3 +222,5 @@ export const INITIAL_NOTIFICATIONS = [
   { id: "NTF-03", type: "Rappel de paiement", audience: "Parents (Retard)", title: "Rappel frais de scolarité T1", body: "Rappel envoyé pour l'échéance en retard sur la facture INV-2026-0894.", time: "il y a 1 j" },
   { id: "NTF-04", type: "Événement à venir", audience: "Enseignants & Parents", title: "Journée portes ouvertes", body: "Prévue le 07 décembre de 09h00 à 15h00.", time: "il y a 2 j" },
 ];
+
+export const SCHOOL_NAME = "Wahiba Help Academy";
