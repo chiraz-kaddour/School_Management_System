@@ -8,14 +8,14 @@ import { fmtDate, todayISO } from "../../utils/format";
 import { money, pct, PAYMENT_METHODS } from "../../utils/money";
 import { printReceipt, printInvoice, printStatement } from "../../utils/printDocs";
 
-export const Kpi = ({ label, value, sub, tone = "text-ink-primary", badge, badgeTone = "bg-slate-100 text-slate-600" }) => (
-  <div className="panel p-5 space-y-2">
+export const Kpi = ({ label, value, sub, tone = "text-ink-primary", badge, badgeTone = "bg-slate-100 text-slate-800" }) => (
+  <div className="glass-card rounded-[24px] p-5 space-y-2">
     <div className="flex items-center justify-between gap-2">
-      <span className="text-xs font-medium text-ink-secondary">{label}</span>
+      <span className="text-xs font-semibold text-ink-primary">{label}</span>
       {badge && <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${badgeTone}`}>{badge}</span>}
     </div>
     <div className={`text-2xl font-bold break-words ${tone}`}>{value}</div>
-    {sub && <div className="text-[11px] text-slate-400">{sub}</div>}
+    {sub && <div className="text-[11px] text-ink-primary/80">{sub}</div>}
   </div>
 );
 

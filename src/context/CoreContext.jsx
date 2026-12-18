@@ -16,6 +16,7 @@ export function CoreProvider({ children }) {
   const [user, setUser] = useState(null);
   const [booting, setBooting] = useState(true);
   const [credentials, setCredentials] = useState(null);
+  const [meta, setMeta] = useState({ classes: [], subjects: [], academic_years: [], teachers: [] });
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [currentRole, setCurrentRole] = useState("Director");
   const [activePage, setActivePage] = useState("dashboard");
@@ -99,6 +100,20 @@ export function CoreProvider({ children }) {
           setUser(me);
           if (me.role) setCurrentRole(me.role);
           setIsAuthenticated(true);
+          Promise.all([
+            api.get("classes").catch(() => ({})),
+            api.get("subjects").catch(() => ({})),
+            api.get("teachers").catch(() => ({})),
+          ]).then(([c, s, subj]) => {
+            if (!cancelled) {
+              setMeta({
+                classes: Array.isArray(c) ? c : c?.classes || [],
+                subjects: Array.isArray(s) ? s : s?.subjects || [],
+                academic_years: [],
+                teachers: Array.isArray(subj) ? subj : subj?.teachers || [],
+              });
+            }
+          });
         }
       } catch {
         // Not signed in or offline: keep local auth screen
@@ -136,7 +151,7 @@ export function CoreProvider({ children }) {
   }, []);
 
   const value = {
-    user, setUser, booting, run, logout, credentials, setCredentials,
+    user, setUser, booting, run, logout, credentials, setCredentials, meta, setMeta,
     isAuthenticated, setIsAuthenticated, currentRole, setCurrentRole, activePage, setActivePage,
     globalSearch, setGlobalSearch, toast, setToast, schoolConfig, setSchoolConfig, settingsTab, setSettingsTab,
     users, setUsers, modulePermissions, setModulePermissions, sessions, setSessions, auditLog, setAuditLog,

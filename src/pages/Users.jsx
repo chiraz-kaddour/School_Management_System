@@ -25,7 +25,6 @@ export default function Users() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{t.pages.users.title}</h1>
-          <p className="text-sm text-slate-700">{t.pages.users.accountsTab} · {t.pages.users.permissionsTab} · {t.pages.users.sessionsTab}</p>
         </div>
         <div className="flex gap-2 flex-wrap">
           {[["accounts", t.pages.users.accountsTab], ["permissions", t.pages.users.permissionsTab], ["sessions", t.pages.users.sessionsTab], ["activity", t.audit]].map(([k, l]) => (

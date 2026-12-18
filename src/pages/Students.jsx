@@ -32,7 +32,7 @@ export default function Students() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{t.pages.students.title}</h1>
-          <p className="text-sm text-slate-700">{students.length} fiches affichées · Niveaux : CEM & Lycée</p>
+          <p className="text-sm text-slate-700">{students.length} fiches affichées</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <label className="bg-white border border-slate-200 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer hover:bg-slate-50">

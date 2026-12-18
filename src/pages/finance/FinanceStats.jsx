@@ -11,16 +11,12 @@ import { AccountModal } from "./parts";
 const STATUS_COLORS = { Paid: "#10b981", Partial: "#f59e0b", Unpaid: "#38bdf8", Overdue: "#ef4444" };
 const METHOD_COLORS = ["#0ea5e9", "#10b981", "#f59e0b", "#8b5cf6", "#ef4444", "#64748b"];
 
-export default function FinanceStats({ go }) {
-  const [months, setMonths] = useState(12);
+export default function FinanceStats({ go, months = 12 }) {
   const [account, setAccount] = useState(null);
   const data = useLoad(() => api.get("finance/stats", { months }), [months]);
 
   return (
     <div className="space-y-5">
-      <div className="flex justify-end"><label className="text-xs font-semibold text-slate-500 flex items-center gap-2">Chart period
-        <Select value={months} onChange={(e) => setMonths(Number(e.target.value))} className="!w-auto"><option value={6}>Last 6 months</option><option value={12}>Last 12 months</option><option value={24}>Last 24 months</option></Select>
-      </label></div>
       <Async state={data}>
         {(d) => {
           const k = d.kpis;
@@ -30,30 +26,30 @@ export default function FinanceStats({ go }) {
           return (
             <>
               <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
-                <Kpi label="Total billed" value={money(k.billed)} sub={`${k.invoices} invoice(s) · discounts ${money(k.discounts)}`} />
-                <Kpi label="Collected" value={money(k.collected)} tone="text-emerald-700" badge={k.collection_rate === null ? null : `${k.collection_rate}% collected`} badgeTone="bg-emerald-50 text-emerald-700" />
-                <Kpi label="Outstanding" value={money(k.outstanding)} tone="text-amber-600" sub="still to be collected" />
-                <Kpi label="Overdue" value={money(k.overdue)} tone={k.overdue > 0 ? "text-red-600" : "text-slate-800"} badge={k.overdue_students ? `${k.overdue_students} student(s)` : null} badgeTone="bg-red-50 text-red-700" sub={`${k.overdue_invoices} overdue invoice(s)`} />
+                <Kpi label="Total facturé" value={money(k.billed)} sub={`${k.invoices} facture(s) · remises ${money(k.discounts)}`} />
+                <Kpi label="Encaissé" value={money(k.collected)} tone="text-emerald-700" badge={k.collection_rate === null ? null : `${k.collection_rate}% encaissé`} badgeTone="bg-emerald-50 text-emerald-700" />
+                <Kpi label="Reste à percevoir" value={money(k.outstanding)} tone="text-amber-600" sub="en attente de paiement" />
+                <Kpi label="En retard" value={money(k.overdue)} tone={k.overdue > 0 ? "text-red-600" : "text-slate-800"} badge={k.overdue_students ? `${k.overdue_students} élève(s)` : null} badgeTone="bg-red-50 text-red-700" sub={`${k.overdue_invoices} facture(s) échue(s)`} />
               </div>
               <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
-                <Kpi label="Collected this month" value={money(k.collected_this_month)} tone="text-emerald-700" sub={`billed this month ${money(k.billed_this_month)}`} />
-                <Kpi label="Expenses this month" value={money(k.expenses_this_month)} sub={`total ${money(k.expenses_total)}`} />
-                <Kpi label="Salaries paid this month" value={money(k.salaries_this_month)} sub={k.salaries_pending > 0 ? `${money(k.salaries_pending)} still pending` : "nothing pending"} />
-                <Kpi label="Net result this month" value={money(k.net_this_month, { sign: true })} tone={k.net_this_month >= 0 ? "text-emerald-700" : "text-red-600"} sub={`all time ${money(k.net_total, { sign: true })}`} />
+                <Kpi label="Encaissé ce mois" value={money(k.collected_this_month)} tone="text-emerald-700" sub={`facturé ce mois ${money(k.billed_this_month)}`} />
+                <Kpi label="Dépenses ce mois" value={money(k.expenses_this_month)} sub={`total ${money(k.expenses_total)}`} />
+                <Kpi label="Salaires payés ce mois" value={money(k.salaries_this_month)} sub={k.salaries_pending > 0 ? `${money(k.salaries_pending)} en attente` : "rien en attente"} />
+                <Kpi label="Résultat net ce mois" value={money(k.net_this_month, { sign: true })} tone={k.net_this_month >= 0 ? "text-emerald-700" : "text-red-600"} sub={`cumul ${money(k.net_total, { sign: true })}`} />
               </div>
 
               {!hasData ? (
-                <Card><Empty title="No financial data yet" text="Create fee types, then invoices; record payments, expenses and salaries and the statistics appear here." /></Card>
+                <Card><Empty title="Aucune donnée financière" text="Créez des types de frais et des factures ; enregistrez les paiements, dépenses et salaires pour voir les statistiques ici." /></Card>
               ) : (
                 <>
                   <Card className="space-y-3">
-                    <h3 className="font-semibold">Billed, collected and outgoings by month</h3>
-                    <p className="text-xs text-slate-400">Outgoings = expenses + salaries paid. Hover a column for the exact amount.</p>
-                    <ColumnChart data={monthly} series={[{ key: "billed", name: "Billed", color: "#38bdf8" }, { key: "collected", name: "Collected", color: "#10b981" }, { key: "outgoing", name: "Outgoings", color: "#f43f5e" }]} />
+                    <h3 className="font-semibold text-ink-primary">Facturé, encaissé et sorties par mois</h3>
+                    <p className="text-xs text-ink-primary/80">Sorties = dépenses + salaires payés. Survolez une colonne pour voir le montant exact.</p>
+                    <ColumnChart data={monthly} series={[{ key: "billed", name: "Facturé", color: "#38bdf8" }, { key: "collected", name: "Encaissé", color: "#10b981" }, { key: "outgoing", name: "Sorties", color: "#f43f5e" }]} />
                   </Card>
                   <Card className="space-y-3">
-                    <h3 className="font-semibold">Monthly result</h3>
-                    <div className="overflow-x-auto"><table className="w-full text-sm min-w-[520px]"><thead><tr className="text-xs text-slate-400 text-left"><th className="py-2">Month</th><th>Collected</th><th>Expenses</th><th>Salaries</th><th className="text-right">Net</th></tr></thead>
+                    <h3 className="font-semibold text-ink-primary">Résultat mensuel</h3>
+                    <div className="overflow-x-auto"><table className="w-full text-sm min-w-[520px]"><thead><tr className="text-xs font-semibold text-ink-primary text-left"><th className="py-2">Mois</th><th>Encaissé</th><th>Dépenses</th><th>Salaires</th><th className="text-right">Net</th></tr></thead>
                       <tbody className="divide-y divide-slate-100">{[...d.monthly].reverse().map((m) => (
                         <tr key={m.month}><td className="py-2 font-semibold">{monthLabel(m.month)}</td><td className="text-emerald-700">{money(m.collected)}</td><td>{money(m.expenses)}</td><td>{money(m.salaries)}</td><td className={`text-right font-bold ${m.net >= 0 ? "text-emerald-700" : "text-red-600"}`}>{money(m.net, { sign: true })}</td></tr>
                       ))}</tbody></table></div>

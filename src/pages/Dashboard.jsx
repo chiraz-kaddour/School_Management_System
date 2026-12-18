@@ -53,22 +53,6 @@ export default function Dashboard() {
         { y: 0, opacity: 1, duration: 0.5, stagger: 0.055, ease: "power3.out", clearProps: "transform" }
       );
 
-      // 2. KPI & Donut number count-ups
-      gsap.utils.toArray(".kpi-count").forEach((el) => {
-        const target = parseFloat(el.dataset.target || "0");
-        const suffix = el.dataset.suffix || "";
-        const decimals = parseInt(el.dataset.decimals || "0", 10);
-        const proxy = { val: 0 };
-        gsap.to(proxy, {
-          val: target,
-          duration: 1.0,
-          ease: "power2.out",
-          onUpdate: () => {
-            el.textContent = proxy.val.toFixed(decimals) + suffix;
-          },
-        });
-      });
-
       // 3. Donut ring clockwise arc sweep
       gsap.utils.toArray(".donut-arc").forEach((circle, i) => {
         const len = parseFloat(circle.dataset.circumference || "0");
@@ -99,6 +83,27 @@ export default function Dashboard() {
 
     return () => ctx.revert();
   }, []);
+
+  // Re-run KPI count-up when async data (students, classes, teachers) arrives
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray(".kpi-count").forEach((el) => {
+        const target = parseFloat(el.dataset.target || "0");
+        const suffix = el.dataset.suffix || "";
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+        const proxy = { val: 0 };
+        gsap.to(proxy, {
+          val: target,
+          duration: 0.7,
+          ease: "power2.out",
+          onUpdate: () => {
+            el.textContent = proxy.val.toFixed(decimals) + suffix;
+          },
+        });
+      });
+    }, dashRef);
+    return () => ctx.revert();
+  }, [students.length, classesList.length, teachers.length]);
 
   const modalRef = useRef(null);
 

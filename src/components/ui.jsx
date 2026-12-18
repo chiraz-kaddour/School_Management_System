@@ -5,13 +5,13 @@ export const inputCls =
   "w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-primary focus:bg-white transition";
 
 export const Card = ({ children, className = "" }) => (
-  <div className={`bg-white rounded-[24px] p-5 md:p-6 shadow-card ${className}`}>{children}</div>
+  <div className={`glass-card rounded-[24px] p-5 md:p-6 ${className}`}>{children}</div>
 );
 
 export const PageHeader = ({ title, subtitle, children }) => (
   <div className="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h1 className="text-2xl font-bold text-ink-primary">{title}</h1>
+      <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink-primary">{title}</h1>
       {subtitle && <p className="text-sm text-slate-700 mt-0.5">{subtitle}</p>}
     </div>
     {children && <div className="flex flex-wrap items-center gap-2 no-print">{children}</div>}

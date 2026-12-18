@@ -41,15 +41,6 @@ export default function Settings() {
             </div>
             <div><label className="block text-xs font-semibold mb-1.5">{ts.academicYear}</label><input value={schoolConfig.academicYear || "2026 - 2027"} onChange={(e) => setSchoolConfig({ ...schoolConfig, academicYear: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
             <div><label className="block text-xs font-semibold mb-1.5">{ts.contactPhone}</label><input value={schoolConfig.phone || "+213 21 00 00 00"} onChange={(e) => setSchoolConfig({ ...schoolConfig, phone: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-            <div><label className="block text-xs font-semibold mb-1.5">{ts.contactEmail}</label><input type="email" value={schoolConfig.email || "contact@school.dz"} onChange={(e) => setSchoolConfig({ ...schoolConfig, email: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm" /></div>
-            <div>
-              <label className="block text-xs font-semibold mb-1.5">{ts.currency}</label>
-              <select value={schoolConfig.currency || "DZD"} onChange={(e) => setSchoolConfig({ ...schoolConfig, currency: e.target.value })} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
-                <option value="DZD">DZD (Dinar algérien)</option>
-                <option value="EUR">EUR (Euro)</option>
-                <option value="USD">USD (Dollar américain)</option>
-              </select>
-            </div>
           </div>
 
           <div className="glass-card rounded-[24px] p-6 space-y-4">
