@@ -2,6 +2,7 @@
 import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { useApp } from "../context/AppContext";
+import { api } from "../utils/api";
 import Badge from "../components/Badge";
 import { formatDZD } from "../utils/format";
 import { UserPlus, SquareCheck, SquarePen, CreditCard, X, ArrowRight, AlertTriangle, KeyRound, FileText, Megaphone } from "lucide-react";
@@ -33,6 +34,15 @@ export default function Dashboard() {
   const [activeStatModal, setActiveStatModal] = useState(null);
   const [hoveredAttendance, setHoveredAttendance] = useState(null);
   const [hoveredFinanceIdx, setHoveredFinanceIdx] = useState(null);
+  const [dashStats, setDashStats] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    api.get("dashboard").then((data) => {
+      if (!cancelled && data) setDashStats(data);
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -185,7 +195,7 @@ export default function Dashboard() {
   const girlsCount = totalStudentsCount - boysCount;
   const cemStudentsCount = Math.round(totalStudentsCount * 0.58);
   const lyceeStudentsCount = totalStudentsCount - cemStudentsCount;
-  const cemClassesCount = Math.ceil(classesList.length * 0.57);
+  const cemClassesCount = classesList.filter((c) => c.track === "CEM" || String(c.level || c.name || "").includes("AM")).length;
   const lyceeClassesCount = classesList.length - cemClassesCount;
 
   const kpiCards = [
@@ -417,13 +427,22 @@ export default function Dashboard() {
                 </div>
               </div>
               <div className="grid grid-cols-5 gap-3 items-end pt-3">
-                {[
-                  ["Dim", 96, 4],
-                  ["Lun", 95, 5],
-                  ["Mar", 97, 3],
-                  ["Mer", 93, 7],
-                  ["Jeu", 96, 4],
-                ].map(([d, present, absent]) => (
+                {(dashStats?.attendance_days?.length
+                  ? dashStats.attendance_days.map((row) => {
+                      const d = row.attendance_date ? new Date(row.attendance_date).toLocaleDateString("fr-FR", { weekday: "short" }) : "—";
+                      const p = Number(row.present || 0) + Number(row.late || 0);
+                      const a = Number(row.absent || 0) + Number(row.excused || 0);
+                      const tot = p + a;
+                      return [d, tot ? Math.round((p / tot) * 100) : 0, tot ? Math.round((a / tot) * 100) : 0];
+                    })
+                  : [
+                      ["Dim", 0, 0],
+                      ["Lun", 0, 0],
+                      ["Mar", 0, 0],
+                      ["Mer", 0, 0],
+                      ["Jeu", 0, 0],
+                    ]
+                ).map(([d, present, absent]) => (
                   <div
                     key={d}
                     onMouseEnter={() => setHoveredAttendance({ d, present, absent })}
@@ -534,7 +553,9 @@ export default function Dashboard() {
                 {/* Income smooth curve */}
                 <path
                   className="finance-line-path"
-                  d="M 45 110 C 95 60, 145 95, 195 75 C 245 55, 295 105, 345 45 C 395 25, 445 85, 495 50 C 535 35, 565 45, 580 40"
+                  d={totalCollected > 0
+                    ? "M 45 110 C 95 60, 145 95, 195 75 C 245 55, 295 105, 345 45 C 395 25, 445 85, 495 50 C 535 35, 565 45, 580 40"
+                    : "M 45 145 L 580 145"}
                   fill="none"
                   stroke="#38bdf8"
                   strokeWidth="3.5"
@@ -543,7 +564,9 @@ export default function Dashboard() {
                 {/* Expense smooth curve */}
                 <path
                   className="finance-line-path"
-                  d="M 45 125 C 95 115, 145 130, 195 105 C 245 120, 295 135, 345 110 C 395 125, 445 105, 495 120 C 535 115, 565 125, 580 118"
+                  d={totalExpenses > 0
+                    ? "M 45 125 C 95 115, 145 130, 195 105 C 245 120, 295 135, 345 110 C 395 125, 445 105, 495 120 C 535 115, 565 125, 580 118"
+                    : "M 45 145 L 580 145"}
                   fill="none"
                   stroke="#a5b4fc"
                   strokeWidth="3.5"

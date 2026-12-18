@@ -34,7 +34,7 @@ export const TRANSLATIONS = {
     nav: {
       dashboard: "Dashboard",
       students: "Students",
-      teachers: "Teachers & Staff",
+      teachers: "Staff",
       academics: "Academics",
       attendance: "Attendance",
       timetable: "Timetable",
@@ -300,7 +300,7 @@ export const TRANSLATIONS = {
     nav: {
       dashboard: "Tableau de bord",
       students: "Élèves",
-      teachers: "Enseignants & Staff",
+      teachers: "Staff",
       academics: "Scolarité",
       attendance: "Présences",
       timetable: "Emploi du temps",

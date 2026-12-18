@@ -467,9 +467,6 @@ export async function activeYearId(d: Db = db()): Promise<number | null> {
   return id === null ? null : Number(id);
 }
 
-export async function teacherOwnsClassSubject(u: Row, classSubjectId: number): Promise<boolean> {
-  return !!(await val("SELECT 1 FROM class_subjects WHERE class_subject_id = ? AND teacher_id = ?", [classSubjectId, u.teacher_id ?? 0]));
-}
 export async function teacherTeachesClass(u: Row, classId: number): Promise<boolean> {
   return !!(await val("SELECT 1 FROM class_subjects WHERE class_id = ? AND teacher_id = ? LIMIT 1", [classId, u.teacher_id ?? 0]));
 }

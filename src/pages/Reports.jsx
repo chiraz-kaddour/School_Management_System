@@ -83,7 +83,8 @@ export default function Reports() {
     classesList.forEach((schoolClass) => {
       const label = schoolClass.level?.split(" (")[0] || "Other";
       const current = levels.get(label) || { label, students: 0, classes: 0 };
-      current.students += Number(schoolClass.studentsCount) || 0;
+      const countInClass = students.filter((s) => s.class === schoolClass.name).length;
+      current.students += countInClass || Number(schoolClass.enrolled ?? schoolClass.studentsCount ?? 0);
       current.classes += 1;
       levels.set(label, current);
     });

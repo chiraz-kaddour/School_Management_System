@@ -15,6 +15,7 @@ const CoreContext = createContext(null);
 export function CoreProvider({ children }) {
   const [user, setUser] = useState(null);
   const [booting, setBooting] = useState(true);
+  const [credentials, setCredentials] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [currentRole, setCurrentRole] = useState("Director");
   const [activePage, setActivePage] = useState("dashboard");
@@ -76,14 +77,21 @@ export function CoreProvider({ children }) {
       if (okMsg) notifyToast(okMsg);
       return result === undefined ? true : result;
     } catch (e) {
+      if (e.code === "PASSWORD_CHANGE_REQUIRED") {
+        setUser((u) => (u ? { ...u, must_change_password: true } : u));
+      }
       notifyToast(e.message || "Request failed");
       return undefined;
     }
   }, [notifyToast]);
 
-  // Restore Supabase session on mount if available
+  // Restore Supabase session on mount if available (skip during password recovery redirect)
   useEffect(() => {
     let cancelled = false;
+    if (window.location.hash.includes("type=recovery")) {
+      setBooting(false);
+      return;
+    }
     (async () => {
       try {
         const { user: me } = await api.me();
@@ -128,11 +136,11 @@ export function CoreProvider({ children }) {
   }, []);
 
   const value = {
-    user, setUser, booting, run, logout,
+    user, setUser, booting, run, logout, credentials, setCredentials,
     isAuthenticated, setIsAuthenticated, currentRole, setCurrentRole, activePage, setActivePage,
     globalSearch, setGlobalSearch, toast, setToast, schoolConfig, setSchoolConfig, settingsTab, setSettingsTab,
     users, setUsers, modulePermissions, setModulePermissions, sessions, setSessions, auditLog, setAuditLog,
-    userTab, setUserTab, newUser, setNewUser, logAction, notifyToast, allowedModules, visibleNavItems,
+    userTab, setUserTab, newUser, setNewUser, logAction, notifyToast, notify: notifyToast, allowedModules, visibleNavItems,
     switchRole, t,
   };
 

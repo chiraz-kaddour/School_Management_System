@@ -4,6 +4,7 @@ import { GraduationCap, BookOpen, Calculator, Atom, Compass, Award, PenTool, Che
 import BrandMark from "../components/BrandMark";
 import { useApp } from "../context/AppContext";
 import { api } from "../utils/api";
+import { supabase } from "../utils/supabase";
 
 export default function AuthScreen({ onLogin, schoolName }) {
   const { t, schoolConfig, setSchoolConfig, setUser, notifyToast } = useApp();
@@ -13,6 +14,19 @@ export default function AuthScreen({ onLogin, schoolName }) {
   const [showPass, setShowPass] = useState(false);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [loginSuccess, setLoginSuccess] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") {
+        setMode("change");
+      }
+    });
+    return () => subscription?.unsubscribe();
+  }, []);
   const authRef = useRef(null);
 
   const handleSignIn = async () => {
@@ -278,9 +292,33 @@ export default function AuthScreen({ onLogin, schoolName }) {
           </div>
           <div>
             <label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.registeredEmail}</label>
-            <input type="email" defaultValue="" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" />
+            <input type="email" value={resetEmail} onChange={(e) => setResetEmail(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" />
           </div>
-          <button onClick={() => setMode("change")} className="w-full bg-brand-primary text-white font-semibold text-sm py-3 rounded-full hover:bg-brand-hover transition">{t.auth.continueReset}</button>
+          <button
+            disabled={authBusy}
+            onClick={async () => {
+              if (!resetEmail.trim()) {
+                notifyToast("Veuillez saisir votre email.");
+                return;
+              }
+              setAuthBusy(true);
+              try {
+                const { error } = await supabase.auth.resetPasswordForEmail(resetEmail.trim(), {
+                  redirectTo: window.location.origin,
+                });
+                if (error) throw error;
+                notifyToast("Email de réinitialisation envoyé. Vérifiez votre boîte mail.");
+                setMode("login");
+              } catch (err) {
+                notifyToast(err?.message || "Impossible d'envoyer l'email de réinitialisation.");
+              } finally {
+                setAuthBusy(false);
+              }
+            }}
+            className="w-full bg-brand-primary text-white font-semibold text-sm py-3 rounded-full hover:bg-brand-hover transition disabled:opacity-60"
+          >
+            {t.auth.continueReset}
+          </button>
           <button onClick={() => setMode("login")} className="text-xs font-semibold text-ink-secondary hover:text-ink-primary">{t.auth.returnSignIn}</button>
         </div>
       )}
@@ -292,9 +330,40 @@ export default function AuthScreen({ onLogin, schoolName }) {
             <h2 className="text-2xl font-bold text-ink-primary">{t.auth.changeTitle}</h2>
             <p className="text-sm text-ink-secondary mt-2">{t.auth.changeDesc}</p>
           </div>
-          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.newPassword}</label><input type="password" defaultValue="" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
-          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.confirmPassword}</label><input type="password" defaultValue="" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
-          <button onClick={() => setMode("login")} className="w-full bg-ink-primary text-white font-semibold text-sm py-3 rounded-full hover:opacity-90 transition">{t.auth.savePassword}</button>
+          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.newPassword}</label><input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
+          <div><label className="block text-xs font-semibold text-ink-primary mb-1.5">{t.auth.confirmPassword}</label><input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm" /></div>
+          <button
+            disabled={authBusy}
+            onClick={async () => {
+              if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(newPassword)) {
+                notifyToast("Le mot de passe doit contenir au moins 8 caractères, une lettre et un chiffre.");
+                return;
+              }
+              if (newPassword !== confirmPassword) {
+                notifyToast("Les mots de passe ne correspondent pas.");
+                return;
+              }
+              setAuthBusy(true);
+              try {
+                const { error } = await supabase.auth.updateUser({ password: newPassword });
+                if (error) throw error;
+                if (window.location.hash.includes("type=recovery")) {
+                  window.history.replaceState(null, "", window.location.pathname);
+                }
+                notifyToast("Mot de passe mis à jour avec succès.");
+                setNewPassword("");
+                setConfirmPassword("");
+                setMode("login");
+              } catch (err) {
+                notifyToast(err?.message || "Impossible de mettre à jour le mot de passe.");
+              } finally {
+                setAuthBusy(false);
+              }
+            }}
+            className="w-full bg-ink-primary text-white font-semibold text-sm py-3 rounded-full hover:opacity-90 transition disabled:opacity-60"
+          >
+            {t.auth.savePassword}
+          </button>
           <button onClick={() => setMode("login")} className="text-xs font-semibold text-ink-secondary hover:text-ink-primary">{t.auth.returnSignIn}</button>
         </div>
       )}

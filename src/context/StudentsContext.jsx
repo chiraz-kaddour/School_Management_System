@@ -6,7 +6,7 @@ import { api } from "../utils/api";
 const StudentsContext = createContext(null);
 
 export function StudentsProvider({ children }) {
-  const { isAuthenticated, currentRole, globalSearch, logAction, notifyToast } = useCore();
+  const { isAuthenticated, currentRole, globalSearch, logAction, notifyToast, setCredentials } = useCore();
 
   const [students, setStudents] = useState([]);
 
@@ -58,28 +58,48 @@ export function StudentsProvider({ children }) {
 
   const canViewHealth = ["Director", "Admin", "School Secretary"].includes(currentRole);
 
-  const handleCreateStudent = (e) => {
+  const handleCreateStudent = async (e) => {
     e.preventDefault();
     if (!newStudent.name.trim()) return;
-    const uid = `STU-${String(students.length + 1).padStart(3, "0")}`;
-    const created = {
-      id: uid,
-      name: newStudent.name,
-      class: newStudent.class,
-      group: newStudent.group,
-      academicYear: newStudent.academicYear,
-      track: newStudent.class.toUpperCase().includes("AS") ? "Lycée" : "CEM",
-      phone: newStudent.phone || "+213 550 00 00 00",
-      address: newStudent.address || "Algiers",
-      attendance: "100%",
-      status: "Active",
-      health: newStudent.health || "None reported.",
-    };
-    setStudents([created, ...students]);
-    logAction(`Registered student ${created.name} (${uid})`, "Students");
-    setNewStudent({ name: "", class: "1AM-G1", group: "G1", academicYear: "2026–2027", phone: "", address: "", health: "" });
-    setStudentView("list");
-    notifyToast(`Student ${created.name} registered with ID ${uid}`);
+    try {
+      let classId;
+      if (newStudent.class) {
+        const clsRes = await api.get("classes");
+        const clsList = Array.isArray(clsRes) ? clsRes : clsRes?.classes || [];
+        const match = clsList.find((c) => c.class_name === newStudent.class);
+        if (match?.class_id) classId = Number(match.class_id);
+      }
+      const payload = {
+        full_name: newStudent.name.trim(),
+        ...(newStudent.phone?.trim() ? { phone: newStudent.phone.trim() } : {}),
+        ...(classId ? { class_id: classId } : {}),
+      };
+      const res = await api.post("students", payload);
+      const s = res?.student;
+      const uid = s?.student_code || s?.login_code || `STU-${s?.student_id || students.length + 1}`;
+      const created = {
+        id: uid,
+        dbId: s?.student_id || null,
+        name: s?.full_name || newStudent.name.trim(),
+        class: s?.class_name || newStudent.class,
+        group: newStudent.group,
+        academicYear: newStudent.academicYear,
+        track: (s?.class_name || newStudent.class).toUpperCase().includes("AS") ? "Lycée" : "CEM",
+        phone: s?.phone || newStudent.phone?.trim() || "—",
+        address: newStudent.address || "Algiers",
+        attendance: "100%",
+        status: s?.status || "Active",
+        health: newStudent.health || "None reported.",
+      };
+      setStudents([created, ...students]);
+      if (res?.credentials) setCredentials(res.credentials);
+      logAction(`Registered student ${created.name} (${uid})`, "Students");
+      setNewStudent({ name: "", class: "1AM-G1", group: "G1", academicYear: "2026–2027", phone: "", address: "", health: "" });
+      setStudentView("list");
+      notifyToast(`Student ${created.name} registered with ID ${uid}`);
+    } catch (err) {
+      notifyToast(err?.message || "Erreur lors de l'inscription de l'élève.");
+    }
   };
 
   const handleImportCSV = (e) => {

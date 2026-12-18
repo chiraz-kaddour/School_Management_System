@@ -12,7 +12,7 @@ export const supabase = createClient(SUPABASE_URL || "http://missing-config.inva
   auth: {
     persistSession: true,
     autoRefreshToken: true,
-    detectSessionInUrl: false,
+    detectSessionInUrl: true,
     storage: typeof window !== "undefined" ? window.localStorage : undefined,
     storageKey: "wahiba-auth",
   },

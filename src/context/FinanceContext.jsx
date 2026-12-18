@@ -20,8 +20,8 @@ export function FinanceProvider({ children }) {
           id: inv.invoice_number || `INV-${inv.invoice_id || inv.id}`,
           studentId: inv.student_code || inv.student_id,
           studentName: inv.student_name || "Élève",
-          amount: Number(inv.total_amount ?? inv.amount ?? 0),
-          paidAmount: Number(inv.paid_amount ?? 0),
+          amount: Number(inv.net ?? inv.total_amount ?? inv.amount ?? 0),
+          paidAmount: Number(inv.paid ?? inv.paid_amount ?? 0),
           status: inv.status || "Pending",
           dueDate: inv.due_date || "2026-12-30",
         })));

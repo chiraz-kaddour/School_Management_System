@@ -19,7 +19,7 @@ import BrandMark from "./BrandMark";
 
 const NAV_GROUPS = [
   { label: "OVERVIEW", ids: ["dashboard", "reports"] },
-  { label: "PEOPLE", ids: ["students", "teachers", "portal", "users"] },
+  { label: "PEOPLE", ids: ["students", "parents", "teachers", "portal", "users"] },
   { label: "ACADEMICS", ids: ["academics", "attendance", "timetable", "communication"] },
   { label: "SYSTEM", ids: ["finance", "settings"] },
 ];
@@ -27,6 +27,7 @@ const NAV_GROUPS = [
 const NAV_ICONS = {
   dashboard: LayoutDashboard,
   students: GraduationCap,
+  parents: Users,
   teachers: Users,
   academics: BookOpen,
   attendance: CalendarCheck,

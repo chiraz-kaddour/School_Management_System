@@ -33,11 +33,11 @@ export const TIMETABLE_SLOTS = [
 ];
 
 export const DEFAULT_MODULE_PERMISSIONS = {
-  Director: ["dashboard", "users", "students", "teachers", "academics", "attendance", "timetable", "finance", "communication", "reports", "settings"],
-  Admin: ["dashboard", "users", "students", "teachers", "academics", "attendance", "timetable", "finance", "communication", "reports", "settings"],
+  Director: ["dashboard", "users", "students", "parents", "teachers", "academics", "attendance", "timetable", "finance", "communication", "reports", "settings"],
+  Admin: ["dashboard", "users", "students", "parents", "teachers", "academics", "attendance", "timetable", "finance", "communication", "reports", "settings"],
   Teacher: ["dashboard", "students", "attendance", "timetable", "communication"],
   Accountant: ["dashboard", "finance", "reports", "communication"],
-  "School Secretary": ["dashboard", "students", "teachers", "attendance", "communication"],
+  "School Secretary": ["dashboard", "students", "parents", "teachers", "attendance", "communication"],
   "IT Admin": ["dashboard", "users", "settings", "reports"],
   Parent: ["portal"],
   Student: ["portal"],
@@ -46,6 +46,7 @@ export const DEFAULT_MODULE_PERMISSIONS = {
 export const NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard" },
   { id: "students", label: "Students" },
+  { id: "parents", label: "Parents" },
   { id: "teachers", label: "Teachers & Staff" },
   { id: "academics", label: "Academics" },
   { id: "attendance", label: "Attendance" },

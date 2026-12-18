@@ -257,94 +257,6 @@ INSERT INTO timetables (class_subject_id, day_of_week, start_time, end_time, roo
 (8, 'Thursday', '13:00:00', '14:00:00', 'R204'),
 (4, 'Thursday', '14:00:00', '15:00:00', 'R204');
 
--- ===== EXAMS =====
-INSERT INTO exams (exam_id, class_subject_id, title, exam_date, duration_minutes, total_marks, description) VALUES
-(1, 2, 'Mathematics - Test 1', ((CURRENT_DATE - 20) + TIME '09:00:00'), 60, 20.00, 'Class 4AM-A'),
-(2, 1, 'Arabic Language - Test 1', ((CURRENT_DATE - 12) + TIME '09:00:00'), 60, 20.00, 'Class 4AM-A'),
-(3, 3, 'French Language - Test 1', ((CURRENT_DATE - 6) + TIME '09:00:00'), 45, 20.00, 'Class 4AM-A'),
-(4, 2, 'Mathematics - Term 1 Exam', ((CURRENT_DATE + 8) + TIME '09:00:00'), 120, 20.00, 'Class 4AM-A'),
-(5, 11, 'Mathematics - Test 1', ((CURRENT_DATE - 20) + TIME '09:00:00'), 60, 20.00, 'Class 3AM-A'),
-(6, 10, 'Arabic Language - Test 1', ((CURRENT_DATE - 12) + TIME '09:00:00'), 60, 20.00, 'Class 3AM-A'),
-(7, 12, 'French Language - Test 1', ((CURRENT_DATE - 6) + TIME '09:00:00'), 45, 20.00, 'Class 3AM-A'),
-(8, 11, 'Mathematics - Term 1 Exam', ((CURRENT_DATE + 8) + TIME '09:00:00'), 120, 20.00, 'Class 3AM-A'),
-(9, 20, 'Mathematics - Test 1', ((CURRENT_DATE - 20) + TIME '09:00:00'), 60, 20.00, 'Class 1AM-A'),
-(10, 19, 'Arabic Language - Test 1', ((CURRENT_DATE - 12) + TIME '09:00:00'), 60, 20.00, 'Class 1AM-A'),
-(11, 21, 'French Language - Test 1', ((CURRENT_DATE - 6) + TIME '09:00:00'), 45, 20.00, 'Class 1AM-A'),
-(12, 20, 'Mathematics - Term 1 Exam', ((CURRENT_DATE + 8) + TIME '09:00:00'), 120, 20.00, 'Class 1AM-A');
-
--- ===== GRADES (only for exams already taken) =====
-INSERT INTO grades (exam_id, student_id, marks_obtained, remarks) VALUES
-(1, 1, 15.25, 'Good effort.'),
-(1, 2, 8.25, 'Needs more practice.'),
-(1, 3, 11.25, NULL),
-(1, 4, 10.50, NULL),
-(2, 1, 16.50, 'Good effort.'),
-(2, 2, 15.75, 'Good effort.'),
-(2, 3, 18.25, 'Good effort.'),
-(2, 4, 9.00, 'Needs more practice.'),
-(3, 1, 12.75, NULL),
-(3, 2, 8.25, 'Needs more practice.'),
-(3, 3, 10.50, NULL),
-(3, 4, 13.75, NULL),
-(5, 5, 8.25, 'Needs more practice.'),
-(5, 6, 10.25, NULL),
-(5, 7, 15.50, 'Good effort.'),
-(5, 8, 14.25, 'Good effort.'),
-(6, 5, 10.50, NULL),
-(6, 6, 14.75, 'Good effort.'),
-(6, 7, 17.25, 'Good effort.'),
-(6, 8, 8.00, 'Needs more practice.'),
-(7, 5, 17.25, 'Good effort.'),
-(7, 6, 16.00, 'Good effort.'),
-(7, 7, 12.00, NULL),
-(7, 8, 9.75, 'Needs more practice.'),
-(9, 9, 19.00, 'Good effort.'),
-(9, 10, 11.75, NULL),
-(9, 11, 9.00, 'Needs more practice.'),
-(10, 9, 9.00, 'Needs more practice.'),
-(10, 10, 17.75, 'Good effort.'),
-(10, 11, 15.00, 'Good effort.'),
-(11, 9, 17.25, 'Good effort.'),
-(11, 10, 16.50, 'Good effort.'),
-(11, 11, 14.25, 'Good effort.');
-
--- ===== ASSIGNMENTS & SUBMISSIONS =====
-INSERT INTO assignments (assignment_id, class_subject_id, title, description, assigned_date, due_date, total_marks, status) VALUES
-(1, 2, 'Exercises: equations and inequalities', 'Solve exercises 1 to 6 on page 48 and show your steps.', ((CURRENT_DATE - 7) + TIME '08:00:00'), ((CURRENT_DATE + 3) + TIME '23:59:00'), 10.00, 'Published'),
-(2, 1, 'Short essay: my school', 'Write a 12-line essay about your school.', ((CURRENT_DATE - 7) + TIME '08:00:00'), ((CURRENT_DATE + 5) + TIME '23:59:00'), 20.00, 'Published'),
-(3, 3, 'Reading comprehension', 'Read the text and answer the questions.', ((CURRENT_DATE - 7) + TIME '08:00:00'), ((CURRENT_DATE - 4) + TIME '23:59:00'), 10.00, 'Closed'),
-(4, 11, 'Exercises: equations and inequalities', 'Solve exercises 1 to 6 on page 48 and show your steps.', ((CURRENT_DATE - 7) + TIME '08:00:00'), ((CURRENT_DATE + 3) + TIME '23:59:00'), 10.00, 'Published'),
-(5, 10, 'Short essay: my school', 'Write a 12-line essay about your school.', ((CURRENT_DATE - 7) + TIME '08:00:00'), ((CURRENT_DATE + 5) + TIME '23:59:00'), 20.00, 'Published'),
-(6, 12, 'Reading comprehension', 'Read the text and answer the questions.', ((CURRENT_DATE - 7) + TIME '08:00:00'), ((CURRENT_DATE - 4) + TIME '23:59:00'), 10.00, 'Closed'),
-(7, 20, 'Exercises: equations and inequalities', 'Solve exercises 1 to 6 on page 48 and show your steps.', ((CURRENT_DATE - 7) + TIME '08:00:00'), ((CURRENT_DATE + 3) + TIME '23:59:00'), 10.00, 'Published'),
-(8, 19, 'Short essay: my school', 'Write a 12-line essay about your school.', ((CURRENT_DATE - 7) + TIME '08:00:00'), ((CURRENT_DATE + 5) + TIME '23:59:00'), 20.00, 'Published'),
-(9, 21, 'Reading comprehension', 'Read the text and answer the questions.', ((CURRENT_DATE - 7) + TIME '08:00:00'), ((CURRENT_DATE - 4) + TIME '23:59:00'), 10.00, 'Closed');
-
-INSERT INTO submissions (assignment_id, student_id, submission_text, submitted_at, status, feedback, grade) VALUES
-(1, 1, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(1, 3, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(2, 1, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(2, 3, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(3, 1, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 10.00),
-(3, 2, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 7.00),
-(3, 3, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 8.00),
-(3, 4, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 9.00),
-(4, 5, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(4, 7, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(5, 5, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(5, 7, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(6, 5, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 8.00),
-(6, 6, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 9.50),
-(6, 7, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 8.00),
-(6, 8, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 8.50),
-(7, 9, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(7, 11, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(8, 9, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(8, 11, 'My answers are attached to this submission.', (now() - INTERVAL '1 day'), 'Submitted', NULL, NULL),
-(9, 9, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 5.00),
-(9, 10, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 6.00),
-(9, 11, 'Answers submitted on paper.', (now() - INTERVAL '5 day'), 'Graded', 'Well done.', 6.50);
-
 -- ===== ATTENDANCE (last 21 days, school days Sunday-Thursday only; today is left empty for roll-call testing) =====
 INSERT INTO attendance (student_id, class_id, attendance_date, status, notes, recorded_by)
 SELECT s.student_id, s.class_id, d.dt,
@@ -406,10 +318,6 @@ SELECT setval(pg_get_serial_sequence('class_subjects', 'class_subject_id'), (SEL
 SELECT setval(pg_get_serial_sequence('enrollments', 'enrollment_id'),       (SELECT COALESCE(MAX(enrollment_id), 1) FROM enrollments));
 SELECT setval(pg_get_serial_sequence('attendance', 'attendance_id'),        (SELECT COALESCE(MAX(attendance_id), 1) FROM attendance));
 SELECT setval(pg_get_serial_sequence('timetables', 'timetable_id'),         (SELECT COALESCE(MAX(timetable_id), 1) FROM timetables));
-SELECT setval(pg_get_serial_sequence('assignments', 'assignment_id'),       (SELECT COALESCE(MAX(assignment_id), 1) FROM assignments));
-SELECT setval(pg_get_serial_sequence('submissions', 'submission_id'),       (SELECT COALESCE(MAX(submission_id), 1) FROM submissions));
-SELECT setval(pg_get_serial_sequence('exams', 'exam_id'),                   (SELECT COALESCE(MAX(exam_id), 1) FROM exams));
-SELECT setval(pg_get_serial_sequence('grades', 'grade_id'),                 (SELECT COALESCE(MAX(grade_id), 1) FROM grades));
 SELECT setval(pg_get_serial_sequence('events', 'event_id'),                 (SELECT COALESCE(MAX(event_id), 1) FROM events));
 SELECT setval(pg_get_serial_sequence('announcements', 'announcement_id'),   (SELECT COALESCE(MAX(announcement_id), 1) FROM announcements));
 SELECT setval(pg_get_serial_sequence('notifications', 'notification_id'),   (SELECT COALESCE(MAX(notification_id), 1) FROM notifications));

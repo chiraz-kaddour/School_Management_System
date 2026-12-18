@@ -4,7 +4,6 @@ import "./routes/auth.ts";
 import "./routes/people.ts";
 import "./routes/academics.ts";
 import "./routes/attendance.ts";
-import "./routes/learning.ts";
 import "./routes/comms.ts";
 import "./routes/portal.ts";
 import "./routes/dashboard.ts";

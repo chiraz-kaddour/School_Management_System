@@ -5,6 +5,7 @@ import AuthScreen from "./pages/AuthScreen";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import Toast from "./components/Toast";
+import CredentialsModal from "./components/CredentialsModal";
 import Dashboard from "./pages/Dashboard";
 import Users from "./pages/Users";
 import Students from "./pages/Students";
@@ -12,12 +13,11 @@ import Teachers from "./pages/Teachers";
 import Academics from "./pages/Academics";
 import Attendance from "./pages/Attendance";
 import Timetable from "./pages/Timetable";
-import Finance from "./pages/Finance";
+import Finance from "./pages/finance/Finance";
 import Portal from "./pages/Portal";
 import Communication from "./pages/Communication";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
-import Learning from "./pages/Learning";
 import Parents from "./pages/Parents";
 import ChangePassword from "./pages/ChangePassword";
 
@@ -34,13 +34,12 @@ const PAGES = {
   communication: Communication,
   reports: Reports,
   settings: Settings,
-  learning: Learning,
   parents: Parents,
   "change-password": ChangePassword,
 };
 
 export default function App() {
-  const { isAuthenticated, setIsAuthenticated, setCurrentRole, setActivePage, activePage, schoolConfig } = useApp();
+  const { user, isAuthenticated, setIsAuthenticated, setCurrentRole, setActivePage, activePage, schoolConfig } = useApp();
   const pageContainerRef = useRef(null);
 
   useEffect(() => {
@@ -71,11 +70,21 @@ export default function App() {
     );
   }
 
+  if (user?.must_change_password) {
+    return (
+      <>
+        <Toast />
+        <ChangePassword forced />
+      </>
+    );
+  }
+
   const Page = PAGES[activePage] || Dashboard;
 
   return (
     <div className="min-h-screen p-3 md:p-5 flex flex-col lg:flex-row gap-4 max-w-[1600px] mx-auto">
       <Toast />
+      <CredentialsModal />
       <Sidebar />
       <main className="flex-1 flex flex-col gap-4 min-w-0">
         <Header />
